@@ -1,0 +1,49 @@
+name: Kaggle Auto-Follow
+
+# 最小权限：只需读代码。不给写权限，防止 token 泄漏时横向移动。
+permissions:
+  contents: read
+
+# 每天自动追六场公开前沿。错开整点（UTC 1:17 = 北京 9:17），避开 GitHub 整点高峰延迟。
+# 第一阶段每天一次；稳定后加 21:17 并保持互斥（follow_all.py 的文件锁）。
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  follow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install --quiet kaggle httpx
+
+      - name: Run frontier follow (all 6)
+        env:
+          # 新版 Kaggle CLI 直接用 KAGGLE_API_TOKEN（KGAT_...）认证，无需 kaggle.json
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          PYTHONIOENCODING: utf-8
+          HTTP_PROXY: ""
+          HTTPS_PROXY: ""
+          ALL_PROXY: ""
+          NO_PROXY: "*"
+        run: python -u follow_all.py 2>&1 | tee follow_run.log
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: follow-log-${{ github.run_number }}
+          path: |
+            follow_run.log
+            follow_log.txt
+          if-no-files-found: ignore

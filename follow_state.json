@@ -1,0 +1,57 @@
+{
+ "sis": {
+  "tried": [
+   "alexchilton/squares-101-the-starter-kit-17-400-downloads",
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-09199",
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832",
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169",
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225",
+   "jazivxt/boxed-in-sub"
+  ]
+ },
+ "vqcc": {
+  "tried": [
+   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction",
+   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies",
+   "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp",
+   "ozertuu/25-218-starter-notebook",
+   "ozertuu/google-quantum-ai-vqcc-33-170330",
+   "ozertuu/google-quantum-ai-vqcc-33-17067-sota-apex"
+  ]
+ },
+ "casmi": {
+  "tried": [
+   "dennis6886/casmi26-0-468-balanced-acquisition-evidence",
+   "evgendvorkin/spectra-to-structures-deep-eda-molecular-clues",
+   "flexonafft/casmi26-anchored-spectral-network",
+   "goodpjw2008/enveda-casmi-stack-aprior-uniq-lb-0-498",
+   "heliosli/casmi26-0-498-public-demo",
+   "jnliang/casmi-e064-follow-0500",
+   "kozykappa/casmi26-0501-0502-e180x-npx"
+  ]
+ },
+ "s6e11": {
+  "tried": [
+   "daoviet/s6e11-on-the-journey-to-your-first-top-100",
+   "davutkursun/s6e11-what-a-board-model-learns",
+   "malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion",
+   "mzishran/credit-card-fraud-from-step-u-to-rank-fusion"
+  ]
+ },
+ "santa": {
+  "tried": [
+   "asteriospanoras/santa-2026-best-public-score-a-gift-per-run",
+   "ozertuu/santa-2026-starter-notebook",
+   "pardheev/130-897-best-public-score-santa-2026"
+  ]
+ },
+ "ntl": {
+  "tried": [
+   "areebbb/0-719-preserve-glm-to-fable-corrections",
+   "asteriospanoras/0-715-which-llms-look-alike-error-map-and-ideas",
+   "dennis6886/glm-user-prefix-guarded-fable-return",
+   "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie",
+   "ranjeet258/name-that-llm-sibling-odds"
+  ]
+ }
+}

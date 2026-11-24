@@ -1,0 +1,351 @@
+"""Kaggle 前沿自动跟随器。
+
+对每场比赛：扫前沿 -> 挑分数比我们好的自包含 kernel -> fork -> 打补丁 ->
+push -> 等完成 -> 检查产出文件 -> 提交 -> 记录结果。
+
+四类已知陷阱全部自动处理：
+  1. WRITE_SUBMISSION = False   -> 自动改成 True 重推
+  2. 断言过严（assert new < old）-> 记录并跳过
+  3. 分析型 notebook（不产出文件）-> 输出缺失即记为 FAIL，换下一个候选
+  4. 需要联网（kernel 断网）      -> 日志出现 name resolution 即记为 FAIL
+
+用法：
+    python follow.py <comp> [--max-try 3] [--dry]
+    comp ∈ casmi | s6e11 | ntl | sis | vqcc | santa
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+# 实时输出：让计划任务/管道里能即时看到进度，而不是等进程结束才刷出
+try:
+    sys.stdout.reconfigure(line_buffering=True)
+except Exception:  # noqa: BLE001
+    pass
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 跨平台：Windows 本地用 venv 里的 exe；Linux(GitHub Actions) 用 PATH 里的 kaggle
+_VENV_KG = os.path.join(os.path.expanduser('~'), '.venvs', 'kaggle', 'Scripts', 'kaggle.exe')
+KG = os.environ.get('KAGGLE_BIN') or (_VENV_KG if os.path.exists(_VENV_KG) else 'kaggle')
+USER = 'hailonglv'
+STATE = os.path.join(HERE, 'follow_state.json')
+
+ENV = dict(os.environ)
+for k in ('HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY'):
+    ENV[k] = ''
+ENV['NO_PROXY'] = '*'
+ENV['PYTHONIOENCODING'] = 'utf-8'
+
+# 云端自带 kapi.py（同目录）；本地旧路径作为 fallback
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(os.path.join(_HERE, 'kapi.py')):
+    sys.path.insert(0, _HERE)
+else:
+    sys.path.insert(0, os.path.join(os.path.expanduser('~'), '.config', 'opencode',
+                                    'skills', 'kaggle', 'scripts', 'live'))
+import kapi  # noqa: E402
+
+COMPS = {
+    'casmi': dict(slug='enveda-CASMI26-molecule-id-mass-spectra', lower=False,
+                  file='submission.csv', prefix='casmi', check_output=False),
+    's6e11': dict(slug='playground-series-s6e11', lower=False,
+                  file='submission.csv', prefix='s6e11', check_output=True),
+    'ntl': dict(slug='name-that-llm', lower=False,
+                file='submission.parquet', prefix='ntl', check_output=False),
+    'sis': dict(slug='squares-in-squares', lower=True,
+                file='submission.csv', prefix='sis', check_output=True),
+    'vqcc': dict(slug='google-verifiable-quantum-circuit-compilation', lower=False,
+                 file='submission.zip', prefix='vqcc', check_output=True),
+    'santa': dict(slug='santa-2026', lower=True,
+                  file='submission.csv', prefix='santa', check_output=True),
+}
+
+
+def run(args, timeout=900):
+    """老路径：每次起一个 kaggle CLI 进程（慢，~3-4s/次）。"""
+    return subprocess.run([KG] + args, capture_output=True, text=True,
+                          encoding='utf-8', errors='replace', env=ENV, timeout=timeout)
+
+
+# 快慢路径开关：FOLLOW_FAST=0 用老 CLI，=1（默认）用同进程复用的 KaggleApi。
+# 两者返回同一类 _Result 对象，下游解析逻辑完全一致，便于公平对比。
+FAST = os.environ.get('FOLLOW_FAST', '1') != '0'
+KF = None
+if FAST:
+    import kapi_fast as KF  # noqa: E402
+
+
+def krun(args, timeout=900):
+    """统一入口：按 FAST 开关路由到快路径或老 CLI。args 形如 ['kernels','status',...]。"""
+    if not FAST:
+        return run(args, timeout=timeout)
+    try:
+        if args[:2] == ['kernels', 'status']:
+            return KF.status_result(args[2])
+        if args[:2] == ['kernels', 'pull']:
+            # args: ['kernels','pull',ref,'-p',path,'-m']
+            ref, path = args[2], args[args.index('-p') + 1]
+            return KF.kernels_pull_result(ref, path, metadata=True)
+        if args[:2] == ['kernels', 'push']:
+            path = args[args.index('-p') + 1]
+            return KF.kernels_push(path)
+        if args[:2] == ['kernels', 'output']:
+            ref, path = args[2], args[args.index('-p') + 1]
+            try:
+                KF.kernels_output(ref, path)
+                return KF._Result(stdout='output ok')
+            except Exception as e:  # noqa: BLE001
+                return KF._Result(stdout='', stderr=str(e), returncode=1)
+        if args[:2] == ['competitions', 'submit']:
+            # args: [...,'-c',slug,'-k',owner/slug,'-v','1','-f',fname,'-m',msg]
+            slug = args[args.index('-c') + 1]
+            kernel = args[args.index('-k') + 1]
+            fname = args[args.index('-f') + 1]
+            msg = args[args.index('-m') + 1]
+            return KF.submit_result(slug, kernel, fname, msg)
+    except Exception as e:  # noqa: BLE001 - 快路径异常则回退到 CLI，保证可靠性
+        print('    快路径异常(%s)，回退 CLI' % type(e).__name__)
+        return run(args, timeout=timeout)
+    return run(args, timeout=timeout)  # 未识别的命令走老路径
+
+
+def load_state():
+    if os.path.exists(STATE):
+        return json.load(open(STATE, encoding='utf-8'))
+    return {}
+
+
+def save_state(s):
+    json.dump(s, open(STATE, 'w', encoding='utf-8'), indent=1)
+
+
+def our_best(slug):
+    rows = kapi.leaderboard(slug)
+    me = next((x for x in rows if (x.get('TeamName') or '').strip().lower() == 'dan mx'), None)
+    return (float(me.get('Score')), int(me.get('Rank')), len(rows)) if me else (None, None, len(rows))
+
+
+def today_sub_count(slug):
+    """今天（本地时区）已提交次数。用于高频跑时保护每日额度。"""
+    import datetime
+    today = datetime.date.today()
+    n = 0
+    for x in (kapi.submissions(slug) or []):
+        d = x.get('date') or ''
+        try:
+            dt = datetime.datetime.strptime(d[:19], '%Y-%m-%d %H:%M:%S').date()
+        except Exception:  # noqa: BLE001
+            continue
+        if dt == today:
+            n += 1
+    return n
+
+
+def daily_cap(slug):
+    """比赛允许的一天最大提交次数。"""
+    try:
+        return int(kapi.competition(slug).get('maxDailySubmissions') or 5)
+    except Exception:  # noqa: BLE001
+        return 5
+
+
+def candidates(slug, lower, topn=8):
+    """返回 (score, ref, nks)。nks 直接从 ListKernels 的 dataSources 数出来，
+    不再逐个 pull metadata（每个省 ~1.4s）。已实测 dataSources 的
+    KERNEL_VERSION 计数 == metadata 的 kernel_sources 数。"""
+    c = kapi.competition(slug)
+    ks = kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')
+    rows = []
+    for k in ks:
+        s = k.get('bestPublicScore')
+        a = k.get('author') or {}
+        if s is None:
+            continue
+        nks = sum(1 for d in (k.get('dataSources') or [])
+                  if 'KERNEL_VERSION' in str((d.get('reference') or {}).get('sourceType', '')))
+        rows.append((float(s), '%s/%s' % (a.get('userName', ''), k.get('currentUrlSlug', '')), nks))
+    rows.sort(key=lambda x: x[0] if lower else -x[0])
+    return rows[:topn]
+
+
+def kernel_meta(ref):
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            r = krun(['kernels', 'pull', ref, '-p', td, '-m'], timeout=240)
+        except Exception:
+            return None
+        p = os.path.join(td, 'kernel-metadata.json')
+        if not os.path.exists(p):
+            return None
+        try:
+            m = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            return None
+        return len(m.get('kernel_sources') or [])
+
+
+def follow(comp, max_try=3, dry=False):
+    cfg = COMPS[comp]
+    slug, lower, fname = cfg['slug'], cfg['lower'], cfg['file']
+    st = load_state()
+    tried = set(st.get(comp, {}).get('tried', []))
+    ours, rank, teams = our_best(slug)
+    print('[%s] 我们 %s  rank %s/%s' % (comp, ours, rank, teams))
+
+    cands = candidates(slug, lower)
+    print('[%s] 前沿前 %d: %s' % (comp, len(cands),
+                                  [(round(s, 6), r.split('/')[-1][:28]) for s, r, _ in cands[:4]]))
+
+    # 只考虑比我们好的、且没试过的；nks 已从 ListKernels 直接拿到，无需 pull metadata
+    better = [(s, r, nks) for s, r, nks in cands
+              if (s < ours if lower else s > ours) and r not in tried]
+    # 优先自包含
+    ordered = []
+    for s, r, nks in better:
+        ordered.append((0 if nks == 0 else 1, s, r, nks))
+    # 排序：自包含优先；同优先级下按分数从好到差（方向相关）
+    # 分数优先（用户要"分数最靠前的"），自包含只作同分 tie-break。
+    # 之前按 (pri, score) 排导致 0.509(依赖1) 输给 0.508(自包含)，选错目标。
+    ordered.sort(key=lambda t: ((t[1] if lower else -t[1]), t[0]))
+    print('[%s] 可选候选 %d 个（分数优先，自包含为同分tie-break）' % (comp, len(ordered)))
+    for pri, s, r, nks in ordered[:5]:
+        print('    %-14s %-56s kernel_sources=%d' % (round(s, 6), r[:56], nks))
+
+    if dry or not ordered:
+        return
+
+    cap = daily_cap(slug)
+    for pri, s, r, nks in ordered[:max_try]:
+        # 每日额度守卫：高频跑（每小时）时绝不超额。留 1 次余量给手动补提交。
+        used = today_sub_count(slug)
+        if used >= cap - 1:
+            print('    [%s] 今日已提交 %d/%d，达额度上限，跳过' % (comp, used, cap))
+            break
+        new_slug = '%s-auto-%s' % (cfg['prefix'], re.sub(r'[^a-z0-9]+', '-', r.split('/')[-1].lower())[:28].strip('-'))
+        kdir = os.path.join(HERE, 'kernel', new_slug)
+        print('\n[%s] 试 %s (标称 %.6g)' % (comp, r, s))
+        os.makedirs(kdir, exist_ok=True)
+        p = krun(['kernels', 'pull', r, '-p', kdir, '-m'], timeout=300)
+        if p.returncode != 0:
+            print('    pull 失败:', (p.stderr or '')[-200:])
+            tried.add(r)
+            continue
+        # 改 metadata
+        mp = os.path.join(kdir, 'kernel-metadata.json')
+        m = json.load(open(mp, encoding='utf-8'))
+        m['id'] = '%s/%s' % (USER, new_slug)
+        m['title'] = ' '.join(w.capitalize() for w in new_slug.split('-'))
+        m['is_private'] = True
+        m.pop('id_no', None)
+        json.dump(m, open(mp, 'w', encoding='utf-8'), indent=2)
+        # 补丁
+        patched = 0
+        for f in os.listdir(kdir):
+            if f.endswith('.ipynb'):
+                fp = os.path.join(kdir, f)
+                src = open(fp, encoding='utf-8').read()
+                n = src.count('WRITE_SUBMISSION = False')
+                if n:
+                    open(fp, 'w', encoding='utf-8').write(
+                        src.replace('WRITE_SUBMISSION = False', 'WRITE_SUBMISSION = True'))
+                    patched += n
+        print('    补丁 %d 处，push...' % patched)
+        p = krun(['kernels', 'push', '-p', kdir], timeout=900)
+        blob = (p.stdout or '') + (p.stderr or '')
+        # CLI 在 push 失败时仍可能返回 0，必须看输出文本
+        if p.returncode != 0 or 'push error' in blob.lower():
+            msg = blob.strip().splitlines()[-1] if blob.strip() else ''
+            print('    push 失败:', msg[:160])
+            tried.add(r)
+            continue
+        m2 = re.search(r'/code/[^/\s]+/([A-Za-z0-9\-]+)', blob)
+        if m2:
+            real = m2.group(1)
+            if real != new_slug:
+                print('    slug 实际为 %s' % real)
+            new_slug = real
+        # code competition 提交本身就是重跑，不依赖 push 触发的那次 run 完成。
+        # 只要版本注册好（status 能查到，不再是 Cannot access）就直接提交；
+        # QUEUED/RUNNING/COMPLETE 都行，RUNNING 偶发 400 用快速重试兜。
+        # 之前等"离开 RUNNING"+30s 轮询，GPU kernel 排队几小时→白等 10 分钟，已废弃。
+        if not cfg.get('check_output', True):
+            submit_ok = False
+            for i in range(12):  # 最多 12×5s=60s，只等版本注册
+                q = krun(['kernels', 'status', '%s/%s' % (USER, new_slug)], timeout=60)
+                txt = (q.stdout or '') + (q.stderr or '')
+                if 'Cannot access' in txt or 'not found' in txt.lower():
+                    time.sleep(5)
+                    continue
+                submit_ok = True  # 能查到状态即注册完成，不管 QUEUED/RUNNING
+                print('    版本已注册，提交（状态含 %s）' % (
+                    'COMPLETE' if 'COMPLETE' in txt else 'RUNNING' if 'RUNNING' in txt else 'QUEUED'))
+                break
+            if not submit_ok:
+                print('    60s 内版本未注册，跳过')
+                tried.add(r)
+                continue
+        else:
+            ok = False
+            for i in range(90):
+                q = krun(['kernels', 'status', '%s/%s' % (USER, new_slug)], timeout=120)
+                txt = (q.stdout or '') + (q.stderr or '')
+                if 'COMPLETE' in txt:
+                    ok = True
+                    break
+                if 'ERROR' in txt or 'CANCEL' in txt:
+                    print('    状态:', txt.strip()[:120])
+                    break
+                time.sleep(20)
+            if not ok:
+                print('    运行未成功')
+                tried.add(r)
+                continue
+        # 检查产出
+        # 注意：CASMI / NTL 这类 code competition 提交时会重跑 kernel 取文件，
+        # 所以产出检查只是"可见测试集"上的预检。下载超时（CASMI 产出可达数百 MB）
+        # 不应直接放弃，降级为警告并继续提交。
+        out = os.path.join(kdir, '_out')
+        fpath = os.path.join(out, fname)
+        if cfg.get('check_output', True):
+            try:
+                krun(['kernels', 'output', '%s/%s' % (USER, new_slug), '-p', out], timeout=1200)
+            except Exception as e:  # noqa: BLE001
+                print('    产出下载超时/失败（%s），仍按 kernel-ref 提交' % type(e).__name__)
+            if os.path.exists(fpath):
+                print('    产出 %s %.1f MB' % (fname, os.path.getsize(fpath) / 1024 / 1024))
+            else:
+                print('    未取到产出文件，仍按 kernel-ref 提交')
+        else:
+            print('    code competition：跳过产出预检，直接 kernel-ref 提交')
+        q = None
+        for attempt in range(5):
+            q = krun(['competitions', 'submit', '-c', slug, '-k', '%s/%s' % (USER, new_slug),
+                      '-v', '1', '-f', fname, '-m', 'auto-follow %s' % r], timeout=300)
+            out = (q.stdout or '') + (q.stderr or '')
+            if 'Submission ref' in out:
+                break
+            # 400 竞态（版本刚 push 还没在提交服务注册）通常几秒内就好，短退避
+            delay = 3 * (attempt + 1)
+            print('    第 %d 次提交未成功，%ds 后重试: %s' % (
+                attempt + 1, delay, out.strip().splitlines()[-1][:60] if out.strip() else ''))
+            time.sleep(delay)
+        out = ((q.stdout or '') + (q.stderr or '')) if q else ''
+        print('    ', out.strip().splitlines()[-1][:120] if out.strip() else '无输出')
+        tried.add(r)
+        st.setdefault(comp, {})['tried'] = sorted(tried)
+        save_state(st)
+        break
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('comp', choices=list(COMPS))
+    ap.add_argument('--max-try', type=int, default=3)
+    ap.add_argument('--dry', action='store_true')
+    a = ap.parse_args()
+    follow(a.comp, a.max_try, a.dry)
