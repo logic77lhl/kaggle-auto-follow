@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install deps
-        run: pip install --quiet kaggle httpx
+        run: pip install --quiet kaggle httpx six python-dateutil setuptools
 
       - name: Run frontier follow (all 6)
         env:
