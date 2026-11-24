@@ -31,6 +31,8 @@ jobs:
         env:
           # 新版 Kaggle CLI 直接用 KAGGLE_API_TOKEN（KGAT_...）认证，无需 kaggle.json
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          # 云端强制走 kaggle CLI 提交路径（本地验证成功）；SDK competition_submit_code 在此环境 403
+          FOLLOW_FAST: "0"
           PYTHONIOENCODING: utf-8
           HTTP_PROXY: ""
           HTTPS_PROXY: ""
