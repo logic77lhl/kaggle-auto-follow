@@ -50,20 +50,21 @@ else:
                                     'skills', 'kaggle', 'scripts', 'live'))
 import kapi  # noqa: E402
 
-COMPS = {
-    'casmi': dict(slug='enveda-CASMI26-molecule-id-mass-spectra', lower=False,
-                  file='submission.csv', prefix='casmi', check_output=False),
-    's6e11': dict(slug='playground-series-s6e11', lower=False,
-                  file='submission.csv', prefix='s6e11', check_output=True),
-    'ntl': dict(slug='name-that-llm', lower=False,
-                file='submission.parquet', prefix='ntl', check_output=False),
-    'sis': dict(slug='squares-in-squares', lower=True,
-                file='submission.csv', prefix='sis', check_output=True),
-    'vqcc': dict(slug='google-verifiable-quantum-circuit-compilation', lower=False,
-                 file='submission.zip', prefix='vqcc', check_output=True),
-    'santa': dict(slug='santa-2026', lower=True,
-                  file='submission.csv', prefix='santa', check_output=True),
-}
+def _load_comps():
+    """从 competitions.json 加载比赛清单（配置驱动：加赛/退赛只改 JSON，不改代码）。"""
+    cfg_path = os.path.join(_HERE, 'competitions.json')
+    with open(cfg_path, encoding='utf-8') as f:
+        data = json.load(f)
+    out = {}
+    for c in data.get('competitions', []):
+        if not c.get('enabled', True):
+            continue
+        out[c['key']] = dict(slug=c['slug'], lower=c['lower'], file=c['file'],
+                             prefix=c['prefix'], check_output=c.get('check_output', True))
+    return out
+
+
+COMPS = _load_comps()
 
 
 def run(args, timeout=900):
@@ -201,9 +202,15 @@ def follow(comp, max_try=3, dry=False):
     print('[%s] 前沿前 %d: %s' % (comp, len(cands),
                                   [(round(s, 6), r.split('/')[-1][:28]) for s, r, _ in cands[:4]]))
 
-    # 只考虑比我们好的、且没试过的；nks 已从 ListKernels 直接拿到，无需 pull metadata
-    better = [(s, r, nks) for s, r, nks in cands
-              if (s < ours if lower else s > ours) and r not in tried]
+    # 只考虑没试过的；nks 已从 ListKernels 直接拿到，无需 pull metadata
+    # ours 为 None（云端 leaderboard 偶发拿不到自己分数）时，退化成"追所有候选、
+    # 最优选第一"，绝不能因 float vs None 崩溃让整场失败。
+    if ours is None:
+        print('[%s] 警告：拿不到我方分数，退化为追逐前沿最优' % comp)
+        better = [(s, r, nks) for s, r, nks in cands if r not in tried]
+    else:
+        better = [(s, r, nks) for s, r, nks in cands
+                  if (s < ours if lower else s > ours) and r not in tried]
     # 优先自包含
     ordered = []
     for s, r, nks in better:

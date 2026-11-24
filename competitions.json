@@ -1,0 +1,19 @@
+{
+  "_说明": "Kaggle 自动跟随的比赛清单。加新比赛=复制一行改 slug；比赛结束=设 enabled:false 或留空自动按 deadline 跳过。",
+  "_字段": {
+    "slug": "Kaggle 比赛 slug（URL 里 competitions/ 后面那段）",
+    "lower": "true=分数越低越好，false=越高越好",
+    "file": "提交文件名（submission.csv / submission.parquet / submission.zip）",
+    "prefix": "fork kernel 命名前缀",
+    "check_output": "true=文件赛需检查产出；false=code competition 跳过",
+    "enabled": "false=暂停这场（可选，默认 true）"
+  },
+  "competitions": [
+    {"key": "casmi",  "slug": "enveda-CASMI26-molecule-id-mass-spectra", "lower": false, "file": "submission.csv",      "prefix": "casmi",  "check_output": false, "enabled": true},
+    {"key": "s6e11",  "slug": "playground-series-s6e11",                   "lower": false, "file": "submission.csv",      "prefix": "s6e11",  "check_output": true,  "enabled": true},
+    {"key": "ntl",    "slug": "name-that-llm",                             "lower": false, "file": "submission.parquet",  "prefix": "ntl",    "check_output": false, "enabled": true},
+    {"key": "sis",    "slug": "squares-in-squares",                        "lower": true,  "file": "submission.csv",      "prefix": "sis",    "check_output": true,  "enabled": true},
+    {"key": "vqcc",   "slug": "google-verifiable-quantum-circuit-compilation", "lower": false, "file": "submission.zip", "prefix": "vqcc",   "check_output": true,  "enabled": true},
+    {"key": "santa",  "slug": "santa-2026",                                "lower": true,  "file": "submission.csv",      "prefix": "santa",  "check_output": true,  "enabled": true}
+  ]
+}

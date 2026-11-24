@@ -49,7 +49,24 @@ import kapi            # noqa: E402
 from follow import COMPS, follow  # noqa: E402
 
 LOG = os.path.join(HERE, 'follow_log.txt')
-ORDER = ['casmi', 'ntl', 'vqcc', 's6e11', 'sis', 'santa']
+ORDER = list(COMPS.keys())  # 由 competitions.json 决定，加赛/退赛只改 JSON
+
+
+def competition_alive(slug):
+    """自动检查比赛是否已结束（deadline 过了就跳过，无需手动改配置）。
+    查不到 deadline 时保守返回 True（继续跟，避免误停）。"""
+    try:
+        c = kapi.competition(slug) or {}
+        dl = c.get('deadline')
+        if not dl:
+            return True, '无deadline字段'
+        import datetime
+        # deadline 形如 2027-01-28T23:59:00Z
+        dt = datetime.datetime.fromisoformat(dl.replace('Z', '+00:00'))
+        now = datetime.datetime.now(dt.tzinfo)
+        return now < dt, dl[:10]
+    except Exception:  # noqa: BLE001
+        return True, '检查失败-保守继续'
 
 
 def log(msg):
@@ -96,7 +113,11 @@ def main():
         log('follow_all 开始')
         for c in ORDER:
             try:
-                log('--- %s ---' % c)
+                alive, dl = competition_alive(COMPS[c]['slug'])
+                if not alive:
+                    log('--- %s --- 已结束(deadline %s)，跳过' % (c, dl))
+                    continue
+                log('--- %s --- (deadline %s)' % (c, dl))
                 follow(c, max_try=2)
             except Exception:  # noqa: BLE001
                 log('%s 失败：%s' % (c, traceback.format_exc()[-400:]))
