@@ -223,7 +223,38 @@ def follow(comp, max_try=3, dry=False):
     for pri, s, r, nks in ordered[:5]:
         print('    %-14s %-56s kernel_sources=%d' % (round(s, 6), r[:56], nks))
 
-    if dry or not ordered:
+    if dry:
+        return
+
+    # 跨运行接力：先补提交上次没等到 COMPLETE 的 kernel
+    pend = st.get(comp, {}).get('pending_submit', [])
+    if pend:
+        still = []
+        for kslug in list(pend):
+            q = krun(['kernels', 'status', '%s/%s' % (USER, kslug)], timeout=60)
+            txt = (q.stdout or '') + (q.stderr or '')
+            if 'COMPLETE' not in txt:
+                still.append(kslug)
+                continue
+            used = today_sub_count(slug)
+            cap = daily_cap(slug)
+            if used >= cap - 1:
+                still.append(kslug)
+                print('    [%s] 待提交 %s 达额度上限，留待下次' % (comp, kslug))
+                continue
+            print('    接力提交 %s' % kslug)
+            q2 = krun(['competitions', 'submit', '-c', slug, '-k', '%s/%s' % (USER, kslug),
+                       '-v', '1', '-f', fname, '-m', 'auto-follow relay'], timeout=300)
+            out2 = (q2.stdout or '') + (q2.stderr or '')
+            if 'Submission ref' in out2:
+                print('    接力提交成功')
+            else:
+                still.append(kslug)
+                print('    接力提交失败:', out2.strip()[:100])
+        st.setdefault(comp, {})['pending_submit'] = still
+        save_state(st)
+
+    if not ordered:
         return
 
     cap = daily_cap(slug)
@@ -276,24 +307,33 @@ def follow(comp, max_try=3, dry=False):
             if real != new_slug:
                 print('    slug 实际为 %s' % real)
             new_slug = real
-        # code competition 提交本身就是重跑，不依赖 push 触发的那次 run 完成。
-        # 只要版本注册好（status 能查到，不再是 Cannot access）就直接提交；
-        # QUEUED/RUNNING/COMPLETE 都行，RUNNING 偶发 400 用快速重试兜。
-        # 之前等"离开 RUNNING"+30s 轮询，GPU kernel 排队几小时→白等 10 分钟，已废弃。
+        # code competition：必须等 kernel COMPLETE 再提交。
+        # 实测：QUEUED/RUNNING 时提交会被拒（400/403），重试窗口内 kernel 没跑完→全失败，
+        # 于是"fork 了、跑了、但没提交"。改为等 COMPLETE（上限 ~20 分钟）。
+        # 若超时仍未 COMPLETE，记入 pending_submit，下次运行接力提交（跨运行，不被单次 job 超时卡死）。
         if not cfg.get('check_output', True):
             submit_ok = False
-            for i in range(12):  # 最多 12×5s=60s，只等版本注册
+            for i in range(40):  # 40×30s = 20 分钟
                 q = krun(['kernels', 'status', '%s/%s' % (USER, new_slug)], timeout=60)
                 txt = (q.stdout or '') + (q.stderr or '')
-                if 'Cannot access' in txt or 'not found' in txt.lower():
-                    time.sleep(5)
-                    continue
-                submit_ok = True  # 能查到状态即注册完成，不管 QUEUED/RUNNING
-                print('    版本已注册，提交（状态含 %s）' % (
-                    'COMPLETE' if 'COMPLETE' in txt else 'RUNNING' if 'RUNNING' in txt else 'QUEUED'))
-                break
+                if 'COMPLETE' in txt:
+                    submit_ok = True
+                    print('    kernel COMPLETE，提交')
+                    break
+                if 'ERROR' in txt or 'CANCEL' in txt:
+                    print('    kernel 运行失败:', txt.strip()[:120])
+                    break
+                if i and i % 10 == 0:
+                    print('    等 kernel COMPLETE（%d 分钟）…' % (i * 30 // 60))
+                time.sleep(30)
             if not submit_ok:
-                print('    60s 内版本未注册，跳过')
+                # 记入待提交队列，下次运行优先检查
+                pend = st.setdefault(comp, {}).setdefault('pending_submit', [])
+                if new_slug not in pend:
+                    pend.append(new_slug)
+                st.setdefault(comp, {})['pending_submit'] = pend
+                save_state(st)
+                print('    20 分钟内未 COMPLETE，记入待提交（下次接力）')
                 tried.add(r)
                 continue
         else:
