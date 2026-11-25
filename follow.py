@@ -194,7 +194,18 @@ def follow(comp, max_try=3, dry=False):
     cfg = COMPS[comp]
     slug, lower, fname = cfg['slug'], cfg['lower'], cfg['file']
     st = load_state()
-    tried = set(st.get(comp, {}).get('tried', []))
+    # tried: slug -> 试过的最好分数。兼容旧格式（list of slug，分数未知= None）。
+    _raw = st.get(comp, {}).get('tried', [])
+    tried = dict(_raw) if isinstance(_raw, dict) else {x: None for x in _raw}
+
+    def worth(s, r):
+        """是否值得试：没试过，或同 slug 但分数变好了（作者更新了同一 kernel）。"""
+        if r not in tried:
+            return True
+        old = tried[r]
+        if old is None:
+            return True  # 老数据（list 迁移来，分数未知）：允许重试一次以拿到真实分数
+        return (s < old) if lower else (s > old)
     ours, rank, teams = our_best(slug)
     print('[%s] 我们 %s  rank %s/%s' % (comp, ours, rank, teams))
 
@@ -207,10 +218,10 @@ def follow(comp, max_try=3, dry=False):
     # 最优选第一"，绝不能因 float vs None 崩溃让整场失败。
     if ours is None:
         print('[%s] 警告：拿不到我方分数，退化为追逐前沿最优' % comp)
-        better = [(s, r, nks) for s, r, nks in cands if r not in tried]
+        better = [(s, r, nks) for s, r, nks in cands if worth(s, r)]
     else:
         better = [(s, r, nks) for s, r, nks in cands
-                  if (s < ours if lower else s > ours) and r not in tried]
+                  if (s < ours if lower else s > ours) and worth(s, r)]
     # 优先自包含
     ordered = []
     for s, r, nks in better:
@@ -271,7 +282,7 @@ def follow(comp, max_try=3, dry=False):
         p = krun(['kernels', 'pull', r, '-p', kdir, '-m'], timeout=300)
         if p.returncode != 0:
             print('    pull 失败:', (p.stderr or '')[-200:])
-            tried.add(r)
+            tried[r] = s
             continue
         # 改 metadata
         mp = os.path.join(kdir, 'kernel-metadata.json')
@@ -299,7 +310,7 @@ def follow(comp, max_try=3, dry=False):
         if p.returncode != 0 or 'push error' in blob.lower():
             msg = blob.strip().splitlines()[-1] if blob.strip() else ''
             print('    push 失败:', msg[:160])
-            tried.add(r)
+            tried[r] = s
             continue
         m2 = re.search(r'/code/[^/\s]+/([A-Za-z0-9\-]+)', blob)
         if m2:
@@ -336,7 +347,7 @@ def follow(comp, max_try=3, dry=False):
                 st.setdefault(comp, {})['pending_submit'] = pend
                 save_state(st)
                 print('    2 分钟内未 COMPLETE，记入待提交（下次接力）')
-                tried.add(r)
+                tried[r] = s
                 continue
         else:
             ok = False
@@ -352,7 +363,7 @@ def follow(comp, max_try=3, dry=False):
                 time.sleep(20)
             if not ok:
                 print('    运行未成功')
-                tried.add(r)
+                tried[r] = s
                 continue
         # 检查产出
         # 注意：CASMI / NTL 这类 code competition 提交时会重跑 kernel 取文件，
@@ -385,8 +396,8 @@ def follow(comp, max_try=3, dry=False):
             time.sleep(delay)
         out = ((q.stdout or '') + (q.stderr or '')) if q else ''
         print('    ', out.strip().splitlines()[-1][:120] if out.strip() else '无输出')
-        tried.add(r)
-        st.setdefault(comp, {})['tried'] = sorted(tried)
+        tried[r] = s
+        st.setdefault(comp, {})['tried'] = tried
         save_state(st)
         break
 
