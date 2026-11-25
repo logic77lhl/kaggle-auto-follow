@@ -313,7 +313,9 @@ def follow(comp, max_try=3, dry=False):
         # 若超时仍未 COMPLETE，记入 pending_submit，下次运行接力提交（跨运行，不被单次 job 超时卡死）。
         if not cfg.get('check_output', True):
             submit_ok = False
-            for i in range(40):  # 40×30s = 20 分钟
+            # 每场最多等 2 分钟（4×30s）。6 场共 ~12 分钟，稳在 job timeout 30 分钟内。
+            # 重型 GPU kernel 排队几小时等不到 → 记 pending_submit，下次运行接力提交。
+            for i in range(4):
                 q = krun(['kernels', 'status', '%s/%s' % (USER, new_slug)], timeout=60)
                 txt = (q.stdout or '') + (q.stderr or '')
                 if 'COMPLETE' in txt:
@@ -333,7 +335,7 @@ def follow(comp, max_try=3, dry=False):
                     pend.append(new_slug)
                 st.setdefault(comp, {})['pending_submit'] = pend
                 save_state(st)
-                print('    20 分钟内未 COMPLETE，记入待提交（下次接力）')
+                print('    2 分钟内未 COMPLETE，记入待提交（下次接力）')
                 tried.add(r)
                 continue
         else:
