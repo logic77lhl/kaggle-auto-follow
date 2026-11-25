@@ -1,13 +1,13 @@
 {
  "sis": {
-  "tried": [
-   "alexchilton/squares-101-the-starter-kit-17-400-downloads",
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-09199",
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832",
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169",
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225",
-   "jazivxt/boxed-in-sub"
-  ]
+  "tried": {
+   "alexchilton/squares-101-the-starter-kit-17-400-downloads": null,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-09199": null,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
+   "jazivxt/boxed-in-sub": 22.0908
+  }
  },
  "vqcc": {
   "tried": [
@@ -31,12 +31,13 @@
   ]
  },
  "s6e11": {
-  "tried": [
-   "daoviet/s6e11-on-the-journey-to-your-first-top-100",
-   "davutkursun/s6e11-what-a-board-model-learns",
-   "malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion",
-   "mzishran/credit-card-fraud-from-step-u-to-rank-fusion"
-  ]
+  "tried": {
+   "daoviet/s6e11-on-the-journey-to-your-first-top-100": null,
+   "davutkursun/s6e11-what-a-board-model-learns": null,
+   "malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion": null,
+   "mzishran/credit-card-fraud-from-step-u-to-rank-fusion": null,
+   "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687": 0.95687
+  }
  },
  "santa": {
   "tried": [
@@ -46,12 +47,13 @@
   ]
  },
  "ntl": {
-  "tried": [
-   "areebbb/0-719-preserve-glm-to-fable-corrections",
-   "asteriospanoras/0-715-which-llms-look-alike-error-map-and-ideas",
-   "dennis6886/glm-user-prefix-guarded-fable-return",
-   "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie",
-   "ranjeet258/name-that-llm-sibling-odds"
-  ]
+  "tried": {
+   "areebbb/0-719-preserve-glm-to-fable-corrections": null,
+   "asteriospanoras/0-715-which-llms-look-alike-error-map-and-ideas": null,
+   "dennis6886/glm-user-prefix-guarded-fable-return": null,
+   "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie": null,
+   "ranjeet258/name-that-llm-sibling-odds": null,
+   "lightningv08/0-724-glm-pb115-sibling-odds-qwen3-8-27b": 0.724
+  }
  }
 }
