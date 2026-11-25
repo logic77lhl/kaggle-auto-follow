@@ -41,3 +41,62 @@ TypeError: 'NoneType' object is not subscriptable
 [2026-11-25 17:02:50] --- 汇总 ---
 [2026-11-25 17:03:02] comp    ours            rank   teams  pct      tier
 [2026-11-25 17:03:02] follow_all 结束
+[2026-11-25 17:17:00] ======================================================================
+[2026-11-25 17:17:00] follow_all 开始
+[2026-11-25 17:17:00] --- casmi --- (deadline 无deadline字段)
+[2026-11-25 17:17:02] casmi 失败：er\Documents\Default Project\kaggle-auto-follow\follow.py", line 212, in follow
+    cands = candidates(slug, lower)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Default Project\kaggle-auto-follow\follow.py", line 163, in candidates
+    ks = kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')
+                      ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+[2026-11-25 17:17:02] --- s6e11 --- (deadline 无deadline字段)
+[2026-11-25 17:17:04] s6e11 失败：er\Documents\Default Project\kaggle-auto-follow\follow.py", line 212, in follow
+    cands = candidates(slug, lower)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Default Project\kaggle-auto-follow\follow.py", line 163, in candidates
+    ks = kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')
+                      ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+[2026-11-25 17:17:04] --- ntl --- (deadline 无deadline字段)
+[2026-11-25 17:17:06] ntl 失败：er\Documents\Default Project\kaggle-auto-follow\follow.py", line 212, in follow
+    cands = candidates(slug, lower)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Default Project\kaggle-auto-follow\follow.py", line 163, in candidates
+    ks = kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')
+                      ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+[2026-11-25 17:17:06] --- sis --- (deadline 无deadline字段)
+[2026-11-25 17:17:08] sis 失败：er\Documents\Default Project\kaggle-auto-follow\follow.py", line 212, in follow
+    cands = candidates(slug, lower)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Default Project\kaggle-auto-follow\follow.py", line 163, in candidates
+    ks = kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')
+                      ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+[2026-11-25 17:17:08] --- vqcc --- (deadline 无deadline字段)
+[2026-11-25 17:17:10] vqcc 失败：er\Documents\Default Project\kaggle-auto-follow\follow.py", line 212, in follow
+    cands = candidates(slug, lower)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Default Project\kaggle-auto-follow\follow.py", line 163, in candidates
+    ks = kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')
+                      ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+[2026-11-25 17:17:10] --- santa --- (deadline 无deadline字段)
+[2026-11-25 17:17:12] santa 失败：er\Documents\Default Project\kaggle-auto-follow\follow.py", line 212, in follow
+    cands = candidates(slug, lower)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Documents\Default Project\kaggle-auto-follow\follow.py", line 163, in candidates
+    ks = kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')
+                      ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+[2026-11-25 17:17:12] --- 汇总 ---
+[2026-11-25 17:17:24] comp    ours            rank   teams  pct      tier
+[2026-11-25 17:17:24] follow_all 结束
