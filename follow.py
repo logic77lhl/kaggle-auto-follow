@@ -155,17 +155,19 @@ def our_best(slug):
 
 
 def today_sub_count(slug):
-    """今天（本地时区）已提交次数。用于高频跑时保护每日额度。"""
+    """今天已提交次数。Kaggle 的每日额度按 UTC 零点重置，所以这里也必须用 UTC，
+    否则北京时间 0:00-8:00 这段会把昨天的提交漏算，导致超额。"""
     import datetime
-    today = datetime.date.today()
+    now = datetime.datetime.utcnow()
+    start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     n = 0
     for x in (kapi.submissions(slug) or []):
         d = x.get('date') or ''
         try:
-            dt = datetime.datetime.strptime(d[:19], '%Y-%m-%d %H:%M:%S').date()
+            dt = datetime.datetime.strptime(d[:19], '%Y-%m-%d %H:%M:%S')
         except Exception:  # noqa: BLE001
             continue
-        if dt == today:
+        if dt >= start:
             n += 1
     return n
 
