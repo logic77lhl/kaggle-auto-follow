@@ -66,7 +66,8 @@
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-973": 127978.0,
    "rosswade/santa-2026-spare-value-annealing-127-827": 127831.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-795": 127796.0,
-   "ozertuu/santa-2026-multi-engine-frontier-lb-127-645": 127645.0
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-645": 127645.0,
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-553": 127553.0
   }
  },
  "ntl": {
@@ -84,6 +85,6 @@
   "pending_submit": []
  },
  "_meta": {
-  "last_run": "2026-11-26T20:00:47Z"
+  "last_run": "2026-11-26T21:42:11Z"
  }
 }
