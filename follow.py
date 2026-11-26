@@ -322,11 +322,14 @@ def follow(comp, max_try=3, dry=False):
         return
 
     cap = daily_cap(slug)
+    # 每场可单独限流：重型 GPU 场次（NTL/CASMI）重跑一次要 20-40 分钟，
+    # 一天烧 4 次会占满 GPU 队列、拖慢其他场次，而且 fork 后经常降级。
+    limit = min(cap - 1, int(cfg.get('max_per_day') or cap - 1))
     for pri, s, r, nks in ordered[:max_try]:
-        # 每日额度守卫：高频跑（每小时）时绝不超额。留 1 次余量给手动补提交。
+        # 每日额度守卫：高频跑时绝不超额。留 1 次余量给手动补提交。
         used = today_sub_count(slug)
-        if used >= cap - 1:
-            print('    [%s] 今日已提交 %d/%d，达额度上限，跳过' % (comp, used, cap))
+        if used >= limit:
+            print('    [%s] 今日已提交 %d/%d（本场上限 %d），跳过' % (comp, used, cap, limit))
             break
         new_slug = '%s-auto-%s' % (cfg['prefix'], re.sub(r'[^a-z0-9]+', '-', r.split('/')[-1].lower())[:28].strip('-'))
         kdir = os.path.join(HERE, 'kernel', new_slug)

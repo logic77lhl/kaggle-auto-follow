@@ -17,7 +17,8 @@
       "prefix": "casmi",
       "check_output": false,
       "enabled": true,
-      "deadline": "2026-12-14"
+      "deadline": "2026-12-14",
+      "max_per_day": 2
     },
     {
       "key": "s6e11",
@@ -37,7 +38,8 @@
       "prefix": "ntl",
       "check_output": false,
       "enabled": true,
-      "deadline": "2027-01-14"
+      "deadline": "2027-01-14",
+      "max_per_day": 2
     },
     {
       "key": "sis",
