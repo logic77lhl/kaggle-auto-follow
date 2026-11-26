@@ -9,7 +9,8 @@
    "jazivxt/boxed-in-sub": 22.0908,
    "avazaku/squares-in-squares-contact-residual-search": 22.0906322388,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
-   "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331
+   "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
+   "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0904423282
   }
  },
  "vqcc": {
@@ -61,7 +62,8 @@
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-994": 127995.0,
    "rosswade/santa-2026-value-set-walk-proved-127-985": 127985.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-973": 127978.0,
-   "rosswade/santa-2026-spare-value-annealing-127-827": 127831.0
+   "rosswade/santa-2026-spare-value-annealing-127-827": 127831.0,
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-795": 127796.0
   }
  },
  "ntl": {
@@ -79,6 +81,6 @@
   "pending_submit": []
  },
  "_meta": {
-  "last_run": "2026-11-26T13:15:42Z"
+  "last_run": "2026-11-26T15:00:49Z"
  }
 }
