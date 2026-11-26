@@ -129,7 +129,7 @@ def emit(rows, as_json, elapsed=None, cached=False):
         if r.get('error'):
             print('%-7s  ! %s' % (r['name'], r['error']))
             continue
-        st = '✅ 在内' if r.get('in200') else ('❌ 差一点' if r.get('in200') is False else '-')
+        st = '[在内]' if r.get('in200') else ('[差一点]' if r.get('in200') is False else '-')
         print('%-7s %-16s %-6d %-7d %-8s %-14s %s' % (
             r['name'], ('%.10g' % r['score']), r['rank'], r['teams'],
             ('%.1f%%' % r['pct']),
