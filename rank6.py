@@ -88,17 +88,50 @@ def fetch(name, slug, lower, timeout=300):
     }
 
 
+def fetch_frontier(name, slug, lower, timeout=300):
+    """公开前沿：分数最好的公开 kernel。"""
+    _sys_path()
+    import kapi
+    try:
+        c = kapi.competition(slug)
+        if not c or not c.get('id'):
+            return {'name': name, 'error': 'no competition'}
+        ks = kapi.kernels(c['id'], pages=3, sort='SCORE_DESCENDING')
+    except Exception as e:  # noqa: BLE001
+        return {'name': name, 'error': type(e).__name__}
+    rows = []
+    for k in ks:
+        v = k.get('bestPublicScore')
+        if v is None:
+            continue
+        a = k.get('author') or {}
+        rows.append((float(v), '%s/%s' % (a.get('userName', ''), k.get('currentUrlSlug', ''))))
+    if not rows:
+        return {'name': name, 'error': 'no scored kernel'}
+    rows.sort(key=lambda x: x[0] if lower else -x[0])
+    best, ref = rows[0]
+    return {'name': name, 'slug': slug, 'lower': lower, 'best': best, 'ref': ref}
+
+
+def _sys_path():
+    p = os.path.join(os.path.expanduser('~'), '.config', 'opencode', 'skills',
+                     'kaggle', 'scripts', 'live')
+    if os.path.isdir(p) and p not in sys.path:
+        sys.path.insert(0, p)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--cache', type=int, default=0, help='秒；>0 时复用缓存')
+    ap.add_argument('--frontier', action='store_true', help='同时列出公开前沿最高分')
     a = ap.parse_args()
 
     if a.cache and os.path.exists(CACHE):
         try:
             data = json.load(open(CACHE, encoding='utf-8'))
             if time.time() - data.get('ts', 0) <= a.cache:
-                return emit(data['rows'], a.json, cached=True)
+                return emit(data['rows'], a.json, cached=True, frontier=a.frontier)
         except Exception:  # noqa: BLE001
             pass
 
@@ -111,11 +144,11 @@ def main():
                   open(CACHE, 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception:  # noqa: BLE001
         pass
-    emit(rows, a.json, elapsed=time.time() - t0)
+    emit(rows, a.json, elapsed=time.time() - t0, frontier=a.frontier)
 
 
-def emit(rows, as_json, elapsed=None, cached=False):
-    if as_json:
+def emit(rows, as_json, elapsed=None, cached=False, frontier=False):
+    if as_json and not frontier:
         print(json.dumps(rows, ensure_ascii=False, indent=1))
         return
     if elapsed is not None:
@@ -134,6 +167,39 @@ def emit(rows, as_json, elapsed=None, cached=False):
             r['name'], ('%.10g' % r['score']), r['rank'], r['teams'],
             ('%.1f%%' % r['pct']),
             ('%.10g' % r['top200']) if r.get('top200') is not None else '-', st))
+    if not frontier:
+        return
+
+    print()
+    t1 = time.time()
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        fr = list(ex.map(lambda c: fetch_frontier(*c), COMPS))
+    by_name = {r['name']: r for r in rows}
+    print('# 公开前沿（拉取 %.1fs）' % (time.time() - t1))
+    print('%-7s %-16s %-16s %-10s %-12s %s' %
+          ('比赛', '我们', '公开最高', '差距', '跟了能否进200', 'kernel'))
+    print('-' * 118)
+    for f in fr:
+        r = by_name.get(f['name'], {})
+        if f.get('error'):
+            print('%-7s  ! %s' % (f['name'], f['error']))
+            continue
+        ours = r.get('score')
+        best = f['best']
+        lower = f['lower']
+        gap = (ours - best) if lower else (best - ours)
+        t200 = r.get('top200')
+        verdict = '-'
+        if t200 is not None:
+            ok = (best < t200) if lower else (best > t200)
+            verdict = '[能进]' if ok else '[仍不够]'
+        print('%-7s %-16s %-16s %-10s %-12s %s' % (
+            f['name'], ('%.10g' % ours) if ours is not None else '-',
+            '%.10g' % best, ('%+.6g' % -gap if gap > 0 else '已最优'), verdict,
+            f['ref'][:52]))
+    if as_json:
+        print()
+        print(json.dumps(fr, ensure_ascii=False, indent=1))
 
 
 if __name__ == '__main__':
