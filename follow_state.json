@@ -36,12 +36,13 @@
  },
  "s6e11": {
   "tried": {
-   "daoviet/s6e11-on-the-journey-to-your-first-top-100": null,
+   "daoviet/s6e11-on-the-journey-to-your-first-top-100": 0.9572,
    "davutkursun/s6e11-what-a-board-model-learns": null,
    "malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion": null,
    "mzishran/credit-card-fraud-from-step-u-to-rank-fusion": null,
    "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687": 0.95687,
-   "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation": 0.95726
+   "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation": 0.95726,
+   "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements": 0.95725
   }
  },
  "santa": {
@@ -50,7 +51,8 @@
    "ozertuu/santa-2026-starter-notebook": null,
    "pardheev/130-897-best-public-score-santa-2026": null,
    "avazaku/elf-calc-live-range-compactor": 128087.0,
-   "ozertuu/santa-2026-multi-engine-frontier-lb-128-080": 128083.0
+   "ozertuu/santa-2026-multi-engine-frontier-lb-128-080": 128083.0,
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-994": 127995.0
   }
  },
  "ntl": {
@@ -68,6 +70,6 @@
   "pending_submit": []
  },
  "_meta": {
-  "last_run": "2026-11-26T06:53:17Z"
+  "last_run": "2026-11-26T08:30:44Z"
  }
 }
