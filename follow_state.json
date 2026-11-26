@@ -56,7 +56,8 @@
    "avazaku/elf-calc-live-range-compactor": 128087.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-128-080": 128083.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-994": 127995.0,
-   "rosswade/santa-2026-value-set-walk-proved-127-985": 127985.0
+   "rosswade/santa-2026-value-set-walk-proved-127-985": 127985.0,
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-973": 127978.0
   }
  },
  "ntl": {
@@ -74,6 +75,6 @@
   "pending_submit": []
  },
  "_meta": {
-  "last_run": "2026-11-26T10:00:51Z"
+  "last_run": "2026-11-26T11:45:31Z"
  }
 }
