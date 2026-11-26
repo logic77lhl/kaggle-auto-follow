@@ -46,10 +46,36 @@ if os.path.isdir(_local_kapi):
     sys.path.insert(0, _local_kapi)
 
 import kapi            # noqa: E402
-from follow import COMPS, follow  # noqa: E402
+from follow import COMPS, follow, load_state, save_state  # noqa: E402
 
 LOG = os.path.join(HERE, 'follow_log.txt')
 ORDER = list(COMPS.keys())  # 由 competitions.json 决定，加赛/退赛只改 JSON
+MIN_GAP_MIN = 90  # 本地与云端共用状态：90 分钟内跑过就不再跑，避免两边同时 fork/提交
+
+
+def last_run_age_min():
+    try:
+        st = load_state()
+        v = (st.get('_meta') or {}).get('last_run')
+        if not v:
+            return None
+        import datetime
+        dt = datetime.datetime.fromisoformat(v.replace('Z', '+00:00'))
+        now = datetime.datetime.now(datetime.timezone.utc)
+        return (now - dt).total_seconds() / 60.0
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def mark_run():
+    try:
+        import datetime
+        st = load_state()
+        st.setdefault('_meta', {})['last_run'] = \
+            datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        save_state(st)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def competition_alive(slug):
@@ -123,6 +149,12 @@ def main():
         return
     try:
         log('follow_all 开始')
+        age = last_run_age_min()
+        if age is not None and age < MIN_GAP_MIN and '--force' not in sys.argv:
+            log('上次运行在 %.0f 分钟前（< %d），本次跳过（加 --force 可强制）'
+                % (age, MIN_GAP_MIN))
+            return
+        mark_run()
         if not network_ok():
             log('网络不可用（DNS 解析失败），本次跳过，等下次触发')
             return

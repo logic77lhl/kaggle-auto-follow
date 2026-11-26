@@ -170,6 +170,24 @@ def today_sub_count(slug):
     return n
 
 
+def minutes_since_last_submission(slug):
+    """距该场最近一次提交的分钟数（Kaggle 的 date 是 UTC）。"""
+    import datetime
+    subs = _retry(lambda: kapi.submissions(slug)) or []
+    best = None
+    for x in subs:
+        d = x.get('date') or ''
+        try:
+            dt = datetime.datetime.strptime(d[:19], '%Y-%m-%d %H:%M:%S')
+        except Exception:  # noqa: BLE001
+            continue
+        if best is None or dt > best:
+            best = dt
+    if best is None:
+        return None
+    return (datetime.datetime.utcnow() - best).total_seconds() / 60.0
+
+
 def daily_cap(slug):
     """比赛允许的一天最大提交次数。"""
     c = _competition(slug)
@@ -234,6 +252,13 @@ def follow(comp, max_try=3, dry=False):
         return (s < old) if lower else (s > old)
     ours, rank, teams = our_best(slug)
     print('[%s] 我们 %s  rank %s/%s' % (comp, ours, rank, teams))
+
+    # 防重复烧额度：本地计划任务和云端可能几乎同时跑，谁先提交谁算数。
+    # 45 分钟内该场已经有提交过，本轮直接跳过（读的是 Kaggle 真实提交时间，不依赖本地状态）。
+    gap = minutes_since_last_submission(slug)
+    if gap is not None and gap < 45:
+        print('[%s] 最近一次提交在 %.0f 分钟前（<45），本轮跳过' % (comp, gap))
+        return
 
     cands = candidates(slug, lower)
     print('[%s] 前沿前 %d: %s' % (comp, len(cands),
