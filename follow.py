@@ -391,15 +391,14 @@ def follow(comp, max_try=3, dry=False):
                 print('    运行未成功')
                 tried[r] = s
                 continue
-        # 检查产出
-        # 注意：CASMI / NTL 这类 code competition 提交时会重跑 kernel 取文件，
-        # 所以产出检查只是"可见测试集"上的预检。下载超时（CASMI 产出可达数百 MB）
-        # 不应直接放弃，降级为警告并继续提交。
+        # 产出预检：只有"要提交本地文件"的场景才有意义。我们现在一律用 -k
+        # （kernel-ref）提交，文件下载纯属浪费——单个大产出能把 20 分钟预算吃光，
+        # 这正是云端 job 超时的元凶之一。默认跳过，需要时用 FOLLOW_CHECK_OUTPUT=1 打开。
         out = os.path.join(kdir, '_out')
         fpath = os.path.join(out, fname)
-        if cfg.get('check_output', True):
+        if cfg.get('check_output', True) and os.environ.get('FOLLOW_CHECK_OUTPUT') == '1':
             try:
-                krun(['kernels', 'output', '%s/%s' % (USER, new_slug), '-p', out], timeout=1200)
+                krun(['kernels', 'output', '%s/%s' % (USER, new_slug), '-p', out], timeout=600)
             except Exception as e:  # noqa: BLE001
                 print('    产出下载超时/失败（%s），仍按 kernel-ref 提交' % type(e).__name__)
             if os.path.exists(fpath):
@@ -407,7 +406,7 @@ def follow(comp, max_try=3, dry=False):
             else:
                 print('    未取到产出文件，仍按 kernel-ref 提交')
         else:
-            print('    code competition：跳过产出预检，直接 kernel-ref 提交')
+            print('    跳过产出预检，直接 kernel-ref 提交')
         q = None
         submitted = False
         # 云端实测：单次 submit 可能长时间无响应（300s×5 曾把整个 job 拖死）。
