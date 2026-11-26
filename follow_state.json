@@ -6,7 +6,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0908
+   "jazivxt/boxed-in-sub": 22.0908,
+   "avazaku/squares-in-squares-contact-residual-search": 22.0906322388
   }
  },
  "vqcc": {
@@ -54,6 +55,10 @@
    "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie": null,
    "ranjeet258/name-that-llm-sibling-odds": null,
    "lightningv08/0-724-glm-pb115-sibling-odds-qwen3-8-27b": 0.724
-  }
+  },
+  "pending_submit": [
+   "ntl-auto-name-that-llm-pb115-coverage",
+   "ntl-auto-0-724-which-llms-look-alike"
+  ]
  }
 }
