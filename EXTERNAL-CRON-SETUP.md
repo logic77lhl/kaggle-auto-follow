@@ -1,95 +1,164 @@
-# 外部心跳配置手册（cron-job.org 定时触发 GitHub Actions）
+# 外部心跳配置（cron-job.org → GitHub Actions）
 
-> 为什么需要：GitHub 免费私有仓库的 scheduled workflow 从 2026-11-02 起不自动触发（官方已知限制）。
-> 解法：用外部定时器 cron-job.org 定时 POST 触发 workflow_dispatch。免费、无需服务器。
-> 配好之后：GitHub 自己的 schedule 坏不坏都无所谓，cron-job.org 准点替我们敲门。
+**目的**：GitHub 自带的 schedule 是 best-effort（实测会延迟 2 小时、甚至整天不触发）。
+用外部服务每 2 小时 POST 一次 `workflow_dispatch`，让跟随器**稳定**跑起来。
 
----
-
-## 第一步：生成 fine-grained PAT（GitHub 网页）
-
-1. 打开 GitHub，右上头像 → **Settings**
-2. 左侧最底部 → **Developer settings**
-3. **Personal access tokens** → **Fine-grained tokens** → 右上 **Generate new token**
-4. 填写：
-   - **Token name**: `kaggle-follow-cron`（随便起）
-   - **Expiration**: 选 **1 year**（一年后需重新生成并更新 cron-job.org）
-   - **Repository access**: 选 **Only select repositories** → 勾选 `logic77lhl/kaggle-auto-follow`
-   - **Permissions** → 展开 **Repository permissions** → 找到 **Actions** → 设为 **Read and write**
-   - 其它权限全部保持 **No access**（最小权限）
-5. 点 **Generate token**
-6. **立刻复制** token（形如 `github_pat_xxxx`，只显示这一次，关掉就没了）
+**目标结果**：GitHub Actions 每 2 小时出现一次 `workflow_dispatch` 运行，日志里有真实提交。
 
 ---
 
-## 第二步：cron-job.org 建定时任务
+## 第 0 步：确认参数（照抄，不用改）
 
-1. 打开 https://cron-job.org → **Sign up** 免费注册（不需要信用卡），验证邮箱后进 Dashboard
-2. 点 **CREATE CRONJOB**
-3. 填写：
+| 项 | 值 |
+|---|---|
+| 仓库 | `logic77lhl/kaggle-auto-follow` |
+| 分支 | `master` |
+| workflow 文件 | `follow.yml` |
+
+---
+
+## 第 1 步：创建 fine-grained PAT
+
+1. 打开 <https://github.com/settings/personal-access-tokens/new>
+2. 填写：
 
 | 字段 | 填什么 |
 |---|---|
-| **Title** | `Kaggle Auto-Follow` |
+| **Token name** | `kaggle-follow-heartbeat` |
+| **Expiration** | 1 year（到期前 GitHub 会提醒） |
+| **Resource owner** | `logic77lhl` |
+| **Repository access** | 选 **Only select repositories** → 只勾 `kaggle-auto-follow` |
+
+3. 展开 **Permissions** → **Repository permissions**，只改这一项：
+
+| 权限 | 设为 |
+|---|---|
+| **Actions** | **Read and write** |
+
+> `Metadata` 会自动变成 Read-only，这是正常的，不用动。
+> 其他权限全部保持 **No access**。
+
+4. 点 **Generate token**
+5. 复制得到的 `github_pat_...`
+
+> ⚠️ 这个 token 只显示一次。**不要发给我，不要贴到聊天里**，直接粘到 cron-job.org。
+
+---
+
+## 第 2 步：注册 / 登录 cron-job.org
+
+1. 打开 <https://cron-job.org> → **Sign up**（免费）
+2. 邮箱验证后登录 → 进入 **Console** <https://console.cron-job.org/>
+
+免费额度足够：50 个任务、最小间隔 1 分钟。
+
+---
+
+## 第 3 步：创建任务
+
+Console → 右上 **CREATE CRONJOB**，按下表填：
+
+### 3.1 基本信息
+
+| 字段 | 填什么 |
+|---|---|
+| **Title** | `kaggle-follow-heartbeat` |
 | **URL** | `https://api.github.com/repos/logic77lhl/kaggle-auto-follow/actions/workflows/follow.yml/dispatches` |
-| **Enable job** | 勾选 ✅ |
-| **Save responses in job history** | 勾选 ✅（方便看每次结果） |
+| **Enable job** | ✅ 勾上 |
+| **Request method** | **POST**（默认是 GET，必须改） |
 
-4. **Schedule（执行时间）**
-   - 优先用 cron 表达式（Advanced / 自定义）：`17 1,9,17 * * *`
-     （UTC 01:17 / 09:17 / 17:17 = 北京 09:17 / 17:17 / 次日 01:17）
-   - **重要**：cron-job.org 的时区在账户设置里，**设成 UTC**（和表达式一致）。若设成北京时间，表达式要改成 `17 9,17,1 * * *` 之类——统一用 UTC 最不容易错。
-   - 如果界面不支持一天多个时间点，就建 3 个 job，各设一个时间（免费无限 job）。
+### 3.2 Headers（点 "SHOW ADVANCED" / "Headers" 逐条加）
 
-5. **Request method**: 选 **POST**
+| Key | Value |
+|---|---|
+| `Authorization` | `Bearer github_pat_你的token`（注意 Bearer 后面有一个空格） |
+| `Accept` | `application/vnd.github+json` |
+| `Content-Type` | `application/json` |
+| `X-GitHub-Api-Version` | `2022-11-28` |
 
-6. **Headers**（加 3 条）：
-   ```
-   Authorization: Bearer github_pat_你的token
-   Accept: application/vnd.github+json
-   Content-Type: application/json
-   ```
+### 3.3 Request body
 
-7. **Request body**（原样填，注意是 JSON）：
-   ```json
-   {"ref":"master"}
-   ```
+选 **Raw / JSON**，粘贴：
 
-8. 点 **SAVE** 保存
+```json
+{"ref":"master"}
+```
 
----
+### 3.4 频率（Schedule）
 
-## 第三步：验证（关键，别跳过）
+| 字段 | 填什么 |
+|---|---|
+| **Execution schedule** | **Every 2 hours**（或 Custom → 每 2 小时） |
+| 分钟偏移 | 如果能选，填 **17**（错开整点，避开 GitHub 高峰） |
 
-1. 在 cron-job.org 该 job 页面点 **Execute now**（立即测试）
-2. 看返回状态：
-   - **204 No Content** = ✅ **成功**（GitHub workflow_dispatch 成功就返回 204，不是 200，别以为失败）
-   - 401 = token 错/没带
-   - 403 = token 权限不足（Actions 没给 write）
-   - 404 = 仓库名/workflow 文件名/分支名不对（注意是私有仓，认证不对时 GitHub 故意返回 404）
-   - 422 = body 里 ref 不对或分支不存在
-3. 同时去 GitHub 仓库 **Actions** 页看，应该立刻出现一次 `workflow_dispatch` 运行
+### 3.5 保存
+
+点 **CREATE / SAVE**。
 
 ---
 
-## 配好之后
+## 第 4 步：立刻测试（关键一步）
 
-- **比赛变动（加赛/退赛/改配置）**：只改 `competitions.json` 然后 `git push`，**不用碰 cron-job.org**
-- **只有这些才需要改 cron-job.org**：
-  - 改触发频率（比如一天 3 次 → 5 次）
-  - 仓库名 / `follow.yml` 文件名 / `master` 分支名变了
-  - PAT 一年后过期（重新生成，更新 header）
-- **cron-job.org 只管"几点敲门"，门里有什么比赛它不管** —— 完全解耦
+在任务列表里点 **TEST RUN**（或 "Run now"）。
+
+**必须看到 HTTP 状态码 204。** 204 = 成功，GitHub 已接受派发。
+
+对照表：
+
+| 返回码 | 含义 | 怎么办 |
+|---|---|---|
+| **204** | ✅ 成功 | 继续第 5 步 |
+| `401` | token 无效/过期 | 重新复制 token，检查 `Bearer ` 前缀和空格 |
+| `403` | 权限不足 | PAT 的 **Actions** 必须是 **Read and write** |
+| `404` | 仓库或 workflow 路径错 | 检查 URL 拼写、分支名 `master` |
+| `422` | body/ref 错 | body 必须是 `{"ref":"master"}` |
 
 ---
 
-## 常见问题
+## 第 5 步：验证真的跑起来了
 
-**Q: cron-job.org 免费版够吗？**
-够。免费无限 job、每分钟最多 1 次（我们一天 3 次）、支持自定义 POST/header/body、有执行历史和失败邮件通知。
+等 1–2 分钟，然后打开：
 
-**Q: token 放 cron-job.org 安全吗？**
-用的是 fine-grained PAT，只对这一个仓库有 Actions:write，其它仓库/权限都没有。即使泄露，影响面也仅限"能触发这个仓库的 workflow"。一年轮换一次。
+<https://github.com/logic77lhl/kaggle-auto-follow/actions>
 
-**Q: GitHub 的 schedule 要不要删掉？**
-不用删。留着无害——哪天 GitHub 修好了它会多触发几次，但 `daily_cap` 守卫会挡住超额提交。cron-job.org 是主力。
+应该出现一条 **workflow_dispatch** 运行，触发者是 `logic77lhl`（不是 GitHub 的 schedule）。
+
+点进去看日志，正常应该看到：
+
+```
+follow_all 开始
+--- casmi --- (deadline 2026-12-14)
+...
+follow_all 结束
+Successfully rebased and updated refs/heads/master
+```
+
+再确认状态回写：仓库最新 commit 会出现 `chore: auto follow state [skip ci]`。
+
+---
+
+## 安全须知
+
+- token **只**放在 cron-job.org 的 Header 里，不要写进仓库、不要发给我
+- 权限只给了这一个仓库的 Actions，泄漏也只能触发 workflow，碰不到别的仓库
+- 1 年后过期，GitHub 会提前邮件提醒；到期后重新生成一个替换 Header 即可
+- 如果怀疑泄漏：<https://github.com/settings/personal-access-tokens> 一键 Revoke，再建新的
+
+---
+
+## 配完之后
+
+告诉我一声「配好了」，我会从这边核验：
+
+```powershell
+gh run list -R logic77lhl/kaggle-auto-follow --limit 10
+```
+
+看 `workflow_dispatch` 是否每 2 小时稳定出现。如果间隔不对或没出现，我再帮你调。
+
+---
+
+## 备用方案（如果 cron-job.org 用不了）
+
+任何能发 HTTP POST 的定时服务都行（UptimeRobot 的 heartbeat、EasyCron、自己的 VPS）。
+只要满足：**POST + 上面那 4 个 Header + body `{"ref":"master"}`**。
