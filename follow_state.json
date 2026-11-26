@@ -56,11 +56,10 @@
    "dennis6886/glm-user-prefix-guarded-fable-return": null,
    "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie": null,
    "ranjeet258/name-that-llm-sibling-odds": null,
-   "lightningv08/0-724-glm-pb115-sibling-odds-qwen3-8-27b": 0.724
+   "lightningv08/0-724-glm-pb115-sibling-odds-qwen3-8-27b": 0.724,
+   "mathleteutd/name-that-llm-pb115-coverage-sibling-odds": 0.725,
+   "asteriospanoras/0-724-which-llms-look-alike-error-map-and-ideas": 0.724
   },
-  "pending_submit": [
-   "ntl-auto-name-that-llm-pb115-coverage",
-   "ntl-auto-0-724-which-llms-look-alike"
-  ]
+  "pending_submit": []
  }
 }

@@ -371,9 +371,11 @@ def follow(comp, max_try=3, dry=False):
                 if new_slug not in pend:
                     pend.append(new_slug)
                 st.setdefault(comp, {})['pending_submit'] = pend
+                # 注意：tried 必须在 save_state 之前写，否则下一轮会重复 fork 同一个源
+                tried[r] = s
+                st.setdefault(comp, {})['tried'] = tried
                 save_state(st)
                 print('    2 分钟内未 COMPLETE，记入待提交（下次接力）')
-                tried[r] = s
                 continue
         else:
             ok = False
