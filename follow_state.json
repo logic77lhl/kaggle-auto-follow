@@ -46,7 +46,8 @@
    "asteriospanoras/santa-2026-best-public-score-a-gift-per-run": null,
    "ozertuu/santa-2026-starter-notebook": null,
    "pardheev/130-897-best-public-score-santa-2026": null,
-   "avazaku/elf-calc-live-range-compactor": 128087.0
+   "avazaku/elf-calc-live-range-compactor": 128087.0,
+   "ozertuu/santa-2026-multi-engine-frontier-lb-128-080": 128083.0
   }
  },
  "ntl": {
@@ -58,7 +59,8 @@
    "ranjeet258/name-that-llm-sibling-odds": null,
    "lightningv08/0-724-glm-pb115-sibling-odds-qwen3-8-27b": 0.724,
    "mathleteutd/name-that-llm-pb115-coverage-sibling-odds": 0.725,
-   "asteriospanoras/0-724-which-llms-look-alike-error-map-and-ideas": 0.724
+   "asteriospanoras/0-724-which-llms-look-alike-error-map-and-ideas": 0.724,
+   "mizeroluckygall/glm-pb115-qwen3-8-27b-sibling-odds-ensemble": 0.724
   },
   "pending_submit": []
  }
