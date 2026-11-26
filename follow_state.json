@@ -47,7 +47,8 @@
    "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation": 0.95726,
    "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements": 0.95725,
    "mzishran/credit-card-fraud-extending-step-ag": 0.9572,
-   "rishabhbafnaiiitd/credit-card-fraud-beginner-friendly-sota-guide": 0.95726
+   "rishabhbafnaiiitd/credit-card-fraud-beginner-friendly-sota-guide": 0.95726,
+   "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-95727": 0.95727
   },
   "pending_submit": [
    "s6e11-auto-s6e11-fraud-signal-rank-fusi"
@@ -82,6 +83,6 @@
   "pending_submit": []
  },
  "_meta": {
-  "last_run": "2026-11-26T16:45:26Z"
+  "last_run": "2026-11-26T18:15:34Z"
  }
 }
