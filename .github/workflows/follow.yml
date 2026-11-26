@@ -1,8 +1,8 @@
 name: Kaggle Auto-Follow
 
-# 最小权限：只需读代码。不给写权限，防止 token 泄漏时横向移动。
+# 最小权限：读代码 + 回写跟随状态（否则云端每轮都会重复提交同一个 kernel）
 permissions:
-  contents: read
+  contents: write
 
 # 每天自动追六场公开前沿。错开整点（UTC 1:17 = 北京 9:17），避开 GitHub 整点高峰延迟。
 # 第一阶段每天一次；稳定后加 21:17 并保持互斥（follow_all.py 的文件锁）。
@@ -18,7 +18,7 @@ on:
 jobs:
   follow:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,6 +43,16 @@ jobs:
           ALL_PROXY: ""
           NO_PROXY: "*"
         run: python -u follow_all.py 2>&1 | tee follow_run.log
+
+      - name: Persist follow state
+        if: always()
+        run: |
+          git config user.name "kaggle-auto-follow"
+          git config user.email "actions@users.noreply.github.com"
+          git add follow_state.json follow_log.txt 2>/dev/null || true
+          git commit -m "chore: auto follow state [skip ci]" || echo "no state change"
+          git pull --rebase --autostash || true
+          git push || echo "push failed (non-fatal)"
 
       - name: Upload log
         if: always()

@@ -69,6 +69,18 @@ def competition_alive(slug):
         return True, '检查失败-保守继续'
 
 
+def network_ok():
+    """开工前的网络预检：DNS 都解析不了就直接退出，避免六场各刷一遍 traceback。"""
+    import socket
+    for host in ('api.kaggle.com', 'www.kaggle.com'):
+        try:
+            socket.getaddrinfo(host, 443)
+            return True
+        except Exception:  # noqa: BLE001
+            continue
+    return False
+
+
 def log(msg):
     line = '[%s] %s' % (datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), msg)
     print(line)
@@ -111,6 +123,9 @@ def main():
         return
     try:
         log('follow_all 开始')
+        if not network_ok():
+            log('网络不可用（DNS 解析失败），本次跳过，等下次触发')
+            return
         for c in ORDER:
             try:
                 alive, dl = competition_alive(COMPS[c]['slug'])

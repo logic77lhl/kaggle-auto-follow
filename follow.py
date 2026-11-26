@@ -125,8 +125,31 @@ def save_state(s):
     json.dump(s, open(STATE, 'w', encoding='utf-8'), indent=1)
 
 
+def _retry(fn, tries=3, base_delay=3):
+    """网络抖动重试。失败返回 None，绝不让单场把整轮拖崩。"""
+    last = None
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(base_delay * (i + 1))
+    print('    [网络] 重试 %d 次仍失败: %s' % (tries, last))
+    return None
+
+
+def _competition(slug):
+    """取比赛元数据；网络失败返回 None（调用方必须处理）。"""
+    c = _retry(lambda: kapi.competition(slug))
+    if not c or not c.get('id'):
+        return None
+    return c
+
+
 def our_best(slug):
-    rows = kapi.leaderboard(slug)
+    rows = _retry(lambda: kapi.leaderboard(slug))
+    if not rows:
+        return (None, None, 0)
     me = next((x for x in rows if (x.get('TeamName') or '').strip().lower() == 'dan mx'), None)
     return (float(me.get('Score')), int(me.get('Rank')), len(rows)) if me else (None, None, len(rows))
 
@@ -149,8 +172,9 @@ def today_sub_count(slug):
 
 def daily_cap(slug):
     """比赛允许的一天最大提交次数。"""
+    c = _competition(slug)
     try:
-        return int(kapi.competition(slug).get('maxDailySubmissions') or 5)
+        return int((c or {}).get('maxDailySubmissions') or 5)
     except Exception:  # noqa: BLE001
         return 5
 
@@ -159,8 +183,10 @@ def candidates(slug, lower, topn=8):
     """返回 (score, ref, nks)。nks 直接从 ListKernels 的 dataSources 数出来，
     不再逐个 pull metadata（每个省 ~1.4s）。已实测 dataSources 的
     KERNEL_VERSION 计数 == metadata 的 kernel_sources 数。"""
-    c = kapi.competition(slug)
-    ks = kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')
+    c = _competition(slug)
+    if not c:
+        raise RuntimeError('比赛元数据获取失败（网络不可用）')
+    ks = _retry(lambda: kapi.kernels(c['id'], pages=6, sort='SCORE_DESCENDING')) or []
     rows = []
     for k in ks:
         s = k.get('bestPublicScore')
@@ -383,21 +409,31 @@ def follow(comp, max_try=3, dry=False):
         else:
             print('    code competition：跳过产出预检，直接 kernel-ref 提交')
         q = None
-        for attempt in range(5):
+        submitted = False
+        # 云端实测：单次 submit 可能长时间无响应（300s×5 曾把整个 job 拖死）。
+        # 改为 2 次 × 90s，失败就记入 pending_submit 交给下一轮接力。
+        for attempt in range(2):
             q = krun(['competitions', 'submit', '-c', slug, '-k', '%s/%s' % (USER, new_slug),
-                      '-v', '1', '-f', fname, '-m', 'auto-follow %s' % r], timeout=300)
+                      '-v', '1', '-f', fname, '-m', 'auto-follow %s' % r], timeout=90)
             out = (q.stdout or '') + (q.stderr or '')
             if 'Submission ref' in out:
+                submitted = True
                 break
             # 400 竞态（版本刚 push 还没在提交服务注册）通常几秒内就好，短退避
-            delay = 3 * (attempt + 1)
-            print('    第 %d 次提交未成功，%ds 后重试: %s' % (
-                attempt + 1, delay, out.strip().splitlines()[-1][:60] if out.strip() else ''))
-            time.sleep(delay)
+            print('    第 %d 次提交未成功: %s' % (
+                attempt + 1, out.strip().splitlines()[-1][:80] if out.strip() else '超时/无输出'))
+            time.sleep(5 * (attempt + 1))
         out = ((q.stdout or '') + (q.stderr or '')) if q else ''
         print('    ', out.strip().splitlines()[-1][:120] if out.strip() else '无输出')
-        tried[r] = s
-        st.setdefault(comp, {})['tried'] = tried
+        if submitted:
+            tried[r] = s
+            st.setdefault(comp, {})['tried'] = tried
+        else:
+            # 提交失败不要记为"已试"，否则这个候选永远丢失
+            pend = st.setdefault(comp, {}).setdefault('pending_submit', [])
+            if new_slug not in pend:
+                pend.append(new_slug)
+            print('    提交失败，记入待提交队列（下轮接力）')
         save_state(st)
         break
 
