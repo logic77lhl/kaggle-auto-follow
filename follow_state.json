@@ -11,14 +11,15 @@
   }
  },
  "vqcc": {
-  "tried": [
-   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction",
-   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies",
-   "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp",
-   "ozertuu/25-218-starter-notebook",
-   "ozertuu/google-quantum-ai-vqcc-33-170330",
-   "ozertuu/google-quantum-ai-vqcc-33-17067-sota-apex"
-  ]
+  "tried": {
+   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": null,
+   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.25229,
+   "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp": null,
+   "ozertuu/25-218-starter-notebook": null,
+   "ozertuu/google-quantum-ai-vqcc-33-170330": null,
+   "ozertuu/google-quantum-ai-vqcc-33-17067-sota-apex": null,
+   "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-25564": 33.25564
+  }
  },
  "casmi": {
   "tried": [
@@ -41,11 +42,12 @@
   }
  },
  "santa": {
-  "tried": [
-   "asteriospanoras/santa-2026-best-public-score-a-gift-per-run",
-   "ozertuu/santa-2026-starter-notebook",
-   "pardheev/130-897-best-public-score-santa-2026"
-  ]
+  "tried": {
+   "asteriospanoras/santa-2026-best-public-score-a-gift-per-run": null,
+   "ozertuu/santa-2026-starter-notebook": null,
+   "pardheev/130-897-best-public-score-santa-2026": null,
+   "avazaku/elf-calc-live-range-compactor": 128087.0
+  }
  },
  "ntl": {
   "tried": {
