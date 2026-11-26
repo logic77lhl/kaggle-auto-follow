@@ -20,7 +20,9 @@
    "ozertuu/25-218-starter-notebook": null,
    "ozertuu/google-quantum-ai-vqcc-33-170330": null,
    "ozertuu/google-quantum-ai-vqcc-33-17067-sota-apex": null,
-   "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-25564": 33.25564
+   "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-25564": 33.25564,
+   "zhuangbility/qcc-v23-our-refit-b183c793-lb-33-25737": 33.25737,
+   "alexchilton/33-25-lb-which-circuits-survive-private-salt": 33.25737
   }
  },
  "casmi": {
@@ -42,7 +44,8 @@
    "mzishran/credit-card-fraud-from-step-u-to-rank-fusion": null,
    "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687": 0.95687,
    "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation": 0.95726,
-   "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements": 0.95725
+   "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements": 0.95725,
+   "mzishran/credit-card-fraud-extending-step-ag": 0.9572
   }
  },
  "santa": {
@@ -52,7 +55,8 @@
    "pardheev/130-897-best-public-score-santa-2026": null,
    "avazaku/elf-calc-live-range-compactor": 128087.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-128-080": 128083.0,
-   "ozertuu/santa-2026-multi-engine-frontier-lb-127-994": 127995.0
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-994": 127995.0,
+   "rosswade/santa-2026-value-set-walk-proved-127-985": 127985.0
   }
  },
  "ntl": {
@@ -70,6 +74,6 @@
   "pending_submit": []
  },
  "_meta": {
-  "last_run": "2026-11-26T08:30:44Z"
+  "last_run": "2026-11-26T10:00:51Z"
  }
 }
