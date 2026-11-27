@@ -56,7 +56,8 @@
    "rishabhbafnaiiitd/credit-card-fraud-beginner-friendly-sota-guide": 0.95726,
    "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-95727": 0.95727,
    "mzishran/credit-card-fraud-rank-corrections-and-risk-zone": 0.95727,
-   "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-9574": 0.9574
+   "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-9574": 0.9574,
+   "avazaku/s6e11-distance-to-fraud-support": 0.95754
   },
   "pending_submit": [
    "s6e11-auto-s6e11-fraud-signal-rank-fusi"
@@ -85,7 +86,8 @@
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-327": 127327.0,
    "ishankarnick/santa-2026-frontier-programs-127-323": 127323.0,
    "ishankarnick/santa-2026-frontier-programs-127-316": 127316.0,
-   "b05204047elias/santa-2026-where-3-000-steps-hide-127-280": 127280.0
+   "b05204047elias/santa-2026-where-3-000-steps-hide-127-280": 127280.0,
+   "dennis6886/santa-2026-132391-step-public-baseline": 127240.0
   }
  },
  "ntl": {
@@ -111,6 +113,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T16:45:32Z"
+  "last_run": "2026-11-27T18:30:39Z"
  }
 }
