@@ -12,7 +12,8 @@
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
    "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0904423282,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08980": 22.089796426,
-   "jonathan1506/129-top-5-1-22-08955-fault-dp-fq-stretch": 22.08955167
+   "jonathan1506/129-top-5-1-22-08955-fault-dp-fq-stretch": 22.08955167,
+   "jonathan1506/163-top-6-4-22-08949-fault-dp-fq-stretch": 22.0894935813
   }
  },
  "vqcc": {
@@ -78,7 +79,8 @@
    "ishankarnick/santa-2026-frontier-programs-127-466": 127466.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-442": 127443.0,
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-359": 127359.0,
-   "ozertuu/santa-2026-multi-engine-frontier-lb-127-341": 127342.0
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-341": 127342.0,
+   "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-327": 127327.0
   }
  },
  "ntl": {
@@ -104,6 +106,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T10:15:31Z"
+  "last_run": "2026-11-27T11:45:32Z"
  }
 }
