@@ -31,19 +31,23 @@
   }
  },
  "casmi": {
-  "tried": [
-   "dennis6886/casmi26-0-468-balanced-acquisition-evidence",
-   "evgendvorkin/spectra-to-structures-deep-eda-molecular-clues",
-   "flexonafft/casmi26-anchored-spectral-network",
-   "goodpjw2008/enveda-casmi-stack-aprior-uniq-lb-0-498",
-   "heliosli/casmi26-0-498-public-demo",
-   "jnliang/casmi-e064-follow-0500",
-   "kozykappa/casmi26-0501-0502-e180x-npx"
+  "tried": {
+   "dennis6886/casmi26-0-468-balanced-acquisition-evidence": null,
+   "evgendvorkin/spectra-to-structures-deep-eda-molecular-clues": null,
+   "flexonafft/casmi26-anchored-spectral-network": null,
+   "goodpjw2008/enveda-casmi-stack-aprior-uniq-lb-0-498": null,
+   "heliosli/casmi26-0-498-public-demo": null,
+   "jnliang/casmi-e064-follow-0500": null,
+   "kozykappa/casmi26-0501-0502-e180x-npx": null,
+   "koushikrudra/lb-0-51-casmi2-kmax-1": 0.51
+  },
+  "pending_submit": [
+   "casmi-auto-lb-0-51-casmi2-kmax-1"
   ]
  },
  "s6e11": {
   "tried": {
-   "daoviet/s6e11-on-the-journey-to-your-first-top-100": 0.9574,
+   "daoviet/s6e11-on-the-journey-to-your-first-top-100": 0.95758,
    "davutkursun/s6e11-what-a-board-model-learns": null,
    "malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion": null,
    "mzishran/credit-card-fraud-from-step-u-to-rank-fusion": null,
@@ -81,7 +85,8 @@
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-359": 127359.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-341": 127342.0,
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-327": 127327.0,
-   "ishankarnick/santa-2026-frontier-programs-127-323": 127323.0
+   "ishankarnick/santa-2026-frontier-programs-127-323": 127323.0,
+   "ishankarnick/santa-2026-frontier-programs-127-316": 127316.0
   }
  },
  "ntl": {
@@ -107,6 +112,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T13:15:32Z"
+  "last_run": "2026-11-27T15:00:48Z"
  }
 }
