@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0897952749,
+   "jazivxt/boxed-in-sub": 22.0894935821,
    "avazaku/squares-in-squares-contact-residual-search": 22.0906322388,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -77,7 +77,8 @@
    "ishankarnick/santa-2026-frontier-programs-127-478": 127478.0,
    "ishankarnick/santa-2026-frontier-programs-127-466": 127466.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-442": 127443.0,
-   "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-359": 127359.0
+   "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-359": 127359.0,
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-341": 127342.0
   }
  },
  "ntl": {
@@ -103,6 +104,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T08:45:29Z"
+  "last_run": "2026-11-27T10:15:31Z"
  }
 }
