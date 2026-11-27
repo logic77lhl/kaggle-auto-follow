@@ -11,7 +11,8 @@
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
    "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0904423282,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08980": 22.089796426
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08980": 22.089796426,
+   "jonathan1506/129-top-5-1-22-08955-fault-dp-fq-stretch": 22.08955167
   }
  },
  "vqcc": {
@@ -41,7 +42,7 @@
  },
  "s6e11": {
   "tried": {
-   "daoviet/s6e11-on-the-journey-to-your-first-top-100": 0.9572,
+   "daoviet/s6e11-on-the-journey-to-your-first-top-100": 0.9574,
    "davutkursun/s6e11-what-a-board-model-learns": null,
    "malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion": null,
    "mzishran/credit-card-fraud-from-step-u-to-rank-fusion": null,
@@ -73,7 +74,8 @@
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-553": 127553.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-531": 127531.0,
    "ishankarnick/santa-2026-frontier-programs-127-478": 127478.0,
-   "ishankarnick/santa-2026-frontier-programs-127-466": 127466.0
+   "ishankarnick/santa-2026-frontier-programs-127-466": 127466.0,
+   "ozertuu/santa-2026-multi-engine-frontier-lb-127-442": 127443.0
   }
  },
  "ntl": {
@@ -88,13 +90,14 @@
    "asteriospanoras/0-724-which-llms-look-alike-error-map-and-ideas": 0.724,
    "mizeroluckygall/glm-pb115-qwen3-8-27b-sibling-odds-ensemble": 0.724,
    "jnliang/ntl-v90-locked-v1-warm-soup": 0.73,
-   "mathleteutd/name-that-llm-pb115-stronger-glm-marginal-odds": 0.728
+   "mathleteutd/name-that-llm-pb115-stronger-glm-marginal-odds": 0.728,
+   "mathleteutd/name-that-llm-glm-queue-ramp-from-alpha-0-50": 0.73
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup"
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T02:15:30Z"
+  "last_run": "2026-11-27T03:45:35Z"
  }
 }
