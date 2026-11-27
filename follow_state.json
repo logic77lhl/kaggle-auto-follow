@@ -39,9 +39,12 @@
    "heliosli/casmi26-0-498-public-demo": null,
    "jnliang/casmi-e064-follow-0500": null,
    "kozykappa/casmi26-0501-0502-e180x-npx": null,
-   "koushikrudra/lb-0-51-casmi2-kmax-1": 0.51
+   "koushikrudra/lb-0-51-casmi2-kmax-1": 0.51,
+   "kozykappa/casmi26-0510-kmax1-plus-npf": 0.51
   },
-  "pending_submit": []
+  "pending_submit": [
+   "casmi-auto-casmi26-0510-kmax1-plus-npf"
+  ]
  },
  "s6e11": {
   "tried": {
@@ -88,7 +91,8 @@
    "ishankarnick/santa-2026-frontier-programs-127-316": 127316.0,
    "b05204047elias/santa-2026-where-3-000-steps-hide-127-280": 127280.0,
    "dennis6886/santa-2026-132391-step-public-baseline": 127240.0,
-   "ozertuu/santa-2026-verified-frontier-lb-127-201": 127203.0
+   "ozertuu/santa-2026-verified-frontier-lb-127-201": 127203.0,
+   "ozertuu/santa-2026-verified-frontier-lb-127-180": 127181.0
   }
  },
  "ntl": {
@@ -114,6 +118,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T20:00:49Z"
+  "last_run": "2026-11-27T21:45:31Z"
  }
 }
