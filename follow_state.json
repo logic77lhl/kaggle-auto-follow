@@ -87,7 +87,8 @@
    "ishankarnick/santa-2026-frontier-programs-127-323": 127323.0,
    "ishankarnick/santa-2026-frontier-programs-127-316": 127316.0,
    "b05204047elias/santa-2026-where-3-000-steps-hide-127-280": 127280.0,
-   "dennis6886/santa-2026-132391-step-public-baseline": 127240.0
+   "dennis6886/santa-2026-132391-step-public-baseline": 127240.0,
+   "ozertuu/santa-2026-verified-frontier-lb-127-201": 127203.0
   }
  },
  "ntl": {
@@ -113,6 +114,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T18:30:39Z"
+  "last_run": "2026-11-27T20:00:49Z"
  }
 }
