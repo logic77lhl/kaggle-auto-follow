@@ -52,7 +52,8 @@
    "mzishran/credit-card-fraud-extending-step-ag": 0.9572,
    "rishabhbafnaiiitd/credit-card-fraud-beginner-friendly-sota-guide": 0.95726,
    "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-95727": 0.95727,
-   "mzishran/credit-card-fraud-rank-corrections-and-risk-zone": 0.95727
+   "mzishran/credit-card-fraud-rank-corrections-and-risk-zone": 0.95727,
+   "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-9574": 0.9574
   },
   "pending_submit": [
    "s6e11-auto-s6e11-fraud-signal-rank-fusi"
@@ -91,13 +92,16 @@
    "mizeroluckygall/glm-pb115-qwen3-8-27b-sibling-odds-ensemble": 0.724,
    "jnliang/ntl-v90-locked-v1-warm-soup": 0.73,
    "mathleteutd/name-that-llm-pb115-stronger-glm-marginal-odds": 0.728,
-   "mathleteutd/name-that-llm-glm-queue-ramp-from-alpha-0-50": 0.73
+   "mathleteutd/name-that-llm-glm-queue-ramp-from-alpha-0-50": 0.73,
+   "asteriospanoras/0-728-which-llms-look-alike-error-map-and-ideas": 0.728,
+   "mugundhany/ntl-fork-ar0728-lineup": 0.728
   },
   "pending_submit": [
-   "ntl-auto-ntl-v90-locked-v1-warm-soup"
+   "ntl-auto-ntl-v90-locked-v1-warm-soup",
+   "ntl-auto-0-728-which-llms-look-alike"
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T03:45:35Z"
+  "last_run": "2026-11-27T05:30:36Z"
  }
 }
