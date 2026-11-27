@@ -41,9 +41,7 @@
    "kozykappa/casmi26-0501-0502-e180x-npx": null,
    "koushikrudra/lb-0-51-casmi2-kmax-1": 0.51
   },
-  "pending_submit": [
-   "casmi-auto-lb-0-51-casmi2-kmax-1"
-  ]
+  "pending_submit": []
  },
  "s6e11": {
   "tried": {
@@ -54,7 +52,7 @@
    "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687": 0.95687,
    "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation": 0.95748,
    "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements": 0.95725,
-   "mzishran/credit-card-fraud-extending-step-ag": 0.9572,
+   "mzishran/credit-card-fraud-extending-step-ag": 0.95758,
    "rishabhbafnaiiitd/credit-card-fraud-beginner-friendly-sota-guide": 0.95726,
    "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-95727": 0.95727,
    "mzishran/credit-card-fraud-rank-corrections-and-risk-zone": 0.95727,
@@ -86,7 +84,8 @@
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-341": 127342.0,
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-327": 127327.0,
    "ishankarnick/santa-2026-frontier-programs-127-323": 127323.0,
-   "ishankarnick/santa-2026-frontier-programs-127-316": 127316.0
+   "ishankarnick/santa-2026-frontier-programs-127-316": 127316.0,
+   "b05204047elias/santa-2026-where-3-000-steps-hide-127-280": 127280.0
   }
  },
  "ntl": {
@@ -112,6 +111,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T15:00:48Z"
+  "last_run": "2026-11-27T16:45:32Z"
  }
 }
