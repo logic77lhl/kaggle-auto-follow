@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0908,
+   "jazivxt/boxed-in-sub": 22.0897952749,
    "avazaku/squares-in-squares-contact-residual-search": 22.0906322388,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -24,7 +24,8 @@
    "ozertuu/google-quantum-ai-vqcc-33-17067-sota-apex": null,
    "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-25564": 33.25564,
    "zhuangbility/qcc-v23-our-refit-b183c793-lb-33-25737": 33.25737,
-   "alexchilton/33-25-lb-which-circuits-survive-private-salt": 33.25737
+   "alexchilton/33-25-lb-which-circuits-survive-private-salt": 33.25737,
+   "ozertuu/google-quantum-ai-vqcc-33-25906-sota-apex": 33.25906
   }
  },
  "casmi": {
@@ -49,7 +50,8 @@
    "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements": 0.95725,
    "mzishran/credit-card-fraud-extending-step-ag": 0.9572,
    "rishabhbafnaiiitd/credit-card-fraud-beginner-friendly-sota-guide": 0.95726,
-   "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-95727": 0.95727
+   "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-95727": 0.95727,
+   "mzishran/credit-card-fraud-rank-corrections-and-risk-zone": 0.95727
   },
   "pending_submit": [
    "s6e11-auto-s6e11-fraud-signal-rank-fusi"
@@ -70,7 +72,8 @@
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-645": 127645.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-553": 127553.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-531": 127531.0,
-   "ishankarnick/santa-2026-frontier-programs-127-478": 127478.0
+   "ishankarnick/santa-2026-frontier-programs-127-478": 127478.0,
+   "ishankarnick/santa-2026-frontier-programs-127-466": 127466.0
   }
  },
  "ntl": {
@@ -84,13 +87,14 @@
    "mathleteutd/name-that-llm-pb115-coverage-sibling-odds": 0.725,
    "asteriospanoras/0-724-which-llms-look-alike-error-map-and-ideas": 0.724,
    "mizeroluckygall/glm-pb115-qwen3-8-27b-sibling-odds-ensemble": 0.724,
-   "jnliang/ntl-v90-locked-v1-warm-soup": 0.73
+   "jnliang/ntl-v90-locked-v1-warm-soup": 0.73,
+   "mathleteutd/name-that-llm-pb115-stronger-glm-marginal-odds": 0.728
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup"
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T00:45:30Z"
+  "last_run": "2026-11-27T02:15:30Z"
  }
 }
