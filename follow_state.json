@@ -47,7 +47,7 @@
    "malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion": null,
    "mzishran/credit-card-fraud-from-step-u-to-rank-fusion": null,
    "goodpjw2008/s6e11-board-model-realmlp-lb-0-95687": 0.95687,
-   "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation": 0.95726,
+   "monya1/s6e11-zero-fraud-zones-and-rank-extrapolation": 0.95748,
    "dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements": 0.95725,
    "mzishran/credit-card-fraud-extending-step-ag": 0.9572,
    "rishabhbafnaiiitd/credit-card-fraud-beginner-friendly-sota-guide": 0.95726,
@@ -102,6 +102,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T05:30:36Z"
+  "last_run": "2026-11-27T07:00:46Z"
  }
 }
