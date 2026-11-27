@@ -80,7 +80,8 @@
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-442": 127443.0,
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-359": 127359.0,
    "ozertuu/santa-2026-multi-engine-frontier-lb-127-341": 127342.0,
-   "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-327": 127327.0
+   "goodpjw2008/santa-2026-triwalk-live-annealing-lb-127-327": 127327.0,
+   "ishankarnick/santa-2026-frontier-programs-127-323": 127323.0
   }
  },
  "ntl": {
@@ -106,6 +107,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T11:45:32Z"
+  "last_run": "2026-11-27T13:15:32Z"
  }
 }
