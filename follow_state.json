@@ -19,7 +19,7 @@
  },
  "vqcc": {
   "tried": {
-   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": null,
+   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": 33.29012,
    "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.25906,
    "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp": null,
    "ozertuu/25-218-starter-notebook": null,
@@ -46,10 +46,7 @@
    "jiyuhao1213/casmi26-v168-kmax1-npf": 0.511,
    "koushikrudra/lb-0-511-casmi-v80": 0.511
   },
-  "pending_submit": [
-   "casmi-auto-casmi26-v168-kmax1-npf",
-   "casmi-auto-lb-0-511-casmi-v80"
-  ]
+  "pending_submit": []
  },
  "s6e11": {
   "tried": {
@@ -120,13 +117,17 @@
    "asteriospanoras/0-728-which-llms-look-alike-error-map-and-ideas": 0.728,
    "mugundhany/ntl-fork-ar0728-lineup": 0.728,
    "flexonafft/ntl-kiro-reproduction-residual-after-glm": 0.73,
-   "pablodiegoo/name-that-llm-starter-notebook": 0.73
+   "pablodiegoo/name-that-llm-starter-notebook": 0.73,
+   "ozertuu/0-689-dual-svc-residual-refinement-apex": 0.73,
+   "ozertuu/0-730-residual-sibling-gating-pb115-hybrid": 0.73
   },
   "pending_submit": [
-   "ntl-auto-ntl-v90-locked-v1-warm-soup"
+   "ntl-auto-ntl-v90-locked-v1-warm-soup",
+   "ntl-auto-0-689-dual-svc-residual-refi",
+   "ntl-auto-0-730-residual-sibling-gatin"
   ]
  },
  "_meta": {
-  "last_run": "2026-11-28T04:00:44Z"
+  "last_run": "2026-11-28T05:45:28Z"
  }
 }
