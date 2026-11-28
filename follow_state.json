@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0894935821,
+   "jazivxt/boxed-in-sub": 22.0891614976,
    "avazaku/squares-in-squares-contact-residual-search": 22.0906322388,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -27,7 +27,7 @@
    "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-25564": 33.25564,
    "zhuangbility/qcc-v23-our-refit-b183c793-lb-33-25737": 33.25737,
    "alexchilton/33-25-lb-which-circuits-survive-private-salt": 33.25737,
-   "ozertuu/google-quantum-ai-vqcc-33-25906-sota-apex": 33.25906
+   "ozertuu/google-quantum-ai-vqcc-33-25906-sota-apex": 33.29012
   }
  },
  "casmi": {
@@ -91,7 +91,8 @@
    "dennis6886/santa-2026-132391-step-public-baseline": 127240.0,
    "ozertuu/santa-2026-verified-frontier-lb-127-201": 127203.0,
    "ozertuu/santa-2026-verified-frontier-lb-127-180": 127181.0,
-   "ozertuu/santa-2026-verified-frontier-lb-127-162": 127164.0
+   "ozertuu/santa-2026-verified-frontier-lb-127-162": 127164.0,
+   "ozertuu/santa-2026-verified-frontier-lb-127-087": 127087.0
   }
  },
  "ntl": {
@@ -109,14 +110,14 @@
    "mathleteutd/name-that-llm-pb115-stronger-glm-marginal-odds": 0.728,
    "mathleteutd/name-that-llm-glm-queue-ramp-from-alpha-0-50": 0.73,
    "asteriospanoras/0-728-which-llms-look-alike-error-map-and-ideas": 0.728,
-   "mugundhany/ntl-fork-ar0728-lineup": 0.728
+   "mugundhany/ntl-fork-ar0728-lineup": 0.728,
+   "flexonafft/ntl-kiro-reproduction-residual-after-glm": 0.73
   },
   "pending_submit": [
-   "ntl-auto-ntl-v90-locked-v1-warm-soup",
-   "ntl-auto-0-728-which-llms-look-alike"
+   "ntl-auto-ntl-v90-locked-v1-warm-soup"
   ]
  },
  "_meta": {
-  "last_run": "2026-11-27T23:15:31Z"
+  "last_run": "2026-11-28T00:45:31Z"
  }
 }
