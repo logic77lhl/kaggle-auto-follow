@@ -44,9 +44,12 @@
    "kozykappa/casmi26-0510-kmax1-plus-npf": 0.51,
    "junlaii/casmi26-v35-kmax1": 0.511,
    "jiyuhao1213/casmi26-v168-kmax1-npf": 0.511,
-   "koushikrudra/lb-0-511-casmi-v80": 0.511
+   "koushikrudra/lb-0-511-casmi-v80": 0.511,
+   "jiyuhao1213/casmi26-v167-kmax1": 0.511
   },
-  "pending_submit": []
+  "pending_submit": [
+   "casmi-auto-casmi26-v167-kmax1"
+  ]
  },
  "s6e11": {
   "tried": {
@@ -97,7 +100,8 @@
    "ozertuu/santa-2026-verified-frontier-lb-127-201": 127203.0,
    "ozertuu/santa-2026-verified-frontier-lb-127-180": 127181.0,
    "ozertuu/santa-2026-verified-frontier-lb-127-162": 127164.0,
-   "ozertuu/santa-2026-verified-frontier-lb-127-087": 127087.0
+   "ozertuu/santa-2026-verified-frontier-lb-127-087": 127087.0,
+   "ozertuu/santa-2026-verified-frontier-lb-126-879": 126879.0
   }
  },
  "ntl": {
@@ -128,6 +132,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-28T07:15:31Z"
+  "last_run": "2026-11-28T08:45:32Z"
  }
 }
