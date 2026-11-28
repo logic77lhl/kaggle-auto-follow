@@ -13,7 +13,8 @@
    "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0904423282,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08980": 22.089796426,
    "jonathan1506/129-top-5-1-22-08955-fault-dp-fq-stretch": 22.08955167,
-   "jonathan1506/163-top-6-4-22-08949-fault-dp-fq-stretch": 22.0894935813
+   "jonathan1506/163-top-6-4-22-08949-fault-dp-fq-stretch": 22.0894935813,
+   "asteriospanoras/squares-in-squares-live-frontier-atlas": 22.0891614976
   }
  },
  "vqcc": {
@@ -40,9 +41,12 @@
    "jnliang/casmi-e064-follow-0500": null,
    "kozykappa/casmi26-0501-0502-e180x-npx": null,
    "koushikrudra/lb-0-51-casmi2-kmax-1": 0.51,
-   "kozykappa/casmi26-0510-kmax1-plus-npf": 0.51
+   "kozykappa/casmi26-0510-kmax1-plus-npf": 0.51,
+   "junlaii/casmi26-v35-kmax1": 0.511
   },
-  "pending_submit": []
+  "pending_submit": [
+   "casmi-auto-casmi26-v35-kmax1"
+  ]
  },
  "s6e11": {
   "tried": {
@@ -58,7 +62,8 @@
    "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-95727": 0.95727,
    "mzishran/credit-card-fraud-rank-corrections-and-risk-zone": 0.95727,
    "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-9574": 0.9574,
-   "avazaku/s6e11-distance-to-fraud-support": 0.95754
+   "avazaku/s6e11-distance-to-fraud-support": 0.95754,
+   "mzishran/credit-card-fraud-tuning-step-ag-continuation": 0.9576
   },
   "pending_submit": [
    "s6e11-auto-s6e11-fraud-signal-rank-fusi"
@@ -111,13 +116,15 @@
    "mathleteutd/name-that-llm-glm-queue-ramp-from-alpha-0-50": 0.73,
    "asteriospanoras/0-728-which-llms-look-alike-error-map-and-ideas": 0.728,
    "mugundhany/ntl-fork-ar0728-lineup": 0.728,
-   "flexonafft/ntl-kiro-reproduction-residual-after-glm": 0.73
+   "flexonafft/ntl-kiro-reproduction-residual-after-glm": 0.73,
+   "pablodiegoo/name-that-llm-starter-notebook": 0.73
   },
   "pending_submit": [
-   "ntl-auto-ntl-v90-locked-v1-warm-soup"
+   "ntl-auto-ntl-v90-locked-v1-warm-soup",
+   "ntl-auto-name-that-llm-starter-notebo"
   ]
  },
  "_meta": {
-  "last_run": "2026-11-28T00:45:31Z"
+  "last_run": "2026-11-28T02:30:39Z"
  }
 }
