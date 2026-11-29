@@ -225,15 +225,22 @@ def daily_cap(slug):
     return int(c.get('maxDailySubmissions') or 5)
 
 
-def latest_score(slug, tries=6, wait=30):
-    """提交后回读该次提交的真实分数（Kaggle 出分通常 10~60 秒）。
+def latest_score(slug, since=None, tries=6, wait=30):
+    """提交后回读**这次**提交的真实分数。
 
-    CLI 的 --csv 列表里分数列叫 publicScore/privateScore（不同版本还会出现 score），
-    这里三种都试，避免因为列名不对而"提交成功但读不到分"。
+    since 传提交前的 UTC 时间字符串（'YYYY-MM-DD HH:MM:SS'）；只有比它新的记录才算数，
+    否则会把上一次提交的分数误当成这次的（实测踩过：第一次轮询读到的还是旧记录）。
+    CLI 的 --csv 列表里分数列叫 publicScore/privateScore（不同版本还会出现 score），三种都试。
     """
     for i in range(tries):
         subs = kapi.submissions(slug) or []
-        rows = [x for x in subs if 'complete' in (x.get('status') or '').lower()]
+        rows = []
+        for x in subs:
+            if 'complete' not in (x.get('status') or '').lower():
+                continue
+            if since and (x.get('date') or '') < since:
+                continue
+            rows.append(x)
         if rows:
             newest = max(rows, key=lambda x: x.get('date') or '')
             for key in ('score', 'publicScore', 'privateScore'):
@@ -458,6 +465,7 @@ def run_comp(key, cfg, dry=False):
         return
 
     msg = 'frontier merge %d ds total=%d' % (len(per_dataset), total)
+    since = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')
     r = kapi.cli(['competitions', 'submit', '-c', slug, '-f', out, '-m', msg], timeout=600)
     blob = ((getattr(r, 'stdout', '') or '') + (getattr(r, 'stderr', '') or '')).strip()
     ok = hasattr(r, 'stdout') and ('Submission ref' in blob or 'successfully' in blob.lower())
@@ -465,17 +473,19 @@ def run_comp(key, cfg, dry=False):
     if not ok:
         return
 
-    score, when = latest_score(slug)
-    rec.update({'last_total': total, 'last_attempt_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+    score, when = latest_score(slug, since=since)
+    rec.update({'last_total': total,
+                'last_submit_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
                 'datasets': list(per_dataset), 'contrib': contrib})
-    if score is not None:
-        rec.update({'last_submit_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
-                    'last_score': score})
-        log('[%s] 实测分数 %.6f（%s），提交前我们 %s' % (key, score, when, ours))
+    if score is None:
+        log('[%s] 提交已被接受，但 2.5 分钟内没回读到新分数；下次运行用榜单核对' % key)
+    else:
+        rec['last_score'] = score
+        log('[%s] 本次实测分数 %.6f（%s），提交前我们 %s' % (key, score, when, ours))
         if ours is None or (score < ours if lower else score > ours):
             log('[%s] ✅ 刷新最好成绩：%s → %.6f' % (key, ours, score))
         else:
-            log('[%s] ⚠️ 没有变好（%s），说明合并没有踩到预期，下次换数据集' % (key, score))
+            log('[%s] ⚠️ 这次没变好（%.6f）：合并没踩到预期，下次换数据集' % (key, score))
     save_json(STATE, st)
 
 
