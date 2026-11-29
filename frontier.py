@@ -251,13 +251,41 @@ def latest_score(slug, tries=6, wait=30):
 
 # ----------------------------------------------------------------------- main
 
+def discover_datasets(slug, lower, limit_kernels=15, pages=4):
+    """扫描该比赛当前公开前沿 kernel 挂的数据集，用于自动跟上新出现的 frontier。
+
+    ListKernels 的 SCORE_DESCENDING 是**数值降序**，与好坏方向无关（越低越好的比赛，
+    最好的 kernel 排在最后），所以这里拉全量、在本地按方向重排，再取前 limit_kernels 个。
+    只收 /datasets/ 类型的数据源；kernel/code 类型的数据源拉不下来，跳过。
+    """
+    c = kapi.competition(slug) or {}
+    cid = c.get('id')
+    if not cid:
+        return []
+    rows = []
+    for k in (kapi.kernels(cid, pages=pages) or []):
+        s = k.get('bestPublicScore')
+        if s is None:
+            continue
+        rows.append((float(s), k))
+    rows.sort(key=lambda t: t[0], reverse=not lower)
+    out, seen = [], set()
+    for _s, k in rows[:limit_kernels]:
+        for d in (k.get('dataSources') or []):
+            u = d.get('dataSourceUrl') or ''
+            if not u.startswith('/datasets/'):
+                continue
+            ds = u[len('/datasets/'):]
+            if ds and ds not in seen:
+                seen.add(ds)
+                out.append(ds)
+    return out
+
+
 def run_comp(key, cfg, dry=False):
     slug = cfg['slug']
     lower = bool(cfg.get('lower', True))
-    datasets = cfg.get('datasets') or []
-    if not datasets:
-        log('[%s] 没配数据集，跳过' % key)
-        return
+    datasets = list(cfg.get('datasets') or [])
 
     ours, rank, teams = our_best(slug)
     cap = daily_cap(slug)
@@ -266,6 +294,24 @@ def run_comp(key, cfg, dry=False):
     gap = minutes_since_last_submission(slug)
     log('[%s] 我们 %s rank %s/%s 额度 %d/%d 上次提交 %.0f 分钟前'
         % (key, ours, rank, teams, used, cap, gap if gap is not None else -1))
+
+    if cfg.get('discover', True):
+        try:
+            found = discover_datasets(slug, lower,
+                                      limit_kernels=int(cfg.get('discover_kernels', 15)))
+            added = [d for d in found if d not in datasets]
+            if added:
+                log('[%s] 自动发现 %d 个未登记的数据集（已并入本轮）: %s'
+                    % (key, len(added), ', '.join(added[:6]) + (' ...' if len(added) > 6 else '')))
+            datasets = datasets + added
+        except Exception:  # noqa: BLE001
+            log('[%s] 自动发现失败（继续用 frontiers.json 的清单）: %s'
+                % (key, traceback.format_exc()[-160:]))
+
+    if not datasets:
+        log('[%s] 没配数据集，跳过' % key)
+        return
+
     if not dry:
         if used >= cap - 1:
             log('[%s] 今日已提交 %d/%d，留 1 次余量，跳过' % (key, used, cap))
