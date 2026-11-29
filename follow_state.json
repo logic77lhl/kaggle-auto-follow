@@ -16,7 +16,8 @@
    "jonathan1506/163-top-6-4-22-08949-fault-dp-fq-stretch": 22.0894935813,
    "asteriospanoras/squares-in-squares-live-frontier-atlas": 22.0891614976,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08903": 22.0890289755,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08857": 22.0885727462
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08857": 22.0885727462,
+   "lucifer19/think-select-reclose": 22.0883398534
   }
  },
  "vqcc": {
@@ -31,7 +32,8 @@
    "zhuangbility/qcc-v23-our-refit-b183c793-lb-33-25737": 33.25737,
    "alexchilton/33-25-lb-which-circuits-survive-private-salt": 33.25737,
    "ozertuu/google-quantum-ai-vqcc-33-25906-sota-apex": 33.29022,
-   "ozertuu/google-quantum-ai-vqcc-33-31092-sota-apex": 33.31092
+   "ozertuu/google-quantum-ai-vqcc-33-31092-sota-apex": 33.31092,
+   "ozertuu/google-quantum-ai-vqcc-33-31094-sota-apex": 33.31094
   }
  },
  "casmi": {
@@ -67,7 +69,8 @@
    "mzishran/credit-card-fraud-rank-corrections-and-risk-zone": 0.95727,
    "rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-9574": 0.9574,
    "avazaku/s6e11-distance-to-fraud-support": 0.95754,
-   "mzishran/credit-card-fraud-tuning-step-ag-continuation": 0.9576
+   "mzishran/credit-card-fraud-tuning-step-ag-continuation": 0.9576,
+   "areebbb/s6e11-which-signals-rank-fraud-lb-0-95794": 0.95794
   },
   "pending_submit": [
    "s6e11-auto-s6e11-fraud-signal-rank-fusi"
@@ -134,6 +137,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-29T10:15:28Z"
+  "last_run": "2026-11-29T13:00:45Z"
  }
 }
