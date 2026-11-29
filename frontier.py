@@ -1,0 +1,404 @@
+"""前沿数据集直提：跳过 notebook，直接把数据集里的成品转成 submission 提交。
+
+为什么要有这个脚本
+------------------
+Santa 2026 的公开 kernel 基本都是"导出器"：从某个数据集里读 best_programs.csv，
+原样写成 submission.csv，**没有任何优化代码**。分数 = 数据集里所有程序的总步数。
+
+fork 这类 notebook 只会：
+  * 跑一次（作者自己每 15 分钟跑一次、不断把更短的程序回写进数据集，累计 100+ 轮）；
+  * 读到的往往是 fork 那一刻的数据集版本；
+所以分数会永久停在同一个值。实测：两个不同来源、相隔 21 小时，输出都精确等于 127201。
+
+本脚本改成直连数据源：
+  1. 下载 frontiers.json 里为该比赛登记的每个 frontier 数据集；
+  2. 逐个 puzzle id 取「最短程序」——多数据集合并，结果必然不劣于其中任何一个；
+  3. 结构校验 + 本地算出确切总步数（不用真的跑 kernel 就能知道分数）；
+  4. 只有严格优于我们榜单最好成绩时才提交。
+
+用法
+----
+  python frontier.py --dry            # 只下载/合并/报数，不提交
+  python frontier.py                  # 真提交（带额度/去重守卫）
+  python frontier.py --comp santa     # 只跑某一场
+  python frontier.py --probe          # 只打印各场头部 kernel 挂了哪些数据集
+"""
+import argparse
+import csv
+import datetime
+import io
+import json
+import os
+import sys
+import tempfile
+import time
+import traceback
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+_local = os.path.join(os.path.expanduser('~'), '.config', 'opencode',
+                      'skills', 'kaggle', 'scripts', 'live')
+if os.path.isdir(_local):
+    sys.path.insert(0, _local)
+
+import kapi  # noqa: E402
+
+CFG = os.path.join(HERE, 'frontiers.json')
+STATE = os.path.join(HERE, 'frontier_state.json')
+LOG = os.path.join(HERE, 'follow_log.txt')
+DEDUPE_MIN = 45        # 同一场比赛 45 分钟内不重复提交（与 follow.py 保持一致）
+SAME_TOTAL_HOURS = 6   # 合并结果和上次完全一样时，6 小时内不再浪费一次提交
+
+
+def log(msg):
+    line = '[%s] %s' % (datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), msg)
+    print(line)
+    try:
+        with open(LOG, 'a', encoding='utf-8') as f:
+            f.write(line + '\n')
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def save_json(path, data):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+# ---------------------------------------------------------------- submission io
+
+def find_program_csv(root):
+    """在解压出来的数据集目录里找 (id, program) 形态的 CSV。
+
+    优先 best_programs.csv，其次任何表头恰好是 id,program 的文件。
+    """
+    candidates = []
+    for dirpath, _dirnames, filenames in os.walk(root):
+        for name in filenames:
+            if not name.lower().endswith('.csv'):
+                continue
+            path = os.path.join(dirpath, name)
+            try:
+                with open(path, encoding='utf-8-sig', newline='') as f:
+                    header = next(csv.reader(f), None)
+            except Exception:  # noqa: BLE001
+                continue
+            if header == ['id', 'program']:
+                score = 0 if name.lower() == 'best_programs.csv' else 1
+                candidates.append((score, os.path.getsize(path), path))
+    if not candidates:
+        return None
+    candidates.sort()
+    return candidates[0][2]
+
+
+OPS = {'+', '-', '*', '/', '%', '^', '<<', '>>', 0, 1, 2, 3}
+
+
+def describe_csvs(root, limit=4):
+    """诊断用：列出目录里 CSV 的名字和表头，便于判断为什么没匹配上。"""
+    out = []
+    for dirpath, _dirnames, filenames in os.walk(root):
+        for name in filenames:
+            if not name.lower().endswith(('.csv', '.zip', '.json', '.gz')):
+                continue
+            path = os.path.join(dirpath, name)
+            if name.lower().endswith('.csv'):
+                try:
+                    with open(path, encoding='utf-8-sig', newline='') as f:
+                        header = next(csv.reader(f), None)
+                except Exception:  # noqa: BLE001
+                    header = '?'
+                out.append('%s%s' % (name, header))
+            else:
+                out.append(name)
+            if len(out) >= limit:
+                return out
+    return out
+
+
+def read_programs(path):
+    """返回 {id: (steps, json_text)}。只做结构校验（不重放 referee）。
+
+    指令形如 ['*', i, j, d]：op 是字符串（也接受 0..3 的数字写法），i/j/d 是寄存器号。
+    """
+    out = {}
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        reader = csv.reader(f)
+        header = next(reader, None)
+        if header != ['id', 'program']:
+            raise ValueError('unexpected header %r' % (header,))
+        for row in reader:
+            if len(row) < 2:
+                continue
+            pid, raw = row[0], row[1]
+            if len(raw.encode('utf-8')) > 131072:
+                raise ValueError('%s: cell exceeds 128 KiB' % pid)
+            prog = json.loads(raw)
+            if not isinstance(prog, list) or not prog:
+                raise ValueError('%s: program is not a non-empty list' % pid)
+            for step in prog:
+                if not isinstance(step, list) or len(step) != 4:
+                    raise ValueError('%s: bad step %r' % (pid, step))
+                op, i, j, d = step
+                if not isinstance(op, str) and not isinstance(op, int):
+                    raise ValueError('%s: bad op %r' % (pid, op))
+                if not all(isinstance(v, int) for v in (i, j, d)):
+                    raise ValueError('%s: non-int operand %r' % (pid, step))
+            out[str(pid)] = (len(prog), json.dumps(prog, separators=(',', ':')))
+    return out
+
+
+def merge_programs(per_dataset, lower=True):
+    """逐个 id 取最短/最长程序。返回 ({id: (steps, json_text)}, {数据集: 最终赢下的 puzzle 数})。"""
+    best = {}
+    owner = {}
+    for slug, progs in per_dataset.items():
+        for pid, (steps, text) in progs.items():
+            cur = best.get(pid)
+            take = False
+            if cur is None:
+                take = True
+            elif lower and steps < cur[0]:
+                take = True
+            elif not lower and steps > cur[0]:
+                take = True
+            elif cur is not None and steps == cur[0] and len(text) < len(cur[1]):
+                take = True  # 同步数时取字节更短的，纯属省体积
+            if take:
+                best[pid] = (steps, text)
+                owner[pid] = slug
+    contrib = {slug: 0 for slug in per_dataset}
+    for slug in owner.values():
+        contrib[slug] = contrib.get(slug, 0) + 1
+    return best, contrib
+
+
+def write_submission(best, path):
+    total = 0
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['id', 'program'])
+        for pid in sorted(best):
+            steps, text = best[pid]
+            total += steps
+            w.writerow([pid, text])
+    return total
+
+
+# --------------------------------------------------------------------- kaggle
+
+def our_best(slug):
+    rows = kapi.leaderboard(slug) or []
+    if not rows:
+        return None, None, 0
+    me = next((x for x in rows if (x.get('TeamName') or '').strip().lower() == 'dan mx'), None)
+    if me is None:
+        return None, None, len(rows)
+    return float(me.get('score')), int(me.get('rank')), len(rows)
+
+
+def minutes_since_last_submission(slug):
+    best = None
+    for x in (kapi.submissions(slug) or []):
+        try:
+            dt = datetime.datetime.strptime((x.get('date') or '')[:19], '%Y-%m-%d %H:%M:%S')
+        except Exception:  # noqa: BLE001
+            continue
+        if best is None or dt > best:
+            best = dt
+    if best is None:
+        return None
+    return (datetime.datetime.utcnow() - best).total_seconds() / 60.0
+
+
+def daily_cap(slug):
+    c = kapi.competition(slug) or {}
+    return int(c.get('maxDailySubmissions') or 5)
+
+
+def latest_score(slug, tries=6, wait=30):
+    """提交后回读该次提交的真实分数（Kaggle 出分通常 10~60 秒）。"""
+    for i in range(tries):
+        subs = kapi.submissions(slug) or []
+        rows = [x for x in subs if (x.get('status') or '').lower().startswith('complete')]
+        if rows:
+            newest = max(rows, key=lambda x: x.get('date') or '')
+            try:
+                return float(newest.get('score')), newest.get('date')
+            except Exception:  # noqa: BLE001
+                pass
+        if i + 1 < tries:
+            time.sleep(wait)
+    return None, None
+
+
+# ----------------------------------------------------------------------- main
+
+def run_comp(key, cfg, dry=False):
+    slug = cfg['slug']
+    lower = bool(cfg.get('lower', True))
+    datasets = cfg.get('datasets') or []
+    if not datasets:
+        log('[%s] 没配数据集，跳过' % key)
+        return
+
+    ours, rank, teams = our_best(slug)
+    cap = daily_cap(slug)
+    used = len([x for x in (kapi.submissions(slug) or [])
+                if (x.get('date') or '').startswith(time.strftime('%Y-%m-%d'))])
+    gap = minutes_since_last_submission(slug)
+    log('[%s] 我们 %s rank %s/%s 额度 %d/%d 上次提交 %.0f 分钟前'
+        % (key, ours, rank, teams, used, cap, gap if gap is not None else -1))
+    if not dry:
+        if used >= cap - 1:
+            log('[%s] 今日已提交 %d/%d，留 1 次余量，跳过' % (key, used, cap))
+            return
+        if gap is not None and gap < DEDUPE_MIN:
+            log('[%s] %.0f 分钟前刚交过（<%d），跳过' % (key, gap, DEDUPE_MIN))
+            return
+
+    per_dataset = {}
+    with tempfile.TemporaryDirectory(prefix='frontier-') as tmp:
+        for i, ds in enumerate(datasets):
+            d = os.path.join(tmp, 'ds%d' % i)
+            os.makedirs(d, exist_ok=True)
+            r = kapi.cli(['datasets', 'download', '-d', ds, '-p', d, '--unzip'], timeout=1500)
+            if not hasattr(r, 'stdout') or getattr(r, 'returncode', 1) != 0:
+                detail = ((getattr(r, 'stderr', '') or '') + (getattr(r, 'stdout', '') or '')).strip()
+                log('[%s] 下载失败 %s: %s' % (key, ds, detail[-160:] or str(r)[-160:]))
+                continue
+            path = find_program_csv(d)
+            if not path:
+                log('[%s] %s 里没有 id,program 形态的 csv，跳过；发现: %s'
+                    % (key, ds, describe_csvs(d)))
+                continue
+            try:
+                progs = read_programs(path)
+            except Exception as e:  # noqa: BLE001
+                log('[%s] %s 解析失败: %s' % (key, ds, e))
+                continue
+            per_dataset[ds] = progs
+            log('[%s] %s: %d 条，合计 %d 步'
+                % (key, ds, len(progs), sum(v[0] for v in progs.values())))
+
+    if not per_dataset:
+        log('[%s] 一个可用数据集都没有，放弃' % key)
+        return
+
+    best, contrib = merge_programs(per_dataset, lower=lower)
+    expect = int(cfg.get('rows') or max(len(p) for p in per_dataset.values()))
+    if len(best) != expect:
+        log('[%s] 合并后 id 数 %d != 期望 %d，放弃' % (key, len(best), expect))
+        return
+    total = sum(v[0] for v in best.values())
+    log('[%s] 合并完成：%d 个数据集，%d 条记录，总计 %d 步'
+        % (key, len(per_dataset), len(best), total))
+    for ds, n in sorted(contrib.items(), key=lambda kv: -kv[1])[:6]:
+        if n:
+            log('    %-60s 改善了 %d 个 puzzle' % (ds, n))
+
+    better = ours is None or (total < ours if lower else total > ours)
+    if not better:
+        log('[%s] 合并结果 %d 不比我们的 %s 好，不提交' % (key, total, ours))
+        return
+
+    st = load_json(STATE, {})
+    rec = st.setdefault(key, {})
+    last_total = rec.get('last_total')
+    last_at = rec.get('last_submit_at')
+    if last_total == total and last_at:
+        age_h = (datetime.datetime.utcnow()
+                 - datetime.datetime.strptime(last_at, '%Y-%m-%dT%H:%M:%SZ')).total_seconds() / 3600.0
+        if age_h < SAME_TOTAL_HOURS:
+            log('[%s] 与 %.1f 小时前提交的结果完全相同（%d 步），先不重复交'
+                % (key, age_h, total))
+            return
+
+    out = os.path.join(HERE, 'submission_%s.csv' % key)
+    write_submission(best, out)
+    log('[%s] 已写出 %s (%.2f MB)' % (key, out, os.path.getsize(out) / 1024 / 1024))
+
+    if dry:
+        log('[%s] --dry：不提交（本应提交 %d 步）' % (key, total))
+        return
+
+    msg = 'frontier merge %d ds total=%d' % (len(per_dataset), total)
+    r = kapi.cli(['competitions', 'submit', '-c', slug, '-f', out, '-m', msg], timeout=600)
+    blob = ((getattr(r, 'stdout', '') or '') + (getattr(r, 'stderr', '') or '')).strip()
+    ok = hasattr(r, 'stdout') and ('Submission ref' in blob or 'successfully' in blob.lower())
+    log('[%s] 提交%s: %s' % (key, '成功' if ok else '失败', blob.splitlines()[-1][:160] if blob else '无输出'))
+    if not ok:
+        return
+
+    score, when = latest_score(slug)
+    rec.update({'last_total': total, 'last_attempt_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+                'datasets': list(per_dataset), 'contrib': contrib})
+    if score is not None:
+        rec.update({'last_submit_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+                    'last_score': score})
+        log('[%s] 实测分数 %.6f（%s），提交前我们 %s' % (key, score, when, ours))
+        if ours is None or (score < ours if lower else score > ours):
+            log('[%s] ✅ 刷新最好成绩：%s → %.6f' % (key, ours, score))
+        else:
+            log('[%s] ⚠️ 没有变好（%s），说明合并没有踩到预期，下次换数据集' % (key, score))
+    save_json(STATE, st)
+
+
+def probe():
+    """只读：列出每场头部 kernel 挂了哪些数据集，用来判断哪场也能走"数据集直提"。"""
+    comps = load_json(os.path.join(HERE, 'competitions.json'), {}).get('competitions', [])
+    for c in comps:
+        try:
+            meta = kapi.competition(c['slug']) or {}
+            cid = meta.get('id')
+            if not cid:
+                log('--- %s --- 取不到 id' % c['key'])
+                continue
+            ks = kapi.kernels(cid, pages=1)
+            scored = [k for k in ks if k.get('bestPublicScore') is not None]
+            scored.sort(key=lambda k: k['bestPublicScore'], reverse=not c.get('lower', True))
+            print('--- %s --- 前 3 名 kernel 的数据集' % c['key'])
+            for k in scored[:3]:
+                ds = [d.get('dataSourceUrl') for d in (k.get('dataSources') or [])
+                      if '/datasets/' in (d.get('dataSourceUrl') or '')]
+                print('    %.6g %s/%s -> %s' % (k.get('bestPublicScore'),
+                                                (k.get('author') or {}).get('userName'),
+                                                k.get('currentUrlSlug'), ', '.join(ds) or '(无数据集)'))
+        except Exception:  # noqa: BLE001
+            print('%s probe 失败: %s' % (c['key'], traceback.format_exc()[-200:]))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--comp', help='只跑这一场（competitions.json 里的 key）')
+    ap.add_argument('--dry', action='store_true', help='只下载合并报数，不提交')
+    ap.add_argument('--probe', action='store_true', help='只打印各场的数据集线索')
+    a = ap.parse_args()
+
+    if a.probe:
+        probe()
+        return
+
+    cfg = load_json(CFG, {}).get('competitions', {})
+    keys = [a.comp] if a.comp else list(cfg.keys())
+    for key in keys:
+        if key not in cfg:
+            log('未配置：%s' % key)
+            continue
+        try:
+            run_comp(key, cfg[key], dry=a.dry)
+        except Exception:  # noqa: BLE001
+            log('%s 失败：%s' % (key, traceback.format_exc()[-400:]))
+
+
+if __name__ == '__main__':
+    main()
