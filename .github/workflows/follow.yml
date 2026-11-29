@@ -12,11 +12,25 @@ on:
   # schedule:
   #   - cron: "17 */2 * * *"
   workflow_dispatch:  # 手动触发 / cron-job.org 外部心跳
+    inputs:
+      mode:
+        description: "frontier 步骤：submit（默认）/ dry（只合并报数）/ skip"
+        required: false
+        default: submit
+        type: choice
+        options: [submit, dry, skip]
+      follow:
+        description: "follow 步骤：run（默认）/ skip（手工调试 frontier 时用）"
+        required: false
+        default: run
+        type: choice
+        options: [run, skip]
 
 jobs:
   follow:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    if: ${{ github.event.inputs.follow != 'skip' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -61,3 +75,36 @@ jobs:
             follow_run.log
             follow_log.txt
           if-no-files-found: ignore
+
+  # 数据集直提：跳过 notebook，直接下载公开 frontier 数据集、逐 puzzle 取最短程序后提交。
+  # 与 follow 并行，互不影响；输出只在日志里，不回写仓库。
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: ${{ github.event.inputs.mode != 'skip' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install --quiet kaggle httpx six python-dateutil setuptools
+
+      - name: Frontier portfolio
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          PYTHONIOENCODING: utf-8
+          HTTP_PROXY: ""
+          HTTPS_PROXY: ""
+          ALL_PROXY: ""
+          NO_PROXY: "*"
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "dry" ]; then
+            python -u frontier.py --dry
+          else
+            python -u frontier.py
+          fi
