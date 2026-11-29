@@ -46,7 +46,7 @@ import kapi  # noqa: E402
 CFG = os.path.join(HERE, 'frontiers.json')
 STATE = os.path.join(HERE, 'frontier_state.json')
 LOG = os.path.join(HERE, 'follow_log.txt')
-DEDUPE_MIN = 45        # 同一场比赛 45 分钟内不重复提交（与 follow.py 保持一致）
+DEDUPE_MIN = 15        # 同一场比赛 15 分钟内不重复提交（本 workflow 最快 3 小时一次，15 分钟足够挡住手工重复）
 SAME_TOTAL_HOURS = 6   # 合并结果和上次完全一样时，6 小时内不再浪费一次提交
 
 
