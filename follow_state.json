@@ -15,7 +15,8 @@
    "jonathan1506/129-top-5-1-22-08955-fault-dp-fq-stretch": 22.08955167,
    "jonathan1506/163-top-6-4-22-08949-fault-dp-fq-stretch": 22.0894935813,
    "asteriospanoras/squares-in-squares-live-frontier-atlas": 22.0891614976,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08903": 22.0890289755
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08903": 22.0890289755,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08857": 22.0885727462
   }
  },
  "vqcc": {
@@ -29,7 +30,8 @@
    "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-25564": 33.25564,
    "zhuangbility/qcc-v23-our-refit-b183c793-lb-33-25737": 33.25737,
    "alexchilton/33-25-lb-which-circuits-survive-private-salt": 33.25737,
-   "ozertuu/google-quantum-ai-vqcc-33-25906-sota-apex": 33.29022
+   "ozertuu/google-quantum-ai-vqcc-33-25906-sota-apex": 33.29022,
+   "ozertuu/google-quantum-ai-vqcc-33-31092-sota-apex": 33.31092
   }
  },
  "casmi": {
@@ -48,9 +50,7 @@
    "koushikrudra/lb-0-511-casmi-v80": 0.511,
    "jiyuhao1213/casmi26-v167-kmax1": 0.511
   },
-  "pending_submit": [
-   "casmi-auto-casmi26-v167-kmax1"
-  ]
+  "pending_submit": []
  },
  "s6e11": {
   "tried": {
@@ -104,7 +104,8 @@
    "ozertuu/santa-2026-verified-frontier-lb-127-087": 127087.0,
    "ozertuu/santa-2026-verified-frontier-lb-126-879": 126879.0,
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-126-868": 126868.0,
-   "ozertuu/santa-2026-verified-frontier-lb-126-840": 126840.0
+   "ozertuu/santa-2026-verified-frontier-lb-126-840": 126840.0,
+   "ozertuu/santa-2026-verified-frontier-lb-126-662": 126662.0
   }
  },
  "ntl": {
@@ -129,12 +130,10 @@
    "ozertuu/0-730-residual-sibling-gating-pb115-hybrid": 0.73
   },
   "pending_submit": [
-   "ntl-auto-ntl-v90-locked-v1-warm-soup",
-   "ntl-auto-0-689-dual-svc-residual-refi",
-   "ntl-auto-0-730-residual-sibling-gatin"
+   "ntl-auto-ntl-v90-locked-v1-warm-soup"
   ]
  },
  "_meta": {
-  "last_run": "2026-11-28T13:00:46Z"
+  "last_run": "2026-11-29T10:15:28Z"
  }
 }
