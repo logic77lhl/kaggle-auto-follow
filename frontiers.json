@@ -1,0 +1,43 @@
+{
+  "_说明": "前沿数据集直提配置。每个数据集都必须含一份 (id, program) 形式的 CSV（Santa 类比赛就是 best_programs.csv）。脚本会逐个 puzzle 取最短程序合并，结果必然不劣于其中任意一个数据集。",
+  "_字段": {
+    "slug": "比赛 slug",
+    "lower": "true=分数越低越好",
+    "rows": "期望的条数（Santa 是 1000 个 puzzle）",
+    "datasets": "frontier 数据集 slug 列表；加数据集 = 加一行，越多合并效果越好",
+    "mode": "programs（默认，合并 (id,program) CSV）；file（该数据集里已有成品 submission，直接交）"
+  },
+  "competitions": {
+    "santa": {
+      "slug": "santa-2026",
+      "lower": true,
+      "rows": 1000,
+      "mode": "programs",
+      "datasets": [
+        "aadigupta7686/santa-2026-verified-programs-127360",
+        "hillsidecollective/hillside-santa-2026-frontier",
+        "jeminm/santa-2026-elf-calculator-13-shorter-programs",
+        "ozertuu/santa-2026-verified-programs",
+        "goodpjw2008/santa-2026-dag-lns-programs",
+        "alexchilton/santa-2026-rudolph-programs",
+        "asteriospanoras/santa-2026-elf-programs-and-experiments",
+        "ishankarnick/santa-2026-frontier-programs",
+        "farshidamira/opprime-dataset",
+        "konbu17/santa-2026-elf-calculator-programs",
+        "hanifnoerrofiq/santa-2026-elf-calculator-peephole-programs",
+        "b05204047elias/elf-calculator-verified-best-programs",
+        "kmmmvs/santa-2026-improver-programs",
+        "prvsiyan/santa-is-not-happy-programs",
+        "viktorbarbarich/santa-2026-value-graph-lns-programs",
+        "b05204047elias/santa-2026-bounds-triage-programs",
+        "rishabhbafnaiiitd/santa-2026-optimal-programs",
+        "coltondowning/santa-2026-public-frontier-bank",
+        "lucifer19/elf-calculator-x-ray-programs",
+        "hillsidecollective/santa-2026-elf-r27-frontier",
+        "evgendvorkin/santa-2026-arithmetic-program-atlas",
+        "mufasasimon/santa-2026-annealed-programs",
+        "yamakawanin/santa-2026-verified-submission-programs"
+      ]
+    }
+  }
+}
