@@ -397,8 +397,31 @@ def run_comp(key, cfg, dry=False):
         log('[%s] 一个可用数据集都没有，放弃' % key)
         return
 
-    best, contrib = merge_programs(per_dataset, lower=lower)
     expect = int(cfg.get('rows') or max(len(p) for p in per_dataset.values()))
+    # 搜索会带进一些"练习用/全量"数据集（比如 9.7k 道练习题的），它们的 id 集合和正式赛不同。
+    # 只保留与「出现次数最多的、条数正好 = expect」的 id 集合一致的数据集。
+    from collections import Counter
+    counts = Counter(frozenset(p.keys()) for p in per_dataset.values())
+    sized = sorted(((n, s) for s, n in counts.items() if len(s) == expect),
+                   key=lambda t: -t[0])
+    if not sized:
+        log('[%s] 没有 %d 条的数据集，放弃（见到 %d / %d 条）'
+            % (key, expect, len(per_dataset), max(len(p) for p in per_dataset.values())))
+        return
+    canon = sized[0][1]
+    canon_set = set(canon)
+    kept = {}
+    for ds, progs in per_dataset.items():
+        if set(progs.keys()) <= canon_set:
+            kept[ds] = progs          # 部分数据集（只有几十条）也保留，它们能贡献那部分更短的程序
+        else:
+            log('[%s] %s 含正式赛之外的 id（%d 条），已排除' % (key, ds, len(progs)))
+    per_dataset = kept
+    if not per_dataset:
+        log('[%s] 排除后没有剩余数据集，放弃' % key)
+        return
+
+    best, contrib = merge_programs(per_dataset, lower=lower)
     if len(best) != expect:
         log('[%s] 合并后 id 数 %d != 期望 %d，放弃' % (key, len(best), expect))
         return
