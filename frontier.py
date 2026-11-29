@@ -251,6 +251,48 @@ def latest_score(slug, tries=6, wait=30):
 
 # ----------------------------------------------------------------------- main
 
+def parse_size_mb(text):
+    """把 Kaggle CLI 的 '1.2 MB' / '300 KB' / '2 GB' 解析成 MB。"""
+    t = (text or '').strip().upper().replace(' ', '')
+    try:
+        if t.endswith('GB'):
+            return float(t[:-2]) * 1024
+        if t.endswith('MB'):
+            return float(t[:-2])
+        if t.endswith('KB'):
+            return float(t[:-2]) / 1024
+        if t.endswith('B'):
+            return float(t[:-1]) / 1024 / 1024
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
+def search_datasets(term, limit=40, max_mb=50, keywords=('santa', 'elf')):
+    """用 kaggle datasets list -s 搜索独立数据集（不依赖有没有 kernel 引用它）。
+
+    只保留名字里带关键字的、体积可控的；按最近更新排序，避免老基线挤占名额。
+    """
+    r = kapi.cli(['datasets', 'list', '-s', term, '--csv', '--page-size', '100',
+                  '--sort-by', 'updated'], timeout=180)
+    if not hasattr(r, 'stdout') or getattr(r, 'returncode', 1) != 0:
+        return []
+    out = []
+    for row in csv.DictReader(io.StringIO(r.stdout)):
+        ref = (row.get('ref') or '').strip()
+        if not ref or '/' not in ref:
+            continue
+        if keywords and not any(k in ref.lower() for k in keywords):
+            continue
+        mb = parse_size_mb(row.get('size'))
+        if mb is not None and mb > max_mb:
+            continue
+        out.append(ref)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def discover_datasets(slug, lower, limit_kernels=15, pages=4):
     """扫描该比赛当前公开前沿 kernel 挂的数据集，用于自动跟上新出现的 frontier。
 
@@ -296,17 +338,24 @@ def run_comp(key, cfg, dry=False):
         % (key, ours, rank, teams, used, cap, gap if gap is not None else -1))
 
     if cfg.get('discover', True):
+        found = []
         try:
-            found = discover_datasets(slug, lower,
-                                      limit_kernels=int(cfg.get('discover_kernels', 15)))
-            added = [d for d in found if d not in datasets]
-            if added:
-                log('[%s] 自动发现 %d 个未登记的数据集（已并入本轮）: %s'
-                    % (key, len(added), ', '.join(added[:6]) + (' ...' if len(added) > 6 else '')))
-            datasets = datasets + added
+            found += discover_datasets(slug, lower,
+                                       limit_kernels=int(cfg.get('discover_kernels', 15)))
         except Exception:  # noqa: BLE001
-            log('[%s] 自动发现失败（继续用 frontiers.json 的清单）: %s'
-                % (key, traceback.format_exc()[-160:]))
+            log('[%s] kernel 数据集扫描失败: %s' % (key, traceback.format_exc()[-160:]))
+        for term in (cfg.get('search') or []):
+            try:
+                hits = search_datasets(term, limit=int(cfg.get('search_limit', 40)))
+                log('[%s] 搜索 "%s" 命中 %d 个可用数据集' % (key, term, len(hits)))
+                found += hits
+            except Exception:  # noqa: BLE001
+                log('[%s] 搜索 "%s" 失败: %s' % (key, term, traceback.format_exc()[-160:]))
+        added = [d for d in dict.fromkeys(found) if d not in datasets]
+        if added:
+            log('[%s] 自动发现 %d 个未登记的数据集（已并入本轮）: %s'
+                % (key, len(added), ', '.join(added[:6]) + (' ...' if len(added) > 6 else '')))
+        datasets = datasets + added
 
     if not datasets:
         log('[%s] 没配数据集，跳过' % key)
