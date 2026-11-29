@@ -226,16 +226,24 @@ def daily_cap(slug):
 
 
 def latest_score(slug, tries=6, wait=30):
-    """提交后回读该次提交的真实分数（Kaggle 出分通常 10~60 秒）。"""
+    """提交后回读该次提交的真实分数（Kaggle 出分通常 10~60 秒）。
+
+    CLI 的 --csv 列表里分数列叫 publicScore/privateScore（不同版本还会出现 score），
+    这里三种都试，避免因为列名不对而"提交成功但读不到分"。
+    """
     for i in range(tries):
         subs = kapi.submissions(slug) or []
-        rows = [x for x in subs if (x.get('status') or '').lower().startswith('complete')]
+        rows = [x for x in subs if 'complete' in (x.get('status') or '').lower()]
         if rows:
             newest = max(rows, key=lambda x: x.get('date') or '')
-            try:
-                return float(newest.get('score')), newest.get('date')
-            except Exception:  # noqa: BLE001
-                pass
+            for key in ('score', 'publicScore', 'privateScore'):
+                val = newest.get(key)
+                if val in (None, '', '-', 'None'):
+                    continue
+                try:
+                    return float(val), newest.get('date')
+                except Exception:  # noqa: BLE001
+                    continue
         if i + 1 < tries:
             time.sleep(wait)
     return None, None
