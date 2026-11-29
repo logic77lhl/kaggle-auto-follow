@@ -4,16 +4,14 @@ name: Kaggle Auto-Follow
 permissions:
   contents: write
 
-# 每天自动追六场公开前沿。错开整点（UTC 1:17 = 北京 9:17），避开 GitHub 整点高峰延迟。
-# 第一阶段每天一次；稳定后加 21:17 并保持互斥（follow_all.py 的文件锁）。
+# 每天自动追六场公开前沿。触发统一交给 cron-job.org：每 3 小时 POST 一次 workflow_dispatch
+# （配置见 EXTERNAL-CRON-SETUP.md）。
+# GitHub 自带 schedule 是 best-effort，实测经常延迟数小时甚至整天不触发，
+# 2026-11-29 起停用，避免与外部 cron 双触发、日志和状态提交重复。
 on:
-  schedule:
-    # 每 2 小时一次（UTC 奇数小时 :17），错开整点避开 GitHub 高峰延迟。
-    # 之所以这么密：GitHub 自带 schedule 是 best-effort，实测只有约 20% 的槽位真的触发，
-    # 多排几次 = 提高「至少成功一次」的概率。
-    # 每场每轮最多提交 1 次 + daily_cap 守卫（留 1 次余量）+ 45 分钟内不重复提交。
-    - cron: "17 */2 * * *"
-  workflow_dispatch:  # 允许手动触发
+  # schedule:
+  #   - cron: "17 */2 * * *"
+  workflow_dispatch:  # 手动触发 / cron-job.org 外部心跳
 
 jobs:
   follow:
