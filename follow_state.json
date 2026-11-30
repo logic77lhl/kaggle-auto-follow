@@ -20,13 +20,14 @@
    "lucifer19/think-select-reclose": 22.0883398534,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08833": 22.0883324905,
    "jonathan1506/172-top-6-6-22-08831-fault-dp-fq-stretch": 22.0883068669,
-   "prvsiyan/a-square-deal-research-to-verified-packings": 22.0882895083
+   "prvsiyan/a-square-deal-research-to-verified-packings": 22.0882895083,
+   "jonathan1506/180-top-6-8-22-08827-fault-dp-fq-stretch": 22.0882663283
   }
  },
  "vqcc": {
   "tried": {
    "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": 33.29012,
-   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.25906,
+   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.3279,
    "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp": null,
    "ozertuu/25-218-starter-notebook": null,
    "ozertuu/google-quantum-ai-vqcc-33-170330": null,
@@ -46,7 +47,7 @@
  },
  "casmi": {
   "tried": {
-   "dennis6886/casmi26-0-468-balanced-acquisition-evidence": null,
+   "dennis6886/casmi26-0-468-balanced-acquisition-evidence": 0.512,
    "evgendvorkin/spectra-to-structures-deep-eda-molecular-clues": null,
    "flexonafft/casmi26-anchored-spectral-network": null,
    "goodpjw2008/enveda-casmi-stack-aprior-uniq-lb-0-498": null,
@@ -59,9 +60,13 @@
    "jiyuhao1213/casmi26-v168-kmax1-npf": 0.511,
    "koushikrudra/lb-0-511-casmi-v80": 0.511,
    "jiyuhao1213/casmi26-v167-kmax1": 0.511,
-   "ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence": 0.512
+   "ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence": 0.512,
+   "mizeroluckygall/casmi26-parent-spectrum-evidence-layer-by-layer": 0.512
   },
-  "pending_submit": []
+  "pending_submit": [
+   "casmi-auto-casmi26-0-468-balanced-acqui",
+   "casmi-auto-casmi26-parent-spectrum-evid"
+  ]
  },
  "s6e11": {
   "tried": {
@@ -147,6 +152,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-30T10:00:45Z"
+  "last_run": "2026-11-30T13:00:50Z"
  }
 }
