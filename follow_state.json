@@ -21,7 +21,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08833": 22.0883324905,
    "jonathan1506/172-top-6-6-22-08831-fault-dp-fq-stretch": 22.0883068669,
    "prvsiyan/a-square-deal-research-to-verified-packings": 22.0882895083,
-   "jonathan1506/180-top-6-8-22-08827-fault-dp-fq-stretch": 22.0882663283
+   "jonathan1506/180-top-6-8-22-08827-fault-dp-fq-stretch": 22.0882663283,
+   "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0882573308
   }
  },
  "vqcc": {
@@ -64,8 +65,7 @@
    "mizeroluckygall/casmi26-parent-spectrum-evidence-layer-by-layer": 0.512
   },
   "pending_submit": [
-   "casmi-auto-casmi26-0-468-balanced-acqui",
-   "casmi-auto-casmi26-parent-spectrum-evid"
+   "casmi-auto-casmi26-0-468-balanced-acqui"
   ]
  },
  "s6e11": {
@@ -152,6 +152,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-30T13:00:50Z"
+  "last_run": "2026-11-30T16:00:46Z"
  }
 }
