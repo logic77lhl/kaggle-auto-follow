@@ -38,7 +38,8 @@
    "ozertuu/google-quantum-ai-vqcc-33-31094-sota-apex": 33.31094,
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-31094": 33.31435,
    "alexchilton/33-31-lb-which-circuits-survive-private-salt": 33.31435,
-   "maoxin123/qcc-33-328-36-qubit-invsqrt-at-60-566": 33.32784
+   "maoxin123/qcc-33-328-36-qubit-invsqrt-at-60-566": 33.32784,
+   "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-3278": 33.32785
   }
  },
  "casmi": {
@@ -58,9 +59,7 @@
    "jiyuhao1213/casmi26-v167-kmax1": 0.511,
    "ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence": 0.512
   },
-  "pending_submit": [
-   "casmi-auto-casmi26-lb-0-512-parent-spec"
-  ]
+  "pending_submit": []
  },
  "s6e11": {
   "tried": {
@@ -146,6 +145,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-30T04:00:46Z"
+  "last_run": "2026-11-30T07:00:45Z"
  }
 }
