@@ -18,7 +18,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08903": 22.0890289755,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08857": 22.0885727462,
    "lucifer19/think-select-reclose": 22.0883398534,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08833": 22.0883324905
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08833": 22.0883324905,
+   "jonathan1506/172-top-6-6-22-08831-fault-dp-fq-stretch": 22.0883068669
   }
  },
  "vqcc": {
@@ -36,7 +37,8 @@
    "ozertuu/google-quantum-ai-vqcc-33-31092-sota-apex": 33.31092,
    "ozertuu/google-quantum-ai-vqcc-33-31094-sota-apex": 33.31094,
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-31094": 33.31435,
-   "alexchilton/33-31-lb-which-circuits-survive-private-salt": 33.31435
+   "alexchilton/33-31-lb-which-circuits-survive-private-salt": 33.31435,
+   "maoxin123/qcc-33-328-36-qubit-invsqrt-at-60-566": 33.32784
   }
  },
  "casmi": {
@@ -53,9 +55,12 @@
    "junlaii/casmi26-v35-kmax1": 0.511,
    "jiyuhao1213/casmi26-v168-kmax1-npf": 0.511,
    "koushikrudra/lb-0-511-casmi-v80": 0.511,
-   "jiyuhao1213/casmi26-v167-kmax1": 0.511
+   "jiyuhao1213/casmi26-v167-kmax1": 0.511,
+   "ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence": 0.512
   },
-  "pending_submit": []
+  "pending_submit": [
+   "casmi-auto-casmi26-lb-0-512-parent-spec"
+  ]
  },
  "s6e11": {
   "tried": {
@@ -141,6 +146,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-11-30T01:00:43Z"
+  "last_run": "2026-11-30T04:00:46Z"
  }
 }
