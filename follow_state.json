@@ -25,7 +25,8 @@
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0873334838,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08750": 22.0875039262,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08741": 22.087406562,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08730": 22.0873023181
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08730": 22.0873023181,
+   "jinusun/squares-in-squares-lb-22-0873254-merge-hopper": 22.0867210324
   }
  },
  "vqcc": {
@@ -47,7 +48,8 @@
    "maoxin123/qcc-33-328-36-qubit-invsqrt-at-60-566": 33.32784,
    "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-3278": 33.32785,
    "konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051": 33.32788,
-   "kozykappa/vqcc-33-32790-tightness-audit": 33.3279
+   "kozykappa/vqcc-33-32790-tightness-audit": 33.3279,
+   "kozykappa/vqcc-33-40-private-salt-survivors-deferred-aud": 33.40294
   }
  },
  "casmi": {
@@ -158,6 +160,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-01T13:00:52Z"
+  "last_run": "2026-12-01T16:00:49Z"
  }
 }
