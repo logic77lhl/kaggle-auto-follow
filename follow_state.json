@@ -20,7 +20,7 @@
    "lucifer19/think-select-reclose": 22.0883398534,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08833": 22.0883324905,
    "jonathan1506/172-top-6-6-22-08831-fault-dp-fq-stretch": 22.0883068669,
-   "prvsiyan/a-square-deal-research-to-verified-packings": 22.0882895083,
+   "prvsiyan/a-square-deal-research-to-verified-packings": 22.0871209623,
    "jonathan1506/180-top-6-8-22-08827-fault-dp-fq-stretch": 22.0882663283,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0873334838,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08750": 22.0875039262,
@@ -72,10 +72,7 @@
    "jnliang/casmi-e120-verbatim-aditya-0514-icegl": 0.514,
    "dennis6886/casmi26-parent-spectrum-reranking": 0.514
   },
-  "pending_submit": [
-   "casmi-auto-casmi-e120-verbatim-aditya-0",
-   "casmi-auto-casmi26-parent-spectrum-rera"
-  ]
+  "pending_submit": []
  },
  "s6e11": {
   "tried": {
@@ -161,6 +158,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-01T10:00:48Z"
+  "last_run": "2026-12-01T13:00:52Z"
  }
 }
