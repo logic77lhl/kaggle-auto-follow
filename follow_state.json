@@ -24,13 +24,14 @@
    "jonathan1506/180-top-6-8-22-08827-fault-dp-fq-stretch": 22.0882663283,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0873334838,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08750": 22.0875039262,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08741": 22.087406562
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08741": 22.087406562,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08730": 22.0873023181
   }
  },
  "vqcc": {
   "tried": {
    "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": 33.40293,
-   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.3279,
+   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.40293,
    "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp": null,
    "ozertuu/25-218-starter-notebook": null,
    "ozertuu/google-quantum-ai-vqcc-33-170330": null,
@@ -67,9 +68,14 @@
    "ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence": 0.512,
    "mizeroluckygall/casmi26-parent-spectrum-evidence-layer-by-layer": 0.512,
    "adityaraj0612/casmi26-exp355-0511-icegl-only": 0.514,
-   "adityaraj0612/casmi26-exp356-0511-npx038-nlc-icegl": 0.514
+   "adityaraj0612/casmi26-exp356-0511-npx038-nlc-icegl": 0.514,
+   "jnliang/casmi-e120-verbatim-aditya-0514-icegl": 0.514,
+   "dennis6886/casmi26-parent-spectrum-reranking": 0.514
   },
-  "pending_submit": []
+  "pending_submit": [
+   "casmi-auto-casmi-e120-verbatim-aditya-0",
+   "casmi-auto-casmi26-parent-spectrum-rera"
+  ]
  },
  "s6e11": {
   "tried": {
@@ -155,6 +161,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-01T07:00:49Z"
+  "last_run": "2026-12-01T10:00:48Z"
  }
 }
