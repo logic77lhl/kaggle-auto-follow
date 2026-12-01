@@ -22,14 +22,14 @@
    "jonathan1506/172-top-6-6-22-08831-fault-dp-fq-stretch": 22.0883068669,
    "prvsiyan/a-square-deal-research-to-verified-packings": 22.0882895083,
    "jonathan1506/180-top-6-8-22-08827-fault-dp-fq-stretch": 22.0882663283,
-   "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0882573305,
+   "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0873334838,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08750": 22.0875039262,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08741": 22.087406562
   }
  },
  "vqcc": {
   "tried": {
-   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": 33.29012,
+   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": 33.40293,
    "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.3279,
    "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp": null,
    "ozertuu/25-218-starter-notebook": null,
@@ -155,6 +155,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-01T04:00:44Z"
+  "last_run": "2026-12-01T07:00:49Z"
  }
 }
