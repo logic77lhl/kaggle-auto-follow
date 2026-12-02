@@ -10,7 +10,7 @@
    "avazaku/squares-in-squares-contact-residual-search": 22.0883324018,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
-   "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0867202175,
+   "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0832312387,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08980": 22.089796426,
    "jonathan1506/129-top-5-1-22-08955-fault-dp-fq-stretch": 22.08955167,
    "jonathan1506/163-top-6-4-22-08949-fault-dp-fq-stretch": 22.0894935813,
@@ -34,7 +34,7 @@
  },
  "vqcc": {
   "tried": {
-   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": 33.40293,
+   "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": 33.40544,
    "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.40293,
    "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp": null,
    "ozertuu/25-218-starter-notebook": null,
@@ -79,10 +79,12 @@
    "jnliang/casmi-e120-verbatim-aditya-0514-icegl": 0.514,
    "dennis6886/casmi26-parent-spectrum-reranking": 0.515,
    "josepedrosolano/casmi26-v66ag": 0.517,
-   "josepedrosolano/casmi26-jcag": 0.516
+   "josepedrosolano/casmi26-jcag": 0.516,
+   "shalukumari456/casmi26-exp375-parent512-0516-h1n1": 0.516
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag"
+   "casmi-auto-casmi26-v66ag",
+   "casmi-auto-casmi26-exp375-parent512-051"
   ]
  },
  "s6e11": {
@@ -170,6 +172,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-02T07:00:44Z"
+  "last_run": "2026-12-02T10:00:44Z"
  }
 }
