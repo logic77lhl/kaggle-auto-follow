@@ -28,7 +28,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08730": 22.0873023181,
    "jinusun/squares-in-squares-lb-22-0873254-merge-hopper": 22.0867210324,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08672": 22.0867202182,
-   "dakshbhalala/top-2-54-68-22-083716-packings-improved": 22.0837163605
+   "dakshbhalala/top-2-54-68-22-083716-packings-improved": 22.0837163605,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08332": 22.0834233584
   }
  },
  "vqcc": {
@@ -52,7 +53,8 @@
    "konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051": 33.32788,
    "kozykappa/vqcc-33-32790-tightness-audit": 33.3279,
    "kozykappa/vqcc-33-40-private-salt-survivors-deferred-aud": 33.40294,
-   "ozertuu/google-quantum-ai-vqcc-33-40543-sota-apex": 33.40543
+   "ozertuu/google-quantum-ai-vqcc-33-40543-sota-apex": 33.40543,
+   "ozertuu/google-quantum-ai-vqcc-33-40544-sota-apex": 33.40544
   }
  },
  "casmi": {
@@ -80,8 +82,7 @@
    "josepedrosolano/casmi26-jcag": 0.516
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi26-parent-spectrum-rera"
+   "casmi-auto-casmi26-v66ag"
   ]
  },
  "s6e11": {
@@ -169,6 +170,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-02T04:00:45Z"
+  "last_run": "2026-12-02T07:00:44Z"
  }
 }
