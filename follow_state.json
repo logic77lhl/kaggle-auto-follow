@@ -30,7 +30,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08672": 22.0867202182,
    "dakshbhalala/top-2-54-68-22-083716-packings-improved": 22.0837163605,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08332": 22.0834233584,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08321": 22.0832149594
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08321": 22.0832107318
   }
  },
  "vqcc": {
@@ -79,13 +79,14 @@
    "adityaraj0612/casmi26-exp355-0511-icegl-only": 0.514,
    "adityaraj0612/casmi26-exp356-0511-npx038-nlc-icegl": 0.514,
    "jnliang/casmi-e120-verbatim-aditya-0514-icegl": 0.514,
-   "dennis6886/casmi26-parent-spectrum-reranking": 0.515,
+   "dennis6886/casmi26-parent-spectrum-reranking": 0.517,
    "josepedrosolano/casmi26-v66ag": 0.517,
    "josepedrosolano/casmi26-jcag": 0.516,
    "shalukumari456/casmi26-exp375-parent512-0516-h1n1": 0.516
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag"
+   "casmi-auto-casmi26-v66ag",
+   "casmi-auto-casmi26-parent-spectrum-rera"
   ]
  },
  "s6e11": {
@@ -173,6 +174,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-02T13:00:47Z"
+  "last_run": "2026-12-02T16:00:52Z"
  }
 }
