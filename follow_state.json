@@ -20,7 +20,7 @@
    "lucifer19/think-select-reclose": 22.0867203503,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08833": 22.0883324905,
    "jonathan1506/172-top-6-6-22-08831-fault-dp-fq-stretch": 22.0883068669,
-   "prvsiyan/a-square-deal-research-to-verified-packings": 22.0871209623,
+   "prvsiyan/a-square-deal-research-to-verified-packings": 22.0867201994,
    "jonathan1506/180-top-6-8-22-08827-fault-dp-fq-stretch": 22.0882663283,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0873334838,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08750": 22.0875039262,
@@ -50,7 +50,8 @@
    "goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-3278": 33.32785,
    "konradbhopenottaken/qcc-best-per-task-merge-lb-33-31051": 33.32788,
    "kozykappa/vqcc-33-32790-tightness-audit": 33.3279,
-   "kozykappa/vqcc-33-40-private-salt-survivors-deferred-aud": 33.40294
+   "kozykappa/vqcc-33-40-private-salt-survivors-deferred-aud": 33.40294,
+   "ozertuu/google-quantum-ai-vqcc-33-40543-sota-apex": 33.40543
   }
  },
  "casmi": {
@@ -73,9 +74,14 @@
    "adityaraj0612/casmi26-exp355-0511-icegl-only": 0.514,
    "adityaraj0612/casmi26-exp356-0511-npx038-nlc-icegl": 0.514,
    "jnliang/casmi-e120-verbatim-aditya-0514-icegl": 0.514,
-   "dennis6886/casmi26-parent-spectrum-reranking": 0.514
+   "dennis6886/casmi26-parent-spectrum-reranking": 0.514,
+   "josepedrosolano/casmi26-v66ag": 0.517,
+   "josepedrosolano/casmi26-jcag": 0.516
   },
-  "pending_submit": []
+  "pending_submit": [
+   "casmi-auto-casmi26-v66ag",
+   "casmi-auto-casmi26-jcag"
+  ]
  },
  "s6e11": {
   "tried": {
@@ -132,7 +138,8 @@
    "ozertuu/santa-2026-verified-frontier-lb-126-879": 126879.0,
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-126-868": 126868.0,
    "ozertuu/santa-2026-verified-frontier-lb-126-840": 126840.0,
-   "ozertuu/santa-2026-verified-frontier-lb-126-662": 126662.0
+   "ozertuu/santa-2026-verified-frontier-lb-126-662": 126662.0,
+   "ozertuu/santa-2026-verified-frontier-lb-125-258": 125258.0
   }
  },
  "ntl": {
@@ -161,6 +168,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-01T22:00:51Z"
+  "last_run": "2026-12-02T01:00:47Z"
  }
 }
