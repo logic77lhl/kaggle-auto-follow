@@ -33,7 +33,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08321": 22.0832092589,
    "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0823435881,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
-   "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.0823436029
+   "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.0823436029,
+   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0823431018
   }
  },
  "vqcc": {
@@ -184,6 +185,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-03T13:00:46Z"
+  "last_run": "2026-12-03T16:00:48Z"
  }
 }
