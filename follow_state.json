@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0891614976,
+   "jazivxt/boxed-in-sub": 22.0826788775,
    "avazaku/squares-in-squares-contact-residual-search": 22.0883324018,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -59,7 +59,8 @@
    "ozertuu/google-quantum-ai-vqcc-33-40543-sota-apex": 33.40543,
    "ozertuu/google-quantum-ai-vqcc-33-40544-sota-apex": 33.40544,
    "mizeroluckygall/quantum-circuits-33-40544-cached-portfolio": 33.40544,
-   "ozertuu/google-quantum-ai-vqcc-33-62285-sota-apex": 33.62285
+   "ozertuu/google-quantum-ai-vqcc-33-62285-sota-apex": 33.62285,
+   "ozertuu/google-quantum-ai-vqcc-33-62315-sota-apex": 33.62315
   }
  },
  "casmi": {
@@ -87,12 +88,14 @@
    "josepedrosolano/casmi26-jcag": 0.516,
    "shalukumari456/casmi26-exp375-parent512-0516-h1n1": 0.516,
    "kozykappa/casmi26-0-517-nlc-overlay-ice-gl": 0.52,
-   "ozertuu/casmi26-0-517-from-peaks-to-structures": 0.517
+   "ozertuu/casmi26-0-517-from-peaks-to-structures": 0.517,
+   "kozykappa/casmi26-lb-0-520-v66ag-overlay-ice-gl": 0.52,
+   "koushikrudra/lb-0-519-casmi-overlay-of-baseline": 0.519
   },
   "pending_submit": [
    "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi26-0-517-nlc-overlay-ic",
-   "casmi-auto-casmi26-0-517-from-peaks-to"
+   "casmi-auto-casmi26-lb-0-520-v66ag-overl",
+   "casmi-auto-lb-0-519-casmi-overlay-of-ba"
   ]
  },
  "s6e11": {
@@ -180,6 +183,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-03T01:00:46Z"
+  "last_run": "2026-12-03T04:00:43Z"
  }
 }
