@@ -30,7 +30,9 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08672": 22.0867202182,
    "dakshbhalala/top-2-54-68-22-083716-packings-improved": 22.0837163605,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08332": 22.0834233584,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08321": 22.0832092589
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08321": 22.0832092589,
+   "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0831775827,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412
   }
  },
  "vqcc": {
@@ -56,7 +58,8 @@
    "kozykappa/vqcc-33-40-private-salt-survivors-deferred-aud": 33.40294,
    "ozertuu/google-quantum-ai-vqcc-33-40543-sota-apex": 33.40543,
    "ozertuu/google-quantum-ai-vqcc-33-40544-sota-apex": 33.40544,
-   "mizeroluckygall/quantum-circuits-33-40544-cached-portfolio": 33.40544
+   "mizeroluckygall/quantum-circuits-33-40544-cached-portfolio": 33.40544,
+   "ozertuu/google-quantum-ai-vqcc-33-62285-sota-apex": 33.62285
   }
  },
  "casmi": {
@@ -82,10 +85,14 @@
    "dennis6886/casmi26-parent-spectrum-reranking": 0.517,
    "josepedrosolano/casmi26-v66ag": 0.517,
    "josepedrosolano/casmi26-jcag": 0.516,
-   "shalukumari456/casmi26-exp375-parent512-0516-h1n1": 0.516
+   "shalukumari456/casmi26-exp375-parent512-0516-h1n1": 0.516,
+   "kozykappa/casmi26-0-517-nlc-overlay-ice-gl": 0.52,
+   "ozertuu/casmi26-0-517-from-peaks-to-structures": 0.517
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag"
+   "casmi-auto-casmi26-v66ag",
+   "casmi-auto-casmi26-0-517-nlc-overlay-ic",
+   "casmi-auto-casmi26-0-517-from-peaks-to"
   ]
  },
  "s6e11": {
@@ -173,6 +180,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-02T22:00:54Z"
+  "last_run": "2026-12-03T01:00:46Z"
  }
 }
