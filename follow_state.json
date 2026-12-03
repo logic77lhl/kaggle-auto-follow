@@ -14,7 +14,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08980": 22.089796426,
    "jonathan1506/129-top-5-1-22-08955-fault-dp-fq-stretch": 22.08955167,
    "jonathan1506/163-top-6-4-22-08949-fault-dp-fq-stretch": 22.0894935813,
-   "asteriospanoras/squares-in-squares-live-frontier-atlas": 22.0832103147,
+   "asteriospanoras/squares-in-squares-live-frontier-atlas": 22.0826251562,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08903": 22.0890289755,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08857": 22.0885727462,
    "lucifer19/think-select-reclose": 22.0867203503,
@@ -60,7 +60,8 @@
    "ozertuu/google-quantum-ai-vqcc-33-40544-sota-apex": 33.40544,
    "mizeroluckygall/quantum-circuits-33-40544-cached-portfolio": 33.40544,
    "ozertuu/google-quantum-ai-vqcc-33-62285-sota-apex": 33.62285,
-   "ozertuu/google-quantum-ai-vqcc-33-62315-sota-apex": 33.62315
+   "ozertuu/google-quantum-ai-vqcc-33-62315-sota-apex": 33.62315,
+   "ozertuu/google-quantum-ai-vqcc-33-62335-sota-apex": 33.62335
   }
  },
  "casmi": {
@@ -93,9 +94,7 @@
    "koushikrudra/lb-0-519-casmi-overlay-of-baseline": 0.519
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi26-lb-0-520-v66ag-overl",
-   "casmi-auto-lb-0-519-casmi-overlay-of-ba"
+   "casmi-auto-casmi26-v66ag"
   ]
  },
  "s6e11": {
@@ -183,6 +182,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-03T04:00:43Z"
+  "last_run": "2026-12-03T07:00:50Z"
  }
 }
