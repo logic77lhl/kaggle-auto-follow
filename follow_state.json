@@ -26,7 +26,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08750": 22.0875039262,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08741": 22.087406562,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08730": 22.0873023181,
-   "jinusun/squares-in-squares-lb-22-0873254-merge-hopper": 22.0867210324,
+   "jinusun/squares-in-squares-lb-22-0873254-merge-hopper": 22.0824698046,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08672": 22.0867202182,
    "dakshbhalala/top-2-54-68-22-083716-packings-improved": 22.0837163605,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08332": 22.0834233584,
@@ -61,7 +61,8 @@
    "mizeroluckygall/quantum-circuits-33-40544-cached-portfolio": 33.40544,
    "ozertuu/google-quantum-ai-vqcc-33-62285-sota-apex": 33.62285,
    "ozertuu/google-quantum-ai-vqcc-33-62315-sota-apex": 33.62315,
-   "ozertuu/google-quantum-ai-vqcc-33-62335-sota-apex": 33.62335
+   "ozertuu/google-quantum-ai-vqcc-33-62335-sota-apex": 33.62335,
+   "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-62335": 33.62335
   }
  },
  "casmi": {
@@ -182,6 +183,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-03T07:00:50Z"
+  "last_run": "2026-12-03T10:00:45Z"
  }
 }
