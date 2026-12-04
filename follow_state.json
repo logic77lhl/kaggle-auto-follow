@@ -34,7 +34,7 @@
    "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0823435881,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
    "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.082154704,
-   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0823431018,
+   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0821408941,
    "avazaku/squarecraft-certified-contact-geometry": 22.0823411684
   }
  },
@@ -67,7 +67,8 @@
    "ozertuu/google-quantum-ai-vqcc-33-62335-sota-apex": 33.62335,
    "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-62335": 33.62335,
    "ozertuu/google-quantum-ai-vqcc-33-62343-sota-apex": 33.62343,
-   "ozertuu/google-quantum-ai-vqcc-33-62344-sota-apex": 33.62344
+   "ozertuu/google-quantum-ai-vqcc-33-62344-sota-apex": 33.62344,
+   "mizeroluckygall/quantum-circuits-33-62344-one-norm-kink-refit": 33.62344
   }
  },
  "casmi": {
@@ -103,9 +104,7 @@
    "banany338/casmi26-v66ag-explained-public-inputs-only": 0.521
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag",
-   "casmi-auto-ionwraith-v11-evidence-guide",
-   "casmi-auto-casmi26-v66ag-explained-publ"
+   "casmi-auto-casmi26-v66ag"
   ]
  },
  "s6e11": {
@@ -193,6 +192,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-04T04:00:51Z"
+  "last_run": "2026-12-04T07:00:46Z"
  }
 }
