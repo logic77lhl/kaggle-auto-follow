@@ -34,7 +34,7 @@
    "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0823435881,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
    "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.082154704,
-   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0821408941,
+   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0821392962,
    "avazaku/squarecraft-certified-contact-geometry": 22.0823411684
   }
  },
@@ -192,6 +192,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-04T07:00:46Z"
+  "last_run": "2026-12-04T10:00:47Z"
  }
 }
