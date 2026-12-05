@@ -33,7 +33,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08321": 22.0832092589,
    "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0817240716,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
-   "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.082154704,
+   "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.081710875,
    "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0821364299,
    "avazaku/squarecraft-certified-contact-geometry": 22.0823411684,
    "kozykappa/lb-22-08213-hole-fill-drop-lp-re-jam-lp-poli": 22.0821365079,
@@ -103,10 +103,14 @@
    "koushikrudra/lb-0-519-casmi-overlay-of-baseline": 0.519,
    "mizeroluckygall/casmi26-v66ag-formula-consensus-iceberg": 0.521,
    "lucifer19/ionwraith-v11-evidence-guided-molecule-id": 0.521,
-   "banany338/casmi26-v66ag-explained-public-inputs-only": 0.521
+   "banany338/casmi26-v66ag-explained-public-inputs-only": 0.521,
+   "mizeroluckygall/casmi26-safe-isomer-fusion-leader-locked": 0.522,
+   "ozertuu/0-509-casmi26-dual-neural-physical-isomer": 0.522
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag"
+   "casmi-auto-casmi26-v66ag",
+   "casmi-auto-casmi26-safe-isomer-fusion-l",
+   "casmi-auto-0-509-casmi26-dual-neural-ph"
   ]
  },
  "s6e11": {
@@ -194,6 +198,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-04T22:00:44Z"
+  "last_run": "2026-12-05T01:00:51Z"
  }
 }
