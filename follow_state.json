@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0821571559,
+   "jazivxt/boxed-in-sub": 22.0816796673,
    "avazaku/squares-in-squares-contact-residual-search": 22.0823416403,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -110,9 +110,7 @@
    "kozykappa/casmi26-0-522-isomer-fusion-as355-0-65": 0.522
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi26-v66ag-guarded-overla",
-   "casmi-auto-casmi26-0-522-isomer-fusion"
+   "casmi-auto-casmi26-v66ag"
   ]
  },
  "s6e11": {
@@ -200,6 +198,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-05T04:00:41Z"
+  "last_run": "2026-12-05T07:00:50Z"
  }
 }
