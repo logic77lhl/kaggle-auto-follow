@@ -34,7 +34,7 @@
    "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0816402313,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
    "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.081710875,
-   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0816402315,
+   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0816402258,
    "avazaku/squarecraft-certified-contact-geometry": 22.0823411684,
    "kozykappa/lb-22-08213-hole-fill-drop-lp-re-jam-lp-poli": 22.0821365079,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08175": 22.0817463976,
@@ -73,7 +73,8 @@
    "ozertuu/google-quantum-ai-vqcc-33-62344-sota-apex": 33.62344,
    "mizeroluckygall/quantum-circuits-33-62344-one-norm-kink-refit": 33.62344,
    "asteriospanoras/the-qubit-trap-why-fewer-toffolis-can-lose": 33.62344,
-   "ozertuu/google-quantum-ai-vqcc-33-62347-sota-apex": 33.62347
+   "ozertuu/google-quantum-ai-vqcc-33-62347-sota-apex": 33.62347,
+   "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-62347": 33.62347
   }
  },
  "casmi": {
@@ -108,16 +109,18 @@
    "lucifer19/ionwraith-v11-evidence-guided-molecule-id": 0.521,
    "banany338/casmi26-v66ag-explained-public-inputs-only": 0.521,
    "mizeroluckygall/casmi26-safe-isomer-fusion-leader-locked": 0.522,
-   "ozertuu/0-509-casmi26-dual-neural-physical-isomer": 0.522,
+   "ozertuu/0-509-casmi26-dual-neural-physical-isomer": 0.524,
    "davutkursun/casmi26-v66ag-guarded-overlay-cell": 0.522,
    "kozykappa/casmi26-0-522-isomer-fusion-as355-0-65": 0.522,
    "romantamrazov/casmi-2026-spectral-parallax": 0.524,
-   "mizeroluckygall/casmi26-group-aware-late-reranking-on-v66ag": 0.524
+   "mizeroluckygall/casmi26-group-aware-late-reranking-on-v66ag": 0.524,
+   "omerfarukmerey/casmi26-lb-0-524-rerank-only-where-it-helps": 0.524
   },
   "pending_submit": [
    "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi-2026-spectral-parallax",
-   "casmi-auto-casmi26-group-aware-late-rer"
+   "casmi-auto-casmi26-group-aware-late-rer",
+   "casmi-auto-0-509-casmi26-dual-neural-ph",
+   "casmi-auto-casmi26-lb-0-524-rerank-only"
   ]
  },
  "s6e11": {
@@ -205,6 +208,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-06T01:00:43Z"
+  "last_run": "2026-12-06T04:00:53Z"
  }
 }
