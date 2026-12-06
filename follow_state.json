@@ -38,7 +38,8 @@
    "avazaku/squarecraft-certified-contact-geometry": 22.0823411684,
    "kozykappa/lb-22-08213-hole-fill-drop-lp-re-jam-lp-poli": 22.0821365079,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08175": 22.0817463976,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08164": 22.0816402353
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08164": 22.0816402353,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08154": 22.0815421537
   }
  },
  "vqcc": {
@@ -75,7 +76,8 @@
    "asteriospanoras/the-qubit-trap-why-fewer-toffolis-can-lose": 33.62344,
    "ozertuu/google-quantum-ai-vqcc-33-62347-sota-apex": 33.62347,
    "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-62347": 33.62347,
-   "mizeroluckygall/quantum-circuits-33-62347-one-norm-kink-refit": 33.62347
+   "mizeroluckygall/quantum-circuits-33-62347-one-norm-kink-refit": 33.62347,
+   "ozertuu/google-quantum-ai-vqcc-33-62520-sota-apex": 33.62519
   }
  },
  "casmi": {
@@ -206,6 +208,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-06T07:00:45Z"
+  "last_run": "2026-12-06T10:00:42Z"
  }
 }
