@@ -34,7 +34,7 @@
    "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0816402313,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
    "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.081710875,
-   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0815420727,
+   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0815413466,
    "avazaku/squarecraft-certified-contact-geometry": 22.0823411684,
    "kozykappa/lb-22-08213-hole-fill-drop-lp-re-jam-lp-poli": 22.0821365079,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08175": 22.0817463976,
@@ -208,6 +208,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-06T16:00:42Z"
+  "last_run": "2026-12-06T19:00:44Z"
  }
 }
