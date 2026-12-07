@@ -186,7 +186,8 @@
    "goodpjw2008/santa-2026-triwalk-live-annealing-lb-126-868": 126868.0,
    "ozertuu/santa-2026-verified-frontier-lb-126-840": 126840.0,
    "ozertuu/santa-2026-verified-frontier-lb-126-662": 126662.0,
-   "ozertuu/santa-2026-verified-frontier-lb-125-258": 125258.0
+   "ozertuu/santa-2026-verified-frontier-lb-125-258": 125258.0,
+   "ozertuu/santa-2026-sota-portfolio-lb-125-049": 125049.0
   }
  },
  "ntl": {
@@ -215,6 +216,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-07T16:00:49Z"
+  "last_run": "2026-12-07T19:00:47Z"
  }
 }
