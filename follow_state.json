@@ -41,7 +41,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08164": 22.0816402353,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08154": 22.0815385783,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474,
-   "dennis6886/squares-in-squares-verified-packing-lab": 22.0815329474
+   "dennis6886/squares-in-squares-verified-packing-lab": 22.0815329474,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135108
   }
  },
  "vqcc": {
@@ -125,9 +126,7 @@
    "kozykappa/casmi26-6-scorer-fusion-analog-neighbours-12": 0.527
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi26-v66ag-explained-publ",
-   "casmi-auto-casmi26-v66ag-guarded-overla"
+   "casmi-auto-casmi26-v66ag"
   ]
  },
  "s6e11": {
@@ -216,6 +215,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-07T19:00:47Z"
+  "last_run": "2026-12-07T22:00:48Z"
  }
 }
