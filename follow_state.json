@@ -40,7 +40,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08175": 22.0817463976,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08164": 22.0816402353,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08154": 22.0815385783,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815330119
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.081532965
   }
  },
  "vqcc": {
@@ -112,10 +112,10 @@
    "koushikrudra/lb-0-519-casmi-overlay-of-baseline": 0.519,
    "mizeroluckygall/casmi26-v66ag-formula-consensus-iceberg": 0.521,
    "lucifer19/ionwraith-v11-evidence-guided-molecule-id": 0.521,
-   "banany338/casmi26-v66ag-explained-public-inputs-only": 0.521,
+   "banany338/casmi26-v66ag-explained-public-inputs-only": 0.527,
    "mizeroluckygall/casmi26-safe-isomer-fusion-leader-locked": 0.522,
    "ozertuu/0-509-casmi26-dual-neural-physical-isomer": 0.524,
-   "davutkursun/casmi26-v66ag-guarded-overlay-cell": 0.522,
+   "davutkursun/casmi26-v66ag-guarded-overlay-cell": 0.527,
    "kozykappa/casmi26-0-522-isomer-fusion-as355-0-65": 0.522,
    "romantamrazov/casmi-2026-spectral-parallax": 0.524,
    "mizeroluckygall/casmi26-group-aware-late-reranking-on-v66ag": 0.524,
@@ -125,8 +125,8 @@
   },
   "pending_submit": [
    "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi26-candidate-rank-stabi",
-   "casmi-auto-casmi26-6-scorer-fusion-anal"
+   "casmi-auto-casmi26-v66ag-explained-publ",
+   "casmi-auto-casmi26-v66ag-guarded-overla"
   ]
  },
  "s6e11": {
@@ -214,6 +214,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-07T04:00:45Z"
+  "last_run": "2026-12-07T07:00:46Z"
  }
 }
