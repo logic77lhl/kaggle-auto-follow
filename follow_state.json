@@ -31,7 +31,7 @@
    "dakshbhalala/top-2-54-68-22-083716-packings-improved": 22.0837163605,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08332": 22.0834233584,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08321": 22.0832092589,
-   "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0816402313,
+   "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0815329474,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
    "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.081710875,
    "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.081534578,
@@ -40,7 +40,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08175": 22.0817463976,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08164": 22.0816402353,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08154": 22.0815385783,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474,
+   "dennis6886/squares-in-squares-verified-packing-lab": 22.0815329474
   }
  },
  "vqcc": {
@@ -214,6 +215,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-07T13:00:47Z"
+  "last_run": "2026-12-07T16:00:49Z"
  }
 }
