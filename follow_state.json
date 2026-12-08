@@ -44,7 +44,8 @@
    "dennis6886/squares-in-squares-verified-packing-lab": 22.0815329474,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135104,
    "kmmmvs/squares-public-merge-daily-261207": 22.0815135104,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07870": 22.0787026991
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07870": 22.0787026991,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07729": 22.0772898643
   }
  },
  "vqcc": {
@@ -221,6 +222,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-08T16:00:50Z"
+  "last_run": "2026-12-08T19:00:45Z"
  }
 }
