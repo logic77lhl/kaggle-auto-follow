@@ -22,7 +22,7 @@
    "jonathan1506/172-top-6-6-22-08831-fault-dp-fq-stretch": 22.0883068669,
    "prvsiyan/a-square-deal-research-to-verified-packings": 22.081532965,
    "jonathan1506/180-top-6-8-22-08827-fault-dp-fq-stretch": 22.0882663283,
-   "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0873334838,
+   "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-08": 22.0815135104,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08750": 22.0875039262,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08741": 22.087406562,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08730": 22.0873023181,
@@ -43,7 +43,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474,
    "dennis6886/squares-in-squares-verified-packing-lab": 22.0815329474,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135104,
-   "kmmmvs/squares-public-merge-daily-261207": 22.0815135108
+   "kmmmvs/squares-public-merge-daily-261207": 22.0815135104
   }
  },
  "vqcc": {
@@ -130,9 +130,7 @@
    "banany338/casmi26-0-522-explained-ice-gl-rank-1-lock": 0.531
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi26-public-lb-0-531-neur",
-   "casmi-auto-casmi26-0-522-explained-ice"
+   "casmi-auto-casmi26-v66ag"
   ]
  },
  "s6e11": {
@@ -221,6 +219,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-08T07:00:45Z"
+  "last_run": "2026-12-08T10:00:45Z"
  }
 }
