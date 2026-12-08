@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0816796673,
+   "jazivxt/boxed-in-sub": 22.081513513,
    "avazaku/squares-in-squares-contact-residual-search": 22.0815135108,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -42,7 +42,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08154": 22.0815385783,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474,
    "dennis6886/squares-in-squares-verified-packing-lab": 22.0815329474,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135108
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135108,
+   "kmmmvs/squares-public-merge-daily-261207": 22.0815135108
   }
  },
  "vqcc": {
@@ -124,12 +125,14 @@
    "omerfarukmerey/casmi26-lb-0-524-rerank-only-where-it-helps": 0.524,
    "dennis6886/casmi26-candidate-rank-stability": 0.527,
    "kozykappa/casmi26-6-scorer-fusion-analog-neighbours-12": 0.527,
-   "mizeroluckygall/casmi26-six-model-fusion-neural-rank-1-swap": 0.531
+   "mizeroluckygall/casmi26-six-model-fusion-neural-rank-1-swap": 0.531,
+   "ozertuu/casmi26-public-lb-0-531-neural-rank-1-swap-on": 0.531,
+   "banany338/casmi26-0-522-explained-ice-gl-rank-1-lock": 0.531
   },
   "pending_submit": [
    "casmi-auto-casmi26-v66ag",
-   "casmi-auto-casmi26-six-model-fusion-neu",
-   "casmi-auto-spectra-to-structures-deep-e"
+   "casmi-auto-casmi26-public-lb-0-531-neur",
+   "casmi-auto-casmi26-0-522-explained-ice"
   ]
  },
  "s6e11": {
@@ -218,6 +221,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-08T01:00:48Z"
+  "last_run": "2026-12-08T04:00:49Z"
  }
 }
