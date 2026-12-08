@@ -7,7 +7,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
    "jazivxt/boxed-in-sub": 22.0816796673,
-   "avazaku/squares-in-squares-contact-residual-search": 22.0823416403,
+   "avazaku/squares-in-squares-contact-residual-search": 22.0815135108,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
    "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0832312387,
@@ -31,7 +31,7 @@
    "dakshbhalala/top-2-54-68-22-083716-packings-improved": 22.0837163605,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08332": 22.0834233584,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08321": 22.0832092589,
-   "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0815329474,
+   "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0815135108,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
    "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.081710875,
    "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.081534578,
@@ -87,7 +87,7 @@
  "casmi": {
   "tried": {
    "dennis6886/casmi26-0-468-balanced-acquisition-evidence": 0.512,
-   "evgendvorkin/spectra-to-structures-deep-eda-molecular-clues": 0.521,
+   "evgendvorkin/spectra-to-structures-deep-eda-molecular-clues": 0.531,
    "flexonafft/casmi26-anchored-spectral-network": null,
    "goodpjw2008/enveda-casmi-stack-aprior-uniq-lb-0-498": null,
    "heliosli/casmi26-0-498-public-demo": null,
@@ -123,10 +123,13 @@
    "mizeroluckygall/casmi26-group-aware-late-reranking-on-v66ag": 0.524,
    "omerfarukmerey/casmi26-lb-0-524-rerank-only-where-it-helps": 0.524,
    "dennis6886/casmi26-candidate-rank-stability": 0.527,
-   "kozykappa/casmi26-6-scorer-fusion-analog-neighbours-12": 0.527
+   "kozykappa/casmi26-6-scorer-fusion-analog-neighbours-12": 0.527,
+   "mizeroluckygall/casmi26-six-model-fusion-neural-rank-1-swap": 0.531
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag"
+   "casmi-auto-casmi26-v66ag",
+   "casmi-auto-casmi26-six-model-fusion-neu",
+   "casmi-auto-spectra-to-structures-deep-e"
   ]
  },
  "s6e11": {
@@ -215,6 +218,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-07T22:00:48Z"
+  "last_run": "2026-12-08T01:00:48Z"
  }
 }
