@@ -43,13 +43,14 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474,
    "dennis6886/squares-in-squares-verified-packing-lab": 22.0815329474,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135104,
-   "kmmmvs/squares-public-merge-daily-261207": 22.0815135104
+   "kmmmvs/squares-public-merge-daily-261207": 22.0815135104,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07870": 22.0787026991
   }
  },
  "vqcc": {
   "tried": {
    "dennis6886/quantum-circuits-21-37712-fused-dqi-reproduction": 33.40544,
-   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.40293,
+   "evgendvorkin/google-quantum-ai-deep-eda-with-analogies": 33.62524,
    "hassanabdulhafid/chronos-kickmix-verifiable-quantum-circuit-comp": null,
    "ozertuu/25-218-starter-notebook": null,
    "ozertuu/google-quantum-ai-vqcc-33-170330": null,
@@ -219,6 +220,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-08T10:00:45Z"
+  "last_run": "2026-12-08T13:00:49Z"
  }
 }
