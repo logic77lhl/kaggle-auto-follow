@@ -83,7 +83,8 @@
    "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-62347": 33.62347,
    "mizeroluckygall/quantum-circuits-33-62347-one-norm-kink-refit": 33.62347,
    "ozertuu/google-quantum-ai-vqcc-33-62520-sota-apex": 33.62519,
-   "kozykappa/vqcc-33-62521-sota-apex-tightness-audit": 33.62521
+   "kozykappa/vqcc-33-62521-sota-apex-tightness-audit": 33.62521,
+   "ozertuu/google-quantum-ai-vqcc-33-62524-sota-apex": 33.62524
   }
  },
  "casmi": {
@@ -220,6 +221,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-08T13:00:49Z"
+  "last_run": "2026-12-08T16:00:50Z"
  }
 }
