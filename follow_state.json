@@ -46,7 +46,8 @@
    "kmmmvs/squares-public-merge-daily-261207": 22.0815135104,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07870": 22.0787026991,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07729": 22.0772898643,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07718": 22.0771792027
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07718": 22.0771792027,
+   "kalidenaiarys/square-in-squares-22-0771791702": 22.0771791702
   }
  },
  "vqcc": {
@@ -87,7 +88,9 @@
    "ozertuu/google-quantum-ai-vqcc-33-62520-sota-apex": 33.62519,
    "kozykappa/vqcc-33-62521-sota-apex-tightness-audit": 33.62521,
    "ozertuu/google-quantum-ai-vqcc-33-62524-sota-apex": 33.62524,
-   "prvsiyan/verifier-guided-quantum-circuit-optimization": 33.62524
+   "prvsiyan/verifier-guided-quantum-circuit-optimization": 33.62524,
+   "areebbb/qai-trim-the-loader-tune-the-circuit-33-62524": 33.62524,
+   "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.62524
   }
  },
  "casmi": {
@@ -224,6 +227,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-09T04:00:56Z"
+  "last_run": "2026-12-09T07:00:46Z"
  }
 }
