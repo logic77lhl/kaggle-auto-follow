@@ -49,7 +49,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07718": 22.0771792027,
    "kalidenaiarys/square-in-squares-22-0771791702": 22.0771791702,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07716": 22.0771588686,
-   "kalidenaiarys/square-in-squares-22-0771326111": 22.0771326111
+   "kalidenaiarys/square-in-squares-22-0771326111": 22.0771326111,
+   "areebbb/squares-in-squares-mapping-the-packing-frontier": 22.077132611
   }
  },
  "vqcc": {
@@ -100,7 +101,6 @@
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-google-quantum-ai-vqcc-33-62",
    "vqcc-auto-google-quantum-ai-verified-l"
   ]
  },
@@ -238,6 +238,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-09T19:00:48Z"
+  "last_run": "2026-12-09T22:00:43Z"
  }
 }
