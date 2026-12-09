@@ -48,7 +48,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07729": 22.0772898643,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07718": 22.0771792027,
    "kalidenaiarys/square-in-squares-22-0771791702": 22.0771791702,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07716": 22.0771588686
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07716": 22.0771588686,
+   "kalidenaiarys/square-in-squares-22-0771326111": 22.0771326111
   }
  },
  "vqcc": {
@@ -93,11 +94,14 @@
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-62524": 33.62524,
    "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.62524,
    "kalidenaiarys/vqcc-verified-circuit-refinement-33-62524-lb": 33.62698,
-   "ozertuu/google-quantum-ai-vqcc-33-62697-sota-apex": 33.62697
+   "ozertuu/google-quantum-ai-vqcc-33-62697-sota-apex": 33.62697,
+   "ozertuu/google-quantum-ai-vqcc-33-62700-sota-apex": 33.62699,
+   "mzishran/google-quantum-ai-verified-loader-refit": 33.62699
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-google-quantum-ai-vqcc-33-62"
+   "vqcc-auto-google-quantum-ai-vqcc-33-62",
+   "vqcc-auto-google-quantum-ai-verified-l"
   ]
  },
  "casmi": {
@@ -234,6 +238,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-09T16:00:52Z"
+  "last_run": "2026-12-09T19:00:48Z"
  }
 }
