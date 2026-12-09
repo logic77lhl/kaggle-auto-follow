@@ -7,7 +7,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
    "jazivxt/boxed-in-sub": 22.0771791968,
-   "avazaku/squares-in-squares-contact-residual-search": 22.0815135108,
+   "avazaku/squares-in-squares-contact-residual-search": 22.0771588723,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
    "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0832312387,
@@ -48,7 +48,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07729": 22.0772898643,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07718": 22.0771792027,
    "kalidenaiarys/square-in-squares-22-0771791702": 22.0771791702,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07716": 22.0771589325
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07716": 22.0771588686
   }
  },
  "vqcc": {
@@ -91,8 +91,14 @@
    "ozertuu/google-quantum-ai-vqcc-33-62524-sota-apex": 33.62524,
    "prvsiyan/verifier-guided-quantum-circuit-optimization": 33.62524,
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-62524": 33.62524,
-   "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.62524
-  }
+   "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.62524,
+   "kalidenaiarys/vqcc-verified-circuit-refinement-33-62524-lb": 33.62698,
+   "ozertuu/google-quantum-ai-vqcc-33-62697-sota-apex": 33.62697
+  },
+  "pending_submit": [
+   "vqcc-auto-vqcc-verified-circuit-refine",
+   "vqcc-auto-google-quantum-ai-vqcc-33-62"
+  ]
  },
  "casmi": {
   "tried": {
@@ -228,6 +234,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-09T13:00:48Z"
+  "last_run": "2026-12-09T16:00:52Z"
  }
 }
