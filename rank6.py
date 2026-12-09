@@ -37,7 +37,6 @@ COMPS = [
     ('NTL', 'name-that-llm', False),
     ('CASMI', 'enveda-CASMI26-molecule-id-mass-spectra', False),
     ('VQCC', 'google-verifiable-quantum-circuit-compilation', False),
-    ('S6E11', 'playground-series-s6e11', False),
     ('Santa', 'santa-2026', True),
     ('SIS', 'squares-in-squares', True),
 ]

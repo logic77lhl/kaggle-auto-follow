@@ -409,7 +409,10 @@ def follow(comp, max_try=3, dry=False):
                 continue
         else:
             ok = False
-            for i in range(90):
+            # 2026-12-09：原来等 90×20s≈30 分钟，两场连着等就吃满 45 分钟的 job 超时，
+            # 整轮被 cancelled、汇总都没来得及写（实测 12-08 19:00 与 22:00 两轮都卡在 vqcc）。
+            # 收到 24×20s≈8 分钟；没跑完的交给 pending_submit 下一轮接力。
+            for i in range(24):
                 q = krun(['kernels', 'status', '%s/%s' % (USER, new_slug)], timeout=120)
                 txt = (q.stdout or '') + (q.stderr or '')
                 if 'COMPLETE' in txt:

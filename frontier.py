@@ -157,29 +157,120 @@ def read_programs(path):
     return out
 
 
-def merge_programs(per_dataset, lower=True):
-    """逐个 id 取最短/最长程序。返回 ({id: (steps, json_text)}, {数据集: 最终赢下的 puzzle 数})。"""
-    best = {}
-    owner = {}
+def load_puzzles(slug, workdir, filename='puzzles.csv'):
+    """下载并解析比赛的 puzzles.csv（referee 需要 starting_values/targets/value_limit/registers）。
+
+    返回 {id: {...}}；拿不到就返回 None（调用方退化为只做结构校验）。
+    """
+    os.makedirs(workdir, exist_ok=True)
+    r = kapi.cli(['competitions', 'download', '-c', slug, '-f', filename,
+                  '-p', workdir, '--unzip'], timeout=600)
+    path = os.path.join(workdir, filename)
+    if not os.path.exists(path):
+        detail = ((getattr(r, 'stderr', '') or '') + (getattr(r, 'stdout', '') or '')).strip()
+        log('    拉 %s 失败: %s' % (filename, detail[-160:] or 'no output'))
+        return None
+    out = {}
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        for row in csv.DictReader(f):
+            try:
+                out[str(row['id'])] = {
+                    'starting_values': tuple(json.loads(row['starting_values'])),
+                    'targets': tuple(json.loads(row['targets'])),
+                    'value_limit': int(row['value_limit']),
+                    'registers': int(row['registers']),
+                }
+            except Exception:  # noqa: BLE001
+                continue
+    return out or None
+
+
+def replay_program(puzzle, program):
+    """按官方 referee 的规则重放一条程序。
+
+    合法返回 None，否则返回原因字符串。规则（与竞赛评测一致）：
+      * 指令 [op, i, j, d]，op ∈ + - * /，i/j/d 必须是 [0, registers) 的整数
+      * 只能读已赋值的寄存器
+      * 除法必须整除且除数非 0
+      * 每一步结果必须落在 [1, value_limit]
+      * 结束时每个 target 都必须至少被产生过一次
+    注意：允许死代码（不会被判无效），所以只做"能不能跑通"的判定。
+    """
+    if not puzzle:
+        return 'no puzzle data'
+    starts, targets = puzzle['starting_values'], puzzle['targets']
+    cap, nreg = puzzle['value_limit'], puzzle['registers']
+    if not isinstance(program, list) or len(program) > 4096:
+        return 'bad program length'
+    regs = list(starts) + [None] * (nreg - len(starts))
+    seen = set(starts)
+    for t, ins in enumerate(program):
+        if not isinstance(ins, list) or len(ins) != 4:
+            return 'step %d malformed' % t
+        op, i, j, d = ins
+        if any(type(x) is not int or not (0 <= x < nreg) for x in (i, j, d)):
+            return 'step %d register out of range' % t
+        a, b = regs[i], regs[j]
+        if a is None or b is None:
+            return 'step %d reads undefined register' % t
+        if op == '+':
+            v = a + b
+        elif op == '-':
+            v = a - b
+        elif op == '*':
+            v = a * b
+        elif op == '/':
+            if b == 0 or a % b:
+                return 'step %d bad division' % t
+            v = a // b
+        else:
+            return 'step %d bad op %r' % (t, op)
+        if not 1 <= v <= cap:
+            return 'step %d value %d outside [1,%d]' % (t, v, cap)
+        regs[d] = v
+        seen.add(v)
+    missing = [tg for tg in targets if tg not in seen]
+    if missing:
+        return 'missing %d target(s)' % len(missing)
+    return None
+
+
+def merge_programs(per_dataset, lower=True, puzzles=None):
+    """逐个 id 取最短/最长程序；给了 puzzles 就按 referee 规则重放，跳过非法程序。
+
+    返回 (best, contrib, stats)：
+      best   = {id: (steps, json_text)}
+      contrib= {数据集: 最终赢下的 puzzle 数}
+      stats  = {replays, rejected, no_puzzle, ...}
+    """
+    cand = {}
     for slug, progs in per_dataset.items():
         for pid, (steps, text) in progs.items():
-            cur = best.get(pid)
-            take = False
-            if cur is None:
-                take = True
-            elif lower and steps < cur[0]:
-                take = True
-            elif not lower and steps > cur[0]:
-                take = True
-            elif cur is not None and steps == cur[0] and len(text) < len(cur[1]):
-                take = True  # 同步数时取字节更短的，纯属省体积
-            if take:
-                best[pid] = (steps, text)
-                owner[pid] = slug
+            cand.setdefault(pid, []).append((steps, text, slug))
+
+    best, owner = {}, {}
+    stats = {'replays': 0, 'rejected': 0, 'unchecked': 0}
+    for pid, items in cand.items():
+        items.sort(key=lambda t: (t[0] if lower else -t[0], len(t[1])))
+        for steps, text, slug in items:
+            if puzzles is not None:
+                pz = puzzles.get(pid)
+                if pz is None:
+                    stats['unchecked'] += 1
+                    continue
+                stats['replays'] += 1
+                err = replay_program(pz, json.loads(text))
+                if err is not None:
+                    stats['rejected'] += 1
+                    continue
+            best[pid] = (steps, text)
+            owner[pid] = slug
+            break
+
     contrib = {slug: 0 for slug in per_dataset}
     for slug in owner.values():
         contrib[slug] = contrib.get(slug, 0) + 1
-    return best, contrib
+    return best, contrib, stats
 
 
 def write_submission(best, path):
@@ -428,7 +519,19 @@ def run_comp(key, cfg, dry=False):
         log('[%s] 排除后没有剩余数据集，放弃' % key)
         return
 
-    best, contrib = merge_programs(per_dataset, lower=lower)
+    puzzles = None
+    if cfg.get('validate', True):
+        pdir = tempfile.mkdtemp(prefix='frontier-comp-')
+        puzzles = load_puzzles(slug, pdir, cfg.get('puzzles_file') or 'puzzles.csv')
+        if puzzles is None:
+            log('[%s] ⚠️ 拿不到 puzzles.csv，本轮只做结构校验（无法保证程序合法）' % key)
+        else:
+            log('[%s] referee 规则已载入：%d 道题' % (key, len(puzzles)))
+
+    best, contrib, stats = merge_programs(per_dataset, lower=lower, puzzles=puzzles)
+    if puzzles is not None:
+        log('[%s] 规则重放：校验 %d 次，剔除非法程序 %d 条'
+            % (key, stats['replays'], stats['rejected']))
     if len(best) != expect:
         log('[%s] 合并后 id 数 %d != 期望 %d，放弃' % (key, len(best), expect))
         return

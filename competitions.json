@@ -57,7 +57,7 @@
       "lower": false,
       "file": "submission.zip",
       "prefix": "vqcc",
-      "check_output": true,
+      "check_output": false,
       "enabled": true,
       "deadline": "2027-01-20"
     },

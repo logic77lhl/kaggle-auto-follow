@@ -13,6 +13,8 @@
       "lower": true,
       "rows": 1000,
       "mode": "programs",
+      "validate": true,
+      "puzzles_file": "puzzles.csv",
       "discover": true,
       "discover_kernels": 15,
       "search": ["santa 2026", "elf calculator programs"],
