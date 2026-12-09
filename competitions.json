@@ -18,7 +18,7 @@
       "check_output": false,
       "enabled": true,
       "deadline": "2026-12-14",
-      "max_per_day": 2
+      "max_per_day": 1
     },
     {
       "key": "s6e11",
@@ -27,7 +27,7 @@
       "file": "submission.csv",
       "prefix": "s6e11",
       "check_output": true,
-      "enabled": true,
+      "enabled": false,
       "deadline": "2026-11-30"
     },
     {
