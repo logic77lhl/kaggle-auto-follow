@@ -18,7 +18,7 @@
       "check_output": false,
       "enabled": true,
       "deadline": "2026-12-14",
-      "max_per_day": 1
+      "max_per_day": 4
     },
     {
       "key": "s6e11",
