@@ -152,10 +152,12 @@
    "kozykappa/casmi26-6-scorer-fusion-analog-neighbours-12": 0.527,
    "mizeroluckygall/casmi26-six-model-fusion-neural-rank-1-swap": 0.531,
    "ozertuu/casmi26-public-lb-0-531-neural-rank-1-swap-on": 0.531,
-   "banany338/casmi26-0-522-explained-ice-gl-rank-1-lock": 0.531
+   "banany338/casmi26-0-522-explained-ice-gl-rank-1-lock": 0.531,
+   "cosmorin/how-to-reach-silver-casmi26-0-532-reproduction": 0.532
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag"
+   "casmi-auto-casmi26-v66ag",
+   "casmi-auto-how-to-reach-silver-casmi26"
   ]
  },
  "s6e11": {
@@ -244,6 +246,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-10T10:00:55Z"
+  "last_run": "2026-12-10T13:00:49Z"
  }
 }
