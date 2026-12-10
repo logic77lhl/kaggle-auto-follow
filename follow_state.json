@@ -10,7 +10,7 @@
    "avazaku/squares-in-squares-contact-residual-search": 22.0771588723,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
-   "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0752128253,
+   "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0750068348,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08980": 22.089796426,
    "jonathan1506/129-top-5-1-22-08955-fault-dp-fq-stretch": 22.08955167,
    "jonathan1506/163-top-6-4-22-08949-fault-dp-fq-stretch": 22.0894935813,
@@ -54,7 +54,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07713": 22.0771326105,
    "izabellamatinyan/squares-in-squares-verified-packing-lab": 22.0771326105,
    "kalidenaiarys/square-in-squares-22-0754042851": 22.0754042851,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07520": 22.0752024307
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07520": 22.0752024307,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07501": 22.0750067913
   }
  },
  "vqcc": {
@@ -247,6 +248,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-10T19:00:56Z"
+  "last_run": "2026-12-10T22:00:45Z"
  }
 }
