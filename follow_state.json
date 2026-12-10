@@ -51,7 +51,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07716": 22.0771588686,
    "kalidenaiarys/square-in-squares-22-0771326111": 22.0771326111,
    "areebbb/squares-in-squares-mapping-the-packing-frontier": 22.077132611,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07713": 22.0771326105
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07713": 22.0771326105,
+   "izabellamatinyan/squares-in-squares-verified-packing-lab": 22.0771326105
   }
  },
  "vqcc": {
@@ -243,6 +244,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-10T07:00:49Z"
+  "last_run": "2026-12-10T10:00:55Z"
  }
 }
