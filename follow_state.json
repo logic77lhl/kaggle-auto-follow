@@ -52,7 +52,8 @@
    "kalidenaiarys/square-in-squares-22-0771326111": 22.0771326111,
    "areebbb/squares-in-squares-mapping-the-packing-frontier": 22.077132611,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07713": 22.0771326105,
-   "izabellamatinyan/squares-in-squares-verified-packing-lab": 22.0771326105
+   "izabellamatinyan/squares-in-squares-verified-packing-lab": 22.0771326105,
+   "kalidenaiarys/square-in-squares-22-0754042851": 22.0754042851
   }
  },
  "vqcc": {
@@ -156,8 +157,7 @@
    "cosmorin/how-to-reach-silver-casmi26-0-532-reproduction": 0.532
   },
   "pending_submit": [
-   "casmi-auto-casmi26-v66ag",
-   "casmi-auto-how-to-reach-silver-casmi26"
+   "casmi-auto-casmi26-v66ag"
   ]
  },
  "s6e11": {
@@ -246,6 +246,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-10T13:00:49Z"
+  "last_run": "2026-12-10T16:00:51Z"
  }
 }
