@@ -41,7 +41,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08164": 22.0816402353,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08154": 22.0815385783,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474,
-   "dennis6886/squares-in-squares-verified-packing-lab": 22.0815329474,
+   "dennis6886/squares-in-squares-verified-packing-lab": 22.0771326105,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135104,
    "kmmmvs/squares-public-merge-daily-261207": 22.0815135104,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07870": 22.0787026991,
@@ -50,7 +50,8 @@
    "kalidenaiarys/square-in-squares-22-0771791702": 22.0771791702,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07716": 22.0771588686,
    "kalidenaiarys/square-in-squares-22-0771326111": 22.0771326111,
-   "areebbb/squares-in-squares-mapping-the-packing-frontier": 22.077132611
+   "areebbb/squares-in-squares-mapping-the-packing-frontier": 22.077132611,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07713": 22.0771326105
   }
  },
  "vqcc": {
@@ -105,9 +106,7 @@
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-google-quantum-ai-vqcc-33-63",
-   "vqcc-auto-qcc-33-632-3-220-ccx-chemist"
+   "vqcc-auto-quantum-attempt-reset"
   ]
  },
  "casmi": {
@@ -244,6 +243,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-10T04:00:47Z"
+  "last_run": "2026-12-10T07:00:49Z"
  }
 }
