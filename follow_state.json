@@ -99,12 +99,15 @@
    "ozertuu/google-quantum-ai-vqcc-33-62700-sota-apex": 33.62699,
    "mzishran/google-quantum-ai-verified-loader-refit": 33.62699,
    "thomasgamet/quantum-attempt-reset": 33.62699,
-   "leoprovorov/the-unbearable-lightness-of-quantum-circuits": 33.62699
+   "leoprovorov/the-unbearable-lightness-of-quantum-circuits": 33.62699,
+   "ozertuu/google-quantum-ai-vqcc-33-63185-sota-apex": 33.63185,
+   "maoxin123/qcc-33-632-3-220-ccx-chemistry-loader": 33.63185
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-the-unbearable-lightness-of"
+   "vqcc-auto-google-quantum-ai-vqcc-33-63",
+   "vqcc-auto-qcc-33-632-3-220-ccx-chemist"
   ]
  },
  "casmi": {
@@ -241,6 +244,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-10T01:00:41Z"
+  "last_run": "2026-12-10T04:00:47Z"
  }
 }
