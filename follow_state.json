@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0771791968,
+   "jazivxt/boxed-in-sub": 22.074874368,
    "avazaku/squares-in-squares-contact-residual-search": 22.0771588723,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -97,7 +97,7 @@
    "ozertuu/google-quantum-ai-vqcc-33-62520-sota-apex": 33.62519,
    "kozykappa/vqcc-33-62521-sota-apex-tightness-audit": 33.62521,
    "ozertuu/google-quantum-ai-vqcc-33-62524-sota-apex": 33.62524,
-   "prvsiyan/verifier-guided-quantum-circuit-optimization": 33.62524,
+   "prvsiyan/verifier-guided-quantum-circuit-optimization": 33.63202,
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-62524": 33.62524,
    "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.62524,
    "kalidenaiarys/vqcc-verified-circuit-refinement-33-62524-lb": 33.62698,
@@ -108,13 +108,14 @@
    "leoprovorov/the-unbearable-lightness-of-quantum-circuits": 33.63202,
    "ozertuu/google-quantum-ai-vqcc-33-63185-sota-apex": 33.63185,
    "maoxin123/qcc-33-632-3-220-ccx-chemistry-loader": 33.63185,
-   "ozertuu/google-quantum-ai-vqcc-33-63202-sota-apex": 33.63202
+   "ozertuu/google-quantum-ai-vqcc-33-63202-sota-apex": 33.63202,
+   "areebbb/qai-trim-the-loader-tune-the-circuit-33-63202": 33.63202
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-the-unbearable-lightness-of",
-   "vqcc-auto-google-quantum-ai-vqcc-33-63"
+   "vqcc-auto-verifier-guided-quantum-circ",
+   "vqcc-auto-qai-trim-the-loader-tune-the"
   ]
  },
  "casmi": {
@@ -252,6 +253,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-11T04:00:46Z"
+  "last_run": "2026-12-11T07:00:43Z"
  }
 }
