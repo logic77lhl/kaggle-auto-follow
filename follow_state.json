@@ -248,15 +248,18 @@
    "ozertuu/0-689-dual-svc-residual-refinement-apex": 0.73,
    "ozertuu/0-730-residual-sibling-gating-pb115-hybrid": 0.73,
    "sanpier/0-733-glm-ramp-class-tagged-gpt-sibling-lm": 0.733,
-   "areebbb/0-730-the-model-lineup": 0.733
+   "areebbb/0-730-the-model-lineup": 0.733,
+   "areebbb/0-734-every-model-leaves-a-fingerprint": 0.734,
+   "sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm": 0.734
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
-   "ntl-auto-0-730-the-model-lineup"
+   "ntl-auto-0-734-every-model-leaves-a-f",
+   "ntl-auto-0-734-glm-ramp-class-tagged"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-11T19:00:46Z"
+  "last_run": "2026-12-11T22:00:44Z"
  }
 }
