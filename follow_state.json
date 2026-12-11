@@ -56,7 +56,8 @@
    "kalidenaiarys/square-in-squares-22-0754042851": 22.0754042851,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07520": 22.0752024307,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07501": 22.0750067913,
-   "qiuqiuh/squares-in-squares-contact-audit-joint-slp": 22.0749892794
+   "qiuqiuh/squares-in-squares-contact-audit-joint-slp": 22.0749892794,
+   "kalidenaiarys/square-in-squares-22-0748553556": 22.0748553556
   }
  },
  "vqcc": {
@@ -246,14 +247,16 @@
    "pablodiegoo/name-that-llm-starter-notebook": 0.73,
    "ozertuu/0-689-dual-svc-residual-refinement-apex": 0.73,
    "ozertuu/0-730-residual-sibling-gating-pb115-hybrid": 0.73,
-   "sanpier/0-733-glm-ramp-class-tagged-gpt-sibling-lm": 0.733
+   "sanpier/0-733-glm-ramp-class-tagged-gpt-sibling-lm": 0.733,
+   "areebbb/0-730-the-model-lineup": 0.733
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
-   "ntl-auto-0-733-glm-ramp-class-tagged"
+   "ntl-auto-0-733-glm-ramp-class-tagged",
+   "ntl-auto-0-730-the-model-lineup"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-11T16:00:46Z"
+  "last_run": "2026-12-11T19:00:46Z"
  }
 }
