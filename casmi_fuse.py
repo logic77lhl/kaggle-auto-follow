@@ -19,6 +19,7 @@
 import argparse
 import csv
 import datetime
+import hashlib
 import json
 import os
 import sys
@@ -36,9 +37,11 @@ import kapi  # noqa: E402
 
 SLUG = 'enveda-CASMI26-molecule-id-mass-spectra'
 LOG = os.path.join(HERE, 'follow_log.txt')
+STATE = os.path.join(HERE, 'casmi_fuse_state.json')
 DEDUPE_MIN = 15
 MAX_CAND = 25
 RRF_K = 3.0
+REPEAT_DAYS = 7        # 融合结果完全一样时，7 天内不重复提交
 
 # 三个 0.532 的公开 kernel（不同作者的融合管线，排序有分歧）
 SOURCES = [
@@ -178,7 +181,7 @@ def main():
     ap.add_argument('--sources', help='逗号分隔的 owner/slug 列表')
     ap.add_argument('--pin-top1', action='store_true', default=True)
     ap.add_argument('--no-pin-top1', dest='pin_top1', action='store_false')
-    ap.add_argument('--min-gap', type=int, default=360,
+    ap.add_argument('--min-gap', type=int, default=60,
                     help='距离上次 casmi 提交不足这么多分钟就跳过（默认 360 = 6 小时）')
     a = ap.parse_args()
 
@@ -218,8 +221,26 @@ def main():
     size = write_submission(merged, out)
     log('已写出 %s (%.2f MB)' % (out, size / 1024 / 1024))
 
+    digest = hashlib.sha256(open(out, 'rb').read()).hexdigest()
+    state = {}
+    try:
+        with open(STATE, encoding='utf-8') as f:
+            state = json.load(f)
+    except Exception:  # noqa: BLE001
+        state = {}
+
+    if not a.dry and state.get('hash') == digest and state.get('submitted_at'):
+        try:
+            age_d = (datetime.datetime.utcnow()
+                     - datetime.datetime.strptime(state['submitted_at'], '%Y-%m-%dT%H:%M:%SZ')).total_seconds() / 86400.0
+        except Exception:  # noqa: BLE001
+            age_d = 999
+        if age_d < REPEAT_DAYS:
+            log('与 %.1f 天前提交的融合结果完全相同（sha256 %s），跳过' % (age_d, digest[:12]))
+            return
+
     if a.dry:
-        log('--dry：不提交')
+        log('--dry：不提交（sha256 %s）' % digest[:12])
         return
 
     r = kapi.cli(['competitions', 'submit', '-c', SLUG, '-f', out,
@@ -227,6 +248,14 @@ def main():
     blob = ((getattr(r, 'stdout', '') or '') + (getattr(r, 'stderr', '') or '')).strip()
     ok = hasattr(r, 'stdout') and ('Submission ref' in blob or 'successfully' in blob.lower())
     log('提交%s: %s' % ('成功' if ok else '失败', blob.splitlines()[-1][:160] if blob else '无输出'))
+    if ok:
+        state.update({'hash': digest, 'submitted_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+                      'sources': list(subs), 'ids': stats['ids'], 'pinned': stats['pinned']})
+        try:
+            with open(STATE, 'w', encoding='utf-8') as f:
+                json.dump(state, f, ensure_ascii=False, indent=2)
+        except Exception:  # noqa: BLE001
+            pass
 
 
 if __name__ == '__main__':
