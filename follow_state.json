@@ -56,7 +56,7 @@
    "kalidenaiarys/square-in-squares-22-0754042851": 22.0754042851,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07520": 22.0752024307,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07501": 22.0750067913,
-   "qiuqiuh/squares-in-squares-contact-audit-joint-slp": 22.0749892794,
+   "qiuqiuh/squares-in-squares-contact-audit-joint-slp": 22.0748188477,
    "kalidenaiarys/square-in-squares-22-0748553556": 22.0748553556,
    "proamari/anatomy-of-the-best-packings-lb-22-07482": 22.0748188498,
    "kalidenaiarys/square-in-squares-22-0748188489": 22.0748188489
@@ -115,13 +115,17 @@
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-63202": 33.63202,
    "prvsiyan/quantum-circuit-compilation-visual-guide": 33.63202,
    "mzishran/google-quantum-ai-public-input-chemistry-refit": 33.63202,
-   "lightningv08/33-63237-dqi-early-measurement-qubit-reuse": 33.63237
+   "lightningv08/33-63237-dqi-early-measurement-qubit-reuse": 33.63237,
+   "kalidenaiarys/vqcc-33-63239-lb-apex-dqi-chemistry-refit": 33.63239,
+   "ghazarosbarseghyan91/vqcc-28-24398-leaf-port": 33.63239
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
    "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-33-63-lb-which-circuits-surv"
+   "vqcc-auto-33-63-lb-which-circuits-surv",
+   "vqcc-auto-vqcc-33-63239-lb-apex-dqi-ch",
+   "vqcc-auto-vqcc-28-24398-leaf-port"
   ]
  },
  "casmi": {
@@ -268,6 +272,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-12T13:00:44Z"
+  "last_run": "2026-12-12T16:00:41Z"
  }
 }
