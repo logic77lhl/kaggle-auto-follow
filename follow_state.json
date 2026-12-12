@@ -58,7 +58,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07501": 22.0750067913,
    "qiuqiuh/squares-in-squares-contact-audit-joint-slp": 22.0749892794,
    "kalidenaiarys/square-in-squares-22-0748553556": 22.0748553556,
-   "proamari/anatomy-of-the-best-packings-lb-22-07482": 22.0748188498
+   "proamari/anatomy-of-the-best-packings-lb-22-07482": 22.0748188498,
+   "kalidenaiarys/square-in-squares-22-0748188489": 22.0748188489
   }
  },
  "vqcc": {
@@ -113,7 +114,8 @@
    "ozertuu/google-quantum-ai-vqcc-33-63202-sota-apex": 33.63202,
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-63202": 33.63202,
    "prvsiyan/quantum-circuit-compilation-visual-guide": 33.63202,
-   "mzishran/google-quantum-ai-public-input-chemistry-refit": 33.63202
+   "mzishran/google-quantum-ai-public-input-chemistry-refit": 33.63202,
+   "lightningv08/33-63237-dqi-early-measurement-qubit-reuse": 33.63237
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
@@ -266,6 +268,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-12T10:00:49Z"
+  "last_run": "2026-12-12T13:00:44Z"
  }
 }
