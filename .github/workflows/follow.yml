@@ -108,3 +108,32 @@ jobs:
           else
             python -u frontier.py
           fi
+
+  # CASMI 多内核融合：下载 3 个 0.532 公开 kernel 的产出，RRF 合并后提交。
+  # 6 小时内只跑一次；失败不影响其他 job。
+  casmi-fuse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    if: ${{ github.event.inputs.mode != 'skip' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install --quiet kaggle httpx six python-dateutil setuptools
+
+      - name: CASMI RRF fusion
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          PYTHONIOENCODING: utf-8
+          HTTP_PROXY: ""
+          HTTPS_PROXY: ""
+          ALL_PROXY: ""
+          NO_PROXY: "*"
+        run: python -u casmi_fuse.py --min-gap 1440
