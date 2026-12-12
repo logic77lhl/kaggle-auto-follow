@@ -100,7 +100,7 @@
    "ozertuu/google-quantum-ai-vqcc-33-62524-sota-apex": 33.62524,
    "prvsiyan/verifier-guided-quantum-circuit-optimization": 33.63202,
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-62524": 33.62524,
-   "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.62524,
+   "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.63202,
    "kalidenaiarys/vqcc-verified-circuit-refinement-33-62524-lb": 33.62698,
    "ozertuu/google-quantum-ai-vqcc-33-62697-sota-apex": 33.62697,
    "ozertuu/google-quantum-ai-vqcc-33-62700-sota-apex": 33.62699,
@@ -110,12 +110,15 @@
    "ozertuu/google-quantum-ai-vqcc-33-63185-sota-apex": 33.63185,
    "maoxin123/qcc-33-632-3-220-ccx-chemistry-loader": 33.63185,
    "ozertuu/google-quantum-ai-vqcc-33-63202-sota-apex": 33.63202,
-   "areebbb/qai-trim-the-loader-tune-the-circuit-33-63202": 33.63202
+   "areebbb/qai-trim-the-loader-tune-the-circuit-33-63202": 33.63202,
+   "prvsiyan/quantum-circuit-compilation-visual-guide": 33.63202
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-qai-trim-the-loader-tune-the"
+   "vqcc-auto-qai-trim-the-loader-tune-the",
+   "vqcc-auto-quantum-circuit-compilation",
+   "vqcc-auto-33-63-lb-which-circuits-surv"
   ]
  },
  "casmi": {
@@ -250,16 +253,16 @@
    "sanpier/0-733-glm-ramp-class-tagged-gpt-sibling-lm": 0.733,
    "areebbb/0-730-the-model-lineup": 0.733,
    "areebbb/0-734-every-model-leaves-a-fingerprint": 0.734,
-   "sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm": 0.734
+   "sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm": 0.734,
+   "lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs": 0.734
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
-   "ntl-auto-0-734-every-model-leaves-a-f",
    "ntl-auto-0-734-glm-ramp-class-tagged"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-11T22:00:44Z"
+  "last_run": "2026-12-12T01:00:41Z"
  }
 }
