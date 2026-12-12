@@ -34,7 +34,7 @@
    "areebbb/squares-in-squares-where-the-last-gaps-hide": 22.0815135108,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08318": 22.0831776412,
    "malyshevdanil/squares-in-squares-living-atlas-of-tight-packings": 22.081710875,
-   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0771589088,
+   "jinusun/squares-in-squares-lb-22-0832142-nb-dissected": 22.0748188498,
    "avazaku/squarecraft-certified-contact-geometry": 22.0823411684,
    "kozykappa/lb-22-08213-hole-fill-drop-lp-re-jam-lp-poli": 22.0821365079,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08175": 22.0817463976,
@@ -57,7 +57,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07520": 22.0752024307,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07501": 22.0750067913,
    "qiuqiuh/squares-in-squares-contact-audit-joint-slp": 22.0749892794,
-   "kalidenaiarys/square-in-squares-22-0748553556": 22.0748553556
+   "kalidenaiarys/square-in-squares-22-0748553556": 22.0748553556,
+   "proamari/anatomy-of-the-best-packings-lb-22-07482": 22.0748188498
   }
  },
  "vqcc": {
@@ -118,8 +119,7 @@
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
    "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-33-63-lb-which-circuits-surv",
-   "vqcc-auto-google-quantum-ai-public-inp"
+   "vqcc-auto-33-63-lb-which-circuits-surv"
   ]
  },
  "casmi": {
@@ -262,12 +262,10 @@
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
-   "ntl-auto-0-734-glm-ramp-class-tagged",
-   "ntl-auto-ntl-0-730-v26-guarded",
-   "ntl-auto-ntl-0733-class-lm-gpt-siblin"
+   "ntl-auto-0-734-glm-ramp-class-tagged"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-12T04:00:41Z"
+  "last_run": "2026-12-12T07:00:42Z"
  }
 }
