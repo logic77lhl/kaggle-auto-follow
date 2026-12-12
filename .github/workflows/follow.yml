@@ -25,6 +25,12 @@ on:
         default: run
         type: choice
         options: [run, skip]
+      fuse:
+        description: "casmi 融合：run（手动）/ skip（默认，自动跑时跳过）"
+        required: false
+        default: skip
+        type: choice
+        options: [run, skip]
 
 jobs:
   follow:
@@ -115,7 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: true
-    if: ${{ github.event.inputs.mode != 'skip' }}
+    if: ${{ github.event.inputs.fuse == 'run' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -142,7 +148,7 @@ jobs:
         run: |
           git config user.name "kaggle-auto-follow"
           git config user.email "actions@users.noreply.github.com"
-          git add follow_log.txt casmi_fuse_state.json 2>/dev/null || true
+          git add casmi_fuse.log casmi_fuse_state.json 2>/dev/null || true
           git commit -m "chore: casmi fuse state [skip ci]" || echo "no state change"
           git pull --rebase --autostash || true
           git push || echo "push failed (non-fatal)"

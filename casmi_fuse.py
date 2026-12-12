@@ -36,7 +36,7 @@ if os.path.isdir(_local):
 import kapi  # noqa: E402
 
 SLUG = 'enveda-CASMI26-molecule-id-mass-spectra'
-LOG = os.path.join(HERE, 'follow_log.txt')
+LOG = os.path.join(HERE, 'casmi_fuse.log')
 STATE = os.path.join(HERE, 'casmi_fuse_state.json')
 DEDUPE_MIN = 15
 MAX_CAND = 25
