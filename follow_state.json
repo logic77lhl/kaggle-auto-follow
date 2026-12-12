@@ -59,7 +59,7 @@
    "qiuqiuh/squares-in-squares-contact-audit-joint-slp": 22.0748188477,
    "kalidenaiarys/square-in-squares-22-0748553556": 22.0748553556,
    "proamari/anatomy-of-the-best-packings-lb-22-07482": 22.0748188498,
-   "kalidenaiarys/square-in-squares-22-0748188489": 22.0748188489
+   "kalidenaiarys/square-in-squares-22-0748188489": 22.0748188467
   }
  },
  "vqcc": {
@@ -124,7 +124,6 @@
    "vqcc-auto-quantum-attempt-reset",
    "vqcc-auto-qai-trim-the-loader-tune-the",
    "vqcc-auto-33-63-lb-which-circuits-surv",
-   "vqcc-auto-vqcc-33-63239-lb-apex-dqi-ch",
    "vqcc-auto-vqcc-28-24398-leaf-port"
   ]
  },
@@ -272,6 +271,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-12T16:00:41Z"
+  "last_run": "2026-12-12T19:00:46Z"
  }
 }
