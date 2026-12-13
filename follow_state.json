@@ -7,7 +7,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
    "jazivxt/boxed-in-sub": 22.074874368,
-   "avazaku/squares-in-squares-contact-residual-search": 22.0748553949,
+   "avazaku/squares-in-squares-contact-residual-search": 22.0743613247,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
    "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0748554388,
@@ -102,7 +102,7 @@
    "ozertuu/google-quantum-ai-vqcc-33-62524-sota-apex": 33.62524,
    "prvsiyan/verifier-guided-quantum-circuit-optimization": 33.63202,
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-62524": 33.62524,
-   "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.63202,
+   "alexchilton/33-63-lb-which-circuits-survive-private-salt": 33.63287,
    "kalidenaiarys/vqcc-verified-circuit-refinement-33-62524-lb": 33.62698,
    "ozertuu/google-quantum-ai-vqcc-33-62697-sota-apex": 33.62697,
    "ozertuu/google-quantum-ai-vqcc-33-62700-sota-apex": 33.62699,
@@ -118,13 +118,15 @@
    "lightningv08/33-63237-dqi-early-measurement-qubit-reuse": 33.63237,
    "kalidenaiarys/vqcc-33-63239-lb-apex-dqi-chemistry-refit": 33.63239,
    "ghazarosbarseghyan91/vqcc-28-24398-leaf-port": 33.63239,
-   "lightningv08/33-63281-inverse-sqrt-9-masks-phase-reuse": 33.63281
+   "lightningv08/33-63281-inverse-sqrt-9-masks-phase-reuse": 33.63281,
+   "manwithacat/the-real-150k-was-the-friends-we-made": 33.63287
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
    "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-33-63-lb-which-circuits-surv"
+   "vqcc-auto-33-63-lb-which-circuits-surv",
+   "vqcc-auto-the-real-150k-was-the-friend"
   ]
  },
  "casmi": {
@@ -233,7 +235,8 @@
    "ozertuu/santa-2026-verified-frontier-lb-126-840": 126840.0,
    "ozertuu/santa-2026-verified-frontier-lb-126-662": 126662.0,
    "ozertuu/santa-2026-verified-frontier-lb-125-258": 125258.0,
-   "ozertuu/santa-2026-sota-portfolio-lb-125-049": 125049.0
+   "ozertuu/santa-2026-sota-portfolio-lb-125-049": 125049.0,
+   "minoriendou/santa-2026-124-500-by-rebuilding-four-targets": 124501.0
   }
  },
  "ntl": {
@@ -258,7 +261,7 @@
    "ozertuu/0-730-residual-sibling-gating-pb115-hybrid": 0.73,
    "sanpier/0-733-glm-ramp-class-tagged-gpt-sibling-lm": 0.733,
    "areebbb/0-730-the-model-lineup": 0.733,
-   "areebbb/0-734-every-model-leaves-a-fingerprint": 0.734,
+   "areebbb/0-734-every-model-leaves-a-fingerprint": 0.735,
    "sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm": 0.734,
    "lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs": 0.734,
    "yiyanghhh/ntl-0-730-v26-guarded": 0.734,
@@ -271,10 +274,11 @@
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
    "ntl-auto-0-734-glm-ramp-class-tagged",
-   "ntl-auto-lora-glm-exact-prompt-matchi"
+   "ntl-auto-lora-glm-exact-prompt-matchi",
+   "ntl-auto-0-734-every-model-leaves-a-f"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-13T07:00:39Z"
+  "last_run": "2026-12-13T10:00:43Z"
  }
 }
