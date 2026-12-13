@@ -117,7 +117,8 @@
    "mzishran/google-quantum-ai-public-input-chemistry-refit": 33.63202,
    "lightningv08/33-63237-dqi-early-measurement-qubit-reuse": 33.63237,
    "kalidenaiarys/vqcc-33-63239-lb-apex-dqi-chemistry-refit": 33.63239,
-   "ghazarosbarseghyan91/vqcc-28-24398-leaf-port": 33.63239
+   "ghazarosbarseghyan91/vqcc-28-24398-leaf-port": 33.63239,
+   "lightningv08/33-63281-inverse-sqrt-9-masks-phase-reuse": 33.63281
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
@@ -262,16 +263,18 @@
    "lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs": 0.734,
    "yiyanghhh/ntl-0-730-v26-guarded": 0.734,
    "k3rn3l/ntl-0733-class-lm-gpt-sibling-fork": 0.734,
-   "kirilltym/lora-glm-exact-prompt-matching-in-2-18-sets": 0.735,
-   "areebbb/0-735-the-model-lineup": 0.735
+   "kirilltym/lora-glm-exact-prompt-matching-in-2-18-sets": 0.737,
+   "areebbb/0-735-the-model-lineup": 0.735,
+   "flexonafft/ntl-when-the-ensemble-disagrees": 0.735
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
-   "ntl-auto-0-734-glm-ramp-class-tagged"
+   "ntl-auto-0-734-glm-ramp-class-tagged",
+   "ntl-auto-lora-glm-exact-prompt-matchi"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-13T04:00:42Z"
+  "last_run": "2026-12-13T07:00:39Z"
  }
 }
