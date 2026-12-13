@@ -123,8 +123,7 @@
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
    "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-33-63-lb-which-circuits-surv",
-   "vqcc-auto-vqcc-28-24398-leaf-port"
+   "vqcc-auto-33-63-lb-which-circuits-surv"
   ]
  },
  "casmi": {
@@ -262,7 +261,8 @@
    "sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm": 0.734,
    "lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs": 0.734,
    "yiyanghhh/ntl-0-730-v26-guarded": 0.734,
-   "k3rn3l/ntl-0733-class-lm-gpt-sibling-fork": 0.734
+   "k3rn3l/ntl-0733-class-lm-gpt-sibling-fork": 0.734,
+   "kirilltym/lora-glm-exact-prompt-matching-in-2-18-sets": 0.735
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
@@ -271,6 +271,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-12T22:00:40Z"
+  "last_run": "2026-12-13T01:00:40Z"
  }
 }
