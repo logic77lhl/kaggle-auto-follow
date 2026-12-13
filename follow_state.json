@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.074874368,
+   "jazivxt/boxed-in-sub": 22.0732173711,
    "avazaku/squares-in-squares-contact-residual-search": 22.0743613247,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -41,7 +41,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08164": 22.0816402353,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08154": 22.0815385783,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474,
-   "dennis6886/squares-in-squares-verified-packing-lab": 22.0771326105,
+   "dennis6886/squares-in-squares-verified-packing-lab": 22.0732173552,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135104,
    "kmmmvs/squares-public-merge-daily-261207": 22.0815135104,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07870": 22.0787026991,
@@ -124,9 +124,7 @@
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-33-63-lb-which-circuits-surv",
-   "vqcc-auto-the-real-150k-was-the-friend"
+   "vqcc-auto-qai-trim-the-loader-tune-the"
   ]
  },
  "casmi": {
@@ -274,11 +272,10 @@
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
    "ntl-auto-0-734-glm-ramp-class-tagged",
-   "ntl-auto-lora-glm-exact-prompt-matchi",
    "ntl-auto-0-734-every-model-leaves-a-f"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-13T10:00:43Z"
+  "last_run": "2026-12-13T13:00:46Z"
  }
 }
