@@ -120,12 +120,15 @@
    "kalidenaiarys/vqcc-33-63239-lb-apex-dqi-chemistry-refit": 33.63239,
    "ghazarosbarseghyan91/vqcc-28-24398-leaf-port": 33.63239,
    "lightningv08/33-63281-inverse-sqrt-9-masks-phase-reuse": 33.63281,
-   "manwithacat/the-real-150k-was-the-friends-we-made": 33.63287
+   "manwithacat/the-real-150k-was-the-friends-we-made": 33.63341,
+   "avazaku/gauge-prox-sign-copy-qrom": 33.63341
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-qai-trim-the-loader-tune-the"
+   "vqcc-auto-qai-trim-the-loader-tune-the",
+   "vqcc-auto-the-real-150k-was-the-friend",
+   "vqcc-auto-gauge-prox-sign-copy-qrom"
   ]
  },
  "casmi": {
@@ -243,7 +246,7 @@
    "areebbb/0-719-preserve-glm-to-fable-corrections": null,
    "asteriospanoras/0-715-which-llms-look-alike-error-map-and-ideas": null,
    "dennis6886/glm-user-prefix-guarded-fable-return": null,
-   "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie": null,
+   "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie": 0.737,
    "ranjeet258/name-that-llm-sibling-odds": null,
    "lightningv08/0-724-glm-pb115-sibling-odds-qwen3-8-27b": 0.724,
    "mathleteutd/name-that-llm-pb115-coverage-sibling-odds": 0.725,
@@ -273,10 +276,10 @@
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
    "ntl-auto-0-734-glm-ramp-class-tagged",
-   "ntl-auto-0-734-every-model-leaves-a-f"
+   "ntl-auto-name-that-llm-deep-forensic"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-13T22:00:41Z"
+  "last_run": "2026-12-14T01:00:43Z"
  }
 }
