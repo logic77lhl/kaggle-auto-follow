@@ -60,7 +60,8 @@
    "kalidenaiarys/square-in-squares-22-0748553556": 22.0748553556,
    "proamari/anatomy-of-the-best-packings-lb-22-07482": 22.0748188498,
    "kalidenaiarys/square-in-squares-22-0748188489": 22.0748188467,
-   "proamari/anatomy-of-the-best-packings-lb-22-07304": 22.0730356245
+   "proamari/anatomy-of-the-best-packings-lb-22-07304": 22.0730356245,
+   "kalidenaiarys/square-in-squares-22-0726806940": 22.072680694
   }
  },
  "vqcc": {
@@ -265,24 +266,26 @@
    "areebbb/0-730-the-model-lineup": 0.733,
    "areebbb/0-734-every-model-leaves-a-fingerprint": 0.735,
    "sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm": 0.734,
-   "lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs": 0.734,
+   "lightningv08/0-734-qwen3-8-27b-glm-gpt-style-pairs": 0.737,
    "yiyanghhh/ntl-0-730-v26-guarded": 0.734,
    "k3rn3l/ntl-0733-class-lm-gpt-sibling-fork": 0.734,
    "kirilltym/lora-glm-exact-prompt-matching-in-2-18-sets": 0.737,
    "areebbb/0-735-the-model-lineup": 0.735,
    "flexonafft/ntl-when-the-ensemble-disagrees": 0.735,
    "kozykappa/ntl-lb-0-737-atlas-family-weights": 0.737,
-   "banany338/name-that-llm-0-737-explained-readers-glm-kimi": 0.737
+   "banany338/name-that-llm-0-737-explained-readers-glm-kimi": 0.737,
+   "areebbb/0-737-every-model-leaves-a-fingerprint": 0.737
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
    "ntl-auto-0-734-glm-ramp-class-tagged",
-   "ntl-auto-ntl-lb-0-737-atlas-family-we",
-   "ntl-auto-name-that-llm-0-737-explaine"
+   "ntl-auto-name-that-llm-0-737-explaine",
+   "ntl-auto-0-734-qwen3-8-27b-glm-gpt-st",
+   "ntl-auto-0-737-every-model-leaves-a-f"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-14T07:00:44Z"
+  "last_run": "2026-12-14T10:00:43Z"
  }
 }
