@@ -62,7 +62,10 @@
    "kalidenaiarys/square-in-squares-22-0748188489": 22.0748188467,
    "proamari/anatomy-of-the-best-packings-lb-22-07304": 22.0730356245,
    "kalidenaiarys/square-in-squares-22-0726806940": 22.072680694
-  }
+  },
+  "pending_submit": [
+   "sis-auto-a-few-hints-from-1000-square"
+  ]
  },
  "vqcc": {
   "tried": {
@@ -286,6 +289,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-14T16:00:51Z"
+  "last_run": "2026-12-14T19:00:54Z"
  }
 }
