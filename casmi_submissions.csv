@@ -1,51 +1,138 @@
 ref,fileName,date,description,status,publicScore,privateScore
-59660909,submission.csv,2026-12-10 16:01:06.863000,auto-follow relay,SubmissionStatus.COMPLETE,0.532,0.370
-59574423,submission.csv,2026-12-09 00:48:35.400000,rrf fuse 5 sources,SubmissionStatus.COMPLETE,0.000,0.000
-59539324,submission.csv,2026-12-08 10:00:59.943000,auto-follow relay,SubmissionStatus.COMPLETE,0.531,0.370
-59539322,submission.csv,2026-12-08 10:00:55.227000,auto-follow relay,SubmissionStatus.COMPLETE,0.531,0.364
-59525497,submission.csv,2026-12-08 04:01:11.327000,auto-follow relay,SubmissionStatus.COMPLETE,0.500,0.367
-59525492,submission.csv,2026-12-08 04:01:05.763000,auto-follow relay,SubmissionStatus.COMPLETE,0.531,0.364
-59511627,submission.csv,2026-12-07 22:01:06.207000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.359
-59511620,submission.csv,2026-12-07 22:01:01.140000,auto-follow relay,SubmissionStatus.COMPLETE,0.515,0.358
-59479967,submission.csv,2026-12-07 07:01:01.530000,auto-follow relay,SubmissionStatus.COMPLETE,0.527,0.362
-59479960,submission.csv,2026-12-07 07:00:56.500000,auto-follow relay,SubmissionStatus.COMPLETE,0.527,0.362
-59427672,submission.csv,2026-12-06 07:01:06.140000,auto-follow relay,SubmissionStatus.COMPLETE,0.524,0.364
-59427667,submission.csv,2026-12-06 07:01:01.637000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.360
-59427664,submission.csv,2026-12-06 07:00:57.073000,auto-follow relay,SubmissionStatus.COMPLETE,0.524,0.364
-59421457,submission.csv,2026-12-06 04:01:05.550000,auto-follow relay,SubmissionStatus.COMPLETE,0.524,0.364
-59379252,submission.csv,2026-12-05 07:01:03.877000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.361
-59379250,submission.csv,2026-12-05 07:01:00.097000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.359
-59374319,submission.csv,2026-12-05 04:00:57.153000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.360
-59374318,submission.csv,2026-12-05 04:00:52.930000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.360
-59336600,submission.csv,2026-12-04 07:01:02.023000,auto-follow relay,SubmissionStatus.COMPLETE,0.515,0.358
-59336597,submission.csv,2026-12-04 07:00:57.317000,auto-follow relay,SubmissionStatus.COMPLETE,0.521,0.363
-59331333,submission.csv,2026-12-04 04:01:10.163000,auto-follow relay,SubmissionStatus.COMPLETE,0.500,0.367
-59331326,submission.csv,2026-12-04 04:01:02.250000,auto-follow relay,SubmissionStatus.COMPLETE,0.521,0.363
-59290487,submission.csv,2026-12-03 07:01:11.710000,auto-follow relay,SubmissionStatus.COMPLETE,0.519,0.364
-59290485,submission.csv,2026-12-03 07:01:06.753000,auto-follow relay,SubmissionStatus.COMPLETE,0.520,0.363
-59284763,submission.csv,2026-12-03 04:01:01.940000,auto-follow relay,SubmissionStatus.COMPLETE,0.520,0.363
-59284760,submission.csv,2026-12-03 04:00:57.017000,auto-follow relay,SubmissionStatus.COMPLETE,0.520,0.363
-59267538,submission.csv,2026-12-02 19:01:11.487000,auto-follow relay,SubmissionStatus.COMPLETE,0.497,0.362
-59254976,submission.csv,2026-12-02 13:01:04.493000,auto-follow relay,SubmissionStatus.COMPLETE,0.516,0.363
-59241581,submission.csv,2026-12-02 07:00:55.800000,auto-follow relay,SubmissionStatus.COMPLETE,0.497,0.362
-59236050,submission.csv,2026-12-02 04:01:05.497000,auto-follow relay,SubmissionStatus.COMPLETE,0.508,0.354
-59207346,submission.csv,2026-12-01 13:01:11.843000,auto-follow relay,SubmissionStatus.COMPLETE,0.497,0.362
-59207341,submission.csv,2026-12-01 13:01:06.003000,auto-follow relay,SubmissionStatus.COMPLETE,0.514,0.366
-59188385,submission.csv,2026-12-01 04:01:06.460000,auto-follow relay,SubmissionStatus.COMPLETE,0.514,0.365
-59188380,submission.csv,2026-12-01 04:00:58.683000,auto-follow relay,SubmissionStatus.COMPLETE,0.514,0.366
-59171406,submission.csv,2026-11-30 19:01:10.310000,auto-follow relay,SubmissionStatus.COMPLETE,0.500,0.367
-59165527,submission.csv,2026-11-30 16:01:20.530000,auto-follow relay,SubmissionStatus.COMPLETE,0.512,0.358
-59165515,submission.csv,2026-11-30 16:01:05.217000,auto-follow relay,SubmissionStatus.ERROR,,
-59144661,submission.csv,2026-11-30 07:01:03.443000,auto-follow relay,SubmissionStatus.COMPLETE,0.512,0.358
-59097683,submission.csv,2026-11-29 10:15:38.957000,auto-follow relay,SubmissionStatus.COMPLETE,0.511,0.358
-59036941,submission.csv,2026-11-28 05:45:40.677000,auto-follow relay,SubmissionStatus.COMPLETE,0.511,0.362
-59036936,submission.csv,2026-11-28 05:45:36.573000,auto-follow relay,SubmissionStatus.COMPLETE,0.511,0.358
-59033509,submission.csv,2026-11-28 04:00:55.700000,auto-follow relay,SubmissionStatus.COMPLETE,0.511,0.358
-59022822,submission.csv,2026-11-27 23:15:41.607000,auto-follow relay,SubmissionStatus.COMPLETE,0.510,0.362
-59011344,submission.csv,2026-11-27 16:45:44.270000,auto-follow relay,SubmissionStatus.COMPLETE,0.510,0.362
-58871630,submission.csv,2026-11-25 06:21:56.173000,manual CASMI pablo 0509,SubmissionStatus.COMPLETE,0.509,0.358
-58860501,submission.csv,2026-11-25 01:50:52.703000,auto-follow pablodiegoo/enveda-casmi26-starter-notebook,SubmissionStatus.COMPLETE,0.509,0.358
-58753793,submission.csv,2026-11-23 02:23:13.123000,auto-follow flexonafft/casmi26-anchored-spectral-network,SubmissionStatus.COMPLETE,0.501,0.367
-58752616,submission.csv,2026-11-23 01:48:59.497000,auto-follow kozykappa 0.505,SubmissionStatus.COMPLETE,0.505,0.365
-58750589,submission.csv,2026-11-23 00:50:46.200000,auto-follow evgendvorkin 0.500,SubmissionStatus.COMPLETE,0.500,0.367
-58744381,submission.csv,2026-11-22 22:12:38.730000,auto-follow dennis6886 0.500,SubmissionStatus.COMPLETE,0.500,0.367
+59660909,submission.csv,2026-12-10T16:01:06.863Z,auto-follow relay,COMPLETE,0.532,0.370
+59574423,submission.csv,2026-12-09T00:48:35.400Z,rrf fuse 5 sources,COMPLETE,0.000,0.000
+59539324,submission.csv,2026-12-08T10:00:59.943Z,auto-follow relay,COMPLETE,0.531,0.370
+59539322,submission.csv,2026-12-08T10:00:55.227Z,auto-follow relay,COMPLETE,0.531,0.364
+59525497,submission.csv,2026-12-08T04:01:11.327Z,auto-follow relay,COMPLETE,0.500,0.367
+59525492,submission.csv,2026-12-08T04:01:05.763Z,auto-follow relay,COMPLETE,0.531,0.364
+59511627,submission.csv,2026-12-07T22:01:06.207Z,auto-follow relay,COMPLETE,0.522,0.359
+59511620,submission.csv,2026-12-07T22:01:01.140Z,auto-follow relay,COMPLETE,0.515,0.358
+59479967,submission.csv,2026-12-07T07:01:01.530Z,auto-follow relay,COMPLETE,0.527,0.362
+59479960,submission.csv,2026-12-07T07:00:56.500Z,auto-follow relay,COMPLETE,0.527,0.362
+59427672,submission.csv,2026-12-06T07:01:06.140Z,auto-follow relay,COMPLETE,0.524,0.364
+59427667,submission.csv,2026-12-06T07:01:01.637Z,auto-follow relay,COMPLETE,0.522,0.360
+59427664,submission.csv,2026-12-06T07:00:57.073Z,auto-follow relay,COMPLETE,0.524,0.364
+59421457,submission.csv,2026-12-06T04:01:05.550Z,auto-follow relay,COMPLETE,0.524,0.364
+59379252,submission.csv,2026-12-05T07:01:03.877Z,auto-follow relay,COMPLETE,0.522,0.361
+59379250,submission.csv,2026-12-05T07:01:00.097Z,auto-follow relay,COMPLETE,0.522,0.359
+59374319,submission.csv,2026-12-05T04:00:57.153Z,auto-follow relay,COMPLETE,0.522,0.360
+59374318,submission.csv,2026-12-05T04:00:52.930Z,auto-follow relay,COMPLETE,0.522,0.360
+59336600,submission.csv,2026-12-04T07:01:02.023Z,auto-follow relay,COMPLETE,0.515,0.358
+59336597,submission.csv,2026-12-04T07:00:57.317Z,auto-follow relay,COMPLETE,0.521,0.363
+59331333,submission.csv,2026-12-04T04:01:10.163Z,auto-follow relay,COMPLETE,0.500,0.367
+59331326,submission.csv,2026-12-04T04:01:02.250Z,auto-follow relay,COMPLETE,0.521,0.363
+59290487,submission.csv,2026-12-03T07:01:11.710Z,auto-follow relay,COMPLETE,0.519,0.364
+59290485,submission.csv,2026-12-03T07:01:06.753Z,auto-follow relay,COMPLETE,0.520,0.363
+59284763,submission.csv,2026-12-03T04:01:01.940Z,auto-follow relay,COMPLETE,0.520,0.363
+59284760,submission.csv,2026-12-03T04:00:57.017Z,auto-follow relay,COMPLETE,0.520,0.363
+59267538,submission.csv,2026-12-02T19:01:11.487Z,auto-follow relay,COMPLETE,0.497,0.362
+59254976,submission.csv,2026-12-02T13:01:04.493Z,auto-follow relay,COMPLETE,0.516,0.363
+59241581,submission.csv,2026-12-02T07:00:55.800Z,auto-follow relay,COMPLETE,0.497,0.362
+59236050,submission.csv,2026-12-02T04:01:05.497Z,auto-follow relay,COMPLETE,0.508,0.354
+59207346,submission.csv,2026-12-01T13:01:11.843Z,auto-follow relay,COMPLETE,0.497,0.362
+59207341,submission.csv,2026-12-01T13:01:06.003Z,auto-follow relay,COMPLETE,0.514,0.366
+59188385,submission.csv,2026-12-01T04:01:06.460Z,auto-follow relay,COMPLETE,0.514,0.365
+59188380,submission.csv,2026-12-01T04:00:58.683Z,auto-follow relay,COMPLETE,0.514,0.366
+59171406,submission.csv,2026-11-30T19:01:10.310Z,auto-follow relay,COMPLETE,0.500,0.367
+59165527,submission.csv,2026-11-30T16:01:20.530Z,auto-follow relay,COMPLETE,0.512,0.358
+59165515,submission.csv,2026-11-30T16:01:05.217Z,auto-follow relay,ERROR,,
+59144661,submission.csv,2026-11-30T07:01:03.443Z,auto-follow relay,COMPLETE,0.512,0.358
+59097683,submission.csv,2026-11-29T10:15:38.957Z,auto-follow relay,COMPLETE,0.511,0.358
+59036941,submission.csv,2026-11-28T05:45:40.677Z,auto-follow relay,COMPLETE,0.511,0.362
+59036936,submission.csv,2026-11-28T05:45:36.573Z,auto-follow relay,COMPLETE,0.511,0.358
+59033509,submission.csv,2026-11-28T04:00:55.700Z,auto-follow relay,COMPLETE,0.511,0.358
+59022822,submission.csv,2026-11-27T23:15:41.607Z,auto-follow relay,COMPLETE,0.510,0.362
+59011344,submission.csv,2026-11-27T16:45:44.270Z,auto-follow relay,COMPLETE,0.510,0.362
+58871630,submission.csv,2026-11-25T06:21:56.173Z,manual CASMI pablo 0509,COMPLETE,0.509,0.358
+58860501,submission.csv,2026-11-25T01:50:52.703Z,auto-follow pablodiegoo/enveda-casmi26-starter-notebook,COMPLETE,0.509,0.358
+58753793,submission.csv,2026-11-23T02:23:13.123Z,auto-follow flexonafft/casmi26-anchored-spectral-network,COMPLETE,0.501,0.367
+58752616,submission.csv,2026-11-23T01:48:59.497Z,auto-follow kozykappa 0.505,COMPLETE,0.505,0.365
+58750589,submission.csv,2026-11-23T00:50:46.200Z,auto-follow evgendvorkin 0.500,COMPLETE,0.500,0.367
+58744381,submission.csv,2026-11-22T22:12:38.730Z,auto-follow dennis6886 0.500,COMPLETE,0.500,0.367
+58727536,submission.csv,2026-11-22T15:11:31.923Z,auto-follow heliosli 0.499,COMPLETE,0.477,0.348
+58696071,submission.csv,2026-11-22T01:22:56.077Z,auto-follow goodpjw2008/enveda-casmi-stack-aprior-uniq-lb-0-498,COMPLETE,0.498,0.368
+58527360,submission.csv,2026-11-18T22:24:18.283Z,"public 0.496 demo, verified",COMPLETE,0.496,0.388
+58451486,submission.csv,2026-11-17T01:37:14.043Z,V62: heliosli 0.495,COMPLETE,0.495,0.383
+58420640,submission.csv,2026-11-16T07:02:22.023Z,V61: ozertuu/casmi26-apex-gold-486 (0.492),COMPLETE,0.492,0.359
+58420625,submission.csv,2026-11-16T07:02:05.303Z,V61: heetp0/notebook0b6a5a21c6 (0.492),COMPLETE,0.492,0.357
+58406606,submission.csv,2026-11-16T00:06:49.697Z,auto: heliosli/casmi26-0-489 (frontier 0.494),COMPLETE,0.477,0.348
+58292919,submission.csv,2026-11-13T02:54:14.267Z,A2: clean illegal candidates + pad same-formula,COMPLETE,0.487,0.354
+58290146,submission.csv,2026-11-13T00:49:59.460Z,A1: ablate isomer reranker alpha=0,COMPLETE,0.487,0.354
+58222256,submission.csv,2026-11-11T02:35:22.373Z,V57: zz3 v2 unmodified (public 0.487),COMPLETE,0.487,0.354
+58180078,submission.csv,2026-11-10T00:35:45.850Z,goldcrown: zz3 v2 fork (LOTUS np_map + multi-rank MSI-1 + mass rule ranks2-4 + extlib .825 shield + dual-mode neutral mass guard),COMPLETE,0.483,0.356
+58179825,submission.csv,2026-11-10T00:26:57.500Z,V-frontier: heliosli 0.488 verbatim (public top),COMPLETE,0.477,0.348
+58179318,submission.csv,2026-11-10T00:13:55.907Z,"zenith34: v33 + relaxed isomer swaps (4 swaps, .070/.010/.60)",COMPLETE,0.483,0.354
+58179317,submission.csv,2026-11-10T00:13:55.717Z,"ozer485: public 0.485 recipe fork (gate 0.78, single-tier extlib TAU 0.85 K4, v8 MASS prior)",COMPLETE,0.478,0.357
+58167698,submission.csv,2026-11-09T14:39:04.960Z,"extlib75: same overlay at TAU 0.75, one step below the validated 0.80 point",ERROR,,
+58167692,submission.csv,2026-11-09T14:38:44.543Z,"extlib80: external-library rank-1 overlay at TAU 0.80 (Takumu Hata extlib + MassBank harmonised, 10 ppm + 0.002 Da, sqrt-intensity cosine, >=4 matched peaks, pipeline library >=0.90 protected)",ERROR,,
+58155766,submission.csv,2026-11-09T07:23:27.260Z,combo482r3: pubgate + w_mid 1.25 + tail rescue 3,COMPLETE,0.481,0.355
+58155755,submission.csv,2026-11-09T07:23:07.147Z,zenith33: public 0.483 recipe fork (harmonized MassBank extlib + LOTUS candidates + v8 mass prior + isomer reranker),COMPLETE,0.483,0.354
+58129346,submission.csv,2026-11-08T13:28:39.717Z,"fragtail150: same fragment channel at W_FRAG 1.5 (above the neural weight 0.75), to bracket the strength",COMPLETE,0.476,0.353
+58129342,submission.csv,2026-11-08T13:28:28.820Z,fragtail: fragment-check ordering added as a fourth RRF channel on ranks 2-25 (W_FRAG 0.5); rank 1 unchanged,COMPLETE,0.477,0.352
+58108450,submission.csv,2026-11-08T00:05:26.153Z,align482: mass prior + LIB_HIT_GATE 0.87->0.78 + SPEC_W 0.05->0.10,COMPLETE,0.478,0.360
+58108427,submission.csv,2026-11-08T00:05:15.307Z,"massprior: timsTOF mass prior (centre -1.5 ppm, free 3, full 8, W 0.15) on ranks 2-25 plus the 5 ppm leader swap",COMPLETE,0.478,0.361
+58108404,submission.csv,2026-11-08T00:05:04.277Z,"nofrag: disable the fragment-check leader move (FRAG_ON_V2 False), every other rule identical",COMPLETE,0.476,0.352
+58077661,submission.csv,2026-11-07T03:30:42.937Z,"pubgate55: PubChem trust gate S_TAU 6.0->5.5, POP_TAU 5->8, AGG slots when S>5 (panel dbdrop 0.601->0.667, lib/nospec -0.004)",COMPLETE,0.481,0.353
+58072452,submission.csv,2026-11-07T00:02:28.310Z,"wtop100: w_top 1.00, rank-1 flips when leader neural rank >= 3",COMPLETE,0.376,0.296
+58072390,submission.csv,2026-11-07T00:02:04.850Z,"wtop050: w_top 0.50, rank-1 flips when leader neural rank >= 4",COMPLETE,0.455,0.335
+58072326,submission.csv,2026-11-07T00:01:40.553Z,wmid125: neural weight ranks 2-25 0.75 -> 1.25,COMPLETE,0.481,0.353
+58072269,submission.csv,2026-11-07T00:01:15.860Z,z3565: scorer blend 0.35 public / 0.65 ours,COMPLETE,0.477,0.349
+58055601,submission.csv,2026-11-06T11:09:11.900Z,np012r3: NP 0.12 + tail rescue 3,COMPLETE,0.481,0.353
+58048048,submission.csv,2026-11-06T06:10:59.543Z,np048: NP prior 0.48,COMPLETE,0.478,0.352
+58048037,submission.csv,2026-11-06T06:10:42.120Z,np024: NP prior 0.24,COMPLETE,0.478,0.352
+58040505,submission.csv,2026-11-06T00:57:57.783Z,xl080: external NP spectra at tau 0.80,COMPLETE,0.480,0.356
+58040476,submission.csv,2026-11-06T00:56:37.960Z,"np012: NP prior 0.02 -> 0.12, single change",COMPLETE,0.481,0.353
+58033714,submission.csv,2026-11-05T19:32:41.573Z,"xl overlay on 0.480: newer public NP reference spectra, tau 0.90 k 6",COMPLETE,0.480,0.356
+58027765,submission.csv,2026-11-05T15:33:26.247Z,"xlnp: merged NP(179k)+public_spectra(309k) library overlay on 0.480 base (visible: 4 inserts, cos .87-.92)",COMPLETE,0.480,0.356
+58026095,submission.csv,2026-11-05T14:32:59.603Z,"tri-scorer: 0.5*z(public)+0.25*z(v80)+0.25*z(v5 width320), explicit bundle match",COMPLETE,0.474,0.358
+58007924,submission.csv,2026-11-05T03:25:13.257Z,C: tri-force with NP prior off (single variable),COMPLETE,0.469,0.354
+58007917,submission.csv,2026-11-05T03:25:01.887Z,A: tri-force doc priors .12/.12/.12 gate .75 + k14 dedup,COMPLETE,0.470,0.351
+57987653,submission.csv,2026-11-04T14:20:00.763Z,ens6535: 0.65/0.35 blend with v80 scorer,COMPLETE,0.479,0.352
+57987054,submission.csv,2026-11-04T14:01:38.797Z,neural480 re-run with v80 scorer (self-contained silver),COMPLETE,0.480,0.356
+57987033,submission.csv,2026-11-04T14:00:46.847Z,neural480 re-run with v80 scorer (self-contained silver),COMPLETE,0.480,0.356
+57909355,submission.csv,2026-11-02T13:05:05.530Z,neural480: two-scorer z-ensemble on ranks 2-25,COMPLETE,0.480,0.356
+57903976,submission.csv,2026-11-02T09:41:46.563Z,neural480: two-scorer z-ensemble on ranks 2-25,COMPLETE,0.480,0.356
+57863828,submission.csv,2026-11-01T07:16:13.047Z,fpsoup: second-engine FP models -> v2 weight soup,COMPLETE,0.458,0.352
+57857014,submission.csv,2026-11-01T01:49:35.410Z,"pubalone: PubChem channel order, main list as tail fill",COMPLETE,0.243,0.180
+57856881,submission.csv,2026-11-01T01:42:45.950Z,merge762: S>5.5&pop>=8 promote + early slots S>5,COMPLETE,0.479,0.352
+57856043,submission.csv,2026-11-01T01:05:23.580Z,out40150: outsiders 40/150 + tail rescue 21-25,COMPLETE,0.478,0.352
+57844953,submission.csv,2026-10-31T16:44:11.737Z,midx0479 repro: InChIKey14 dedup + ranks2-25 doc prior,COMPLETE,0.479,0.352
+57842739,submission.csv,2026-10-31T15:18:38.293Z,"v479 midx dedup fill (public 0.479 recipe, doc-prior on ranks 2-25)",COMPLETE,0.479,0.352
+57822458,submission.csv,2026-10-31T01:11:35.347Z,"lb0477 + same-formula isomer alignment in ranks 2-10 (max 2 swaps/mol, baseline-order gated)",COMPLETE,0.475,0.351
+57786733,submission.csv,2026-10-30T00:19:29.280Z,lb0477 long + outside-to-rank1 promotion (2 channels + frag margin .12),COMPLETE,0.477,0.348
+57768950,submission.csv,2026-10-29T11:13:00.213Z,lb0477 long + fragment contender window 2-6 -> 2-10,COMPLETE,0.469,0.348
+57762250,submission.csv,2026-10-29T06:57:11.483Z,lb0477 + provenance reranker on (frag-v2 merge),COMPLETE,0.472,0.348
+57761131,submission.csv,2026-10-29T06:17:13.717Z,lb0477 + physical budget 3600s,COMPLETE,0.477,0.348
+57754161,submission.csv,2026-10-29T01:07:39.337Z,lb0477 frag-v2 merge,COMPLETE,0.477,0.348
+57739151,submission.csv,2026-10-28T14:10:17.090Z,"0.472 base + within-formula PubChem prior (pool_lsid+pool_lpmid, z inside formula block) on ranks 2-25, rank1 untouched",COMPLETE,0.472,0.356
+57726129,submission.csv,2026-10-28T05:42:55.173Z,"w_top 0.25->0.00: rank1 fully baseline, ranks 2-25 w_mid 0.75, offset 3.0",COMPLETE,0.472,0.348
+57718082,submission.csv,2026-10-28T00:43:45.937Z,"w_top 0.25->0.50 on the 0.472 base (rank1 neural weight, public frontier never varies it)",COMPLETE,0.448,0.333
+57717066,submission.csv,2026-10-28T00:08:56.360Z,"alex 0.472 recipe verbatim: leader-safe w_top0.25, ranks2-25 w_mid0.75, offset3.0",COMPLETE,0.472,0.348
+57695550,submission.csv,2026-10-27T08:51:54.193Z,"v5 elected leader: V2 rank1-safe + guarded neural rank-1 flip (min_votes 1, z-margin 1.0, lib_tau 0.9); V1 rebuilt exactly",COMPLETE,0.464,0.351
+57684032,submission.csv,2026-10-27T00:55:20.943Z,"kozy/d1m4 leader-safe consensus: rank1 w0.25, ranks2-25 w0.50, offset3.0 (public 0.468 recipe)",COMPLETE,0.468,0.353
+57652917,submission.csv,2026-10-26T04:03:09.610Z,"ezberch extended neural rerank fork: pool 25->100 (final25+overflow+tail+engine2+PubChem), same RRF w0.25 offset1.0",COMPLETE,0.465,0.356
+57644619,submission.csv,2026-10-25T23:00:48.767Z,rrf offset 3.0->0.5 probe (w0.25); control 0.467 at offset 1.0,COMPLETE,0.467,0.355
+57633853,submission.csv,2026-10-25T14:55:46.763Z,"alexchilton 0.467 one-knob fork: neural w0.25 + RRF offset 3.0->1.0, candidate-aware PubChem base",COMPLETE,0.467,0.355
+57626457,submission.csv,2026-10-25T10:26:56.337Z,neural weight 0.35 (unvalidated fork; shifts exceed rank1-rank2 gap 0.050): candidate-aware PubChem + corrected base + neural rerank,COMPLETE,0.447,0.351
+57626430,submission.csv,2026-10-25T10:25:49.407Z,neural weight 0.25 (reported LB 0.466 recipe): candidate-aware PubChem + corrected base + neural rerank,COMPLETE,0.466,0.355
+57612236,submission.csv,2026-10-25T01:00:16.720Z,"sanpier 0.466 fork: corrected PubChem + fixed neural 0.15 rerank of final 25 (weight 0.15, offset 3.0)",COMPLETE,0.465,0.356
+57598887,submission.csv,2026-10-24T15:28:20.017Z,"v16 0.464 + candidate-aware PubChem promotion v2 (worker field whitelist fixed, safe fallback)",COMPLETE,0.457,0.356
+57592104,submission.csv,2026-10-24T11:02:57.383Z,v16 0.464 + candidate-aware PubChem promotion (leader's own stored S/pop/raw margin),COMPLETE,,
+57583662,submission.csv,2026-10-24T05:28:29.957Z,retrieval channel standalone v2 (rdkit wheel fixed): tier1 + tier2 FPNet/COCONUT,COMPLETE,0.046,0.042
+57575896,submission.csv,2026-10-24T00:07:41.830Z,v16 0.464 + wider ICE/N1 budget (10800/3000s),COMPLETE,0.456,0.356
+57557343,submission.csv,2026-10-23T10:15:50.060Z,v16 0.464 base + UNQ rank-1 uniqueness (rank1/rank2 only),COMPLETE,0.456,0.356
+57557242,submission.csv,2026-10-23T10:11:42.027Z,dmitriigluzdov v19 (public 0.464: 6 analogues + five fold-safe FPNet),COMPLETE,0.464,0.356
+57555817,submission.csv,2026-10-23T09:10:43.427Z,v16 N1_COMPLEMENT=True (complement filter: proxies only where ICEBERG has no finite score),COMPLETE,0.456,0.356
+57543508,submission.csv,2026-10-23T00:48:29.207Z,v16: GLACIER [M+H]+ proxies kept where ICEBERG scores exist + joint ICEBERG/proxy reorder (public 0.464 recipe),COMPLETE,0.464,0.356
+57523025,submission.csv,2026-10-22T11:38:35.430Z,v465 pop015 on pinned py3.12 image (public 0.464 recipe),COMPLETE,0.456,0.352
+57507278,submission.csv,2026-10-22T03:10:11.850Z,"A-line v3: 0.456 base (POP .15, no D2) + FRIGID de novo, tail-only placement",COMPLETE,0.456,0.352
+57471531,submission.csv,2026-10-21T07:25:36.133Z,,COMPLETE,0.175,0.182
+57432169,submission.csv,2026-10-20T09:42:38.980Z,"A-line v2: B-line + FRIGID de novo (b431 formula-filtered retry, rank2 hedge)",COMPLETE,0.448,0.354
+57420955,submission.csv,2026-10-20T03:58:10.693Z,,COMPLETE,0.448,0.360
+57386178,submission.csv,2026-10-19T06:38:52.927Z,,COMPLETE,0.456,0.359
+57386127,submission.csv,2026-10-19T06:37:43.680Z,,COMPLETE,0.456,0.352
+57382239,submission.csv,2026-10-19T04:34:23.143Z,,COMPLETE,0.456,0.352
+57351854,submission.csv,2026-10-18T11:13:54.503Z,,COMPLETE,0.100,0.097
+57351076,submission.csv,2026-10-18T10:49:15.953Z,,COMPLETE,0.056,0.069
+57345246,submission.csv,2026-10-18T07:41:13.830Z,,COMPLETE,0.056,0.069
+57344351,submission.csv,2026-10-18T07:12:09.373Z,,COMPLETE,0.080,0.117
