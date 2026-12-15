@@ -1,0 +1,6 @@
+{
+  "holdout_acc": 0.27037037037037037,
+  "n_train": 2159,
+  "n_holdout": 540,
+  "n_prompts_holdout": 30
+}
