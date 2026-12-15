@@ -19,8 +19,8 @@ sys.path.insert(0, HERE)
 
 import kapi  # noqa: E402
 
-BASE = 'https://www.kaggle.com/api/i/'
-ENDPOINT = 'competitions.SubmissionService/ListSubmissions'
+BASE = 'https://api.kaggle.com/v1/'
+ENDPOINT = 'competitions.CompetitionApiService/ListSubmissions'
 FIELDS = ['ref', 'fileName', 'date', 'description', 'status', 'publicScore', 'privateScore']
 
 
