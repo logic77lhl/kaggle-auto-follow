@@ -105,7 +105,7 @@ def main():
     tr = df[~df['_pk'].isin(hold)]
     te = df[df['_pk'].isin(hold)]
     print('ntl_cv: train rows %d  holdout rows %d' % (len(tr), len(te)))
-    text_cols = [c for c in (prompt_col, resp_col) if c]
+    text_cols = [resp_col] if resp_col else [prompt_col]
     Xtr = tr[text_cols].astype(str).agg(' '.join, axis=1).values
     Xte = te[text_cols].astype(str).agg(' '.join, axis=1).values
     ytr = tr[label_col].astype(str).values
@@ -116,7 +116,7 @@ def main():
     vec = TfidfVectorizer(analyzer='char_wb', ngram_range=(1, 5), min_df=2, max_features=200000)
     Xtr_v = vec.fit_transform(Xtr)
     Xte_v = vec.transform(Xte)
-    clf = LogisticRegression(max_iter=1000, C=10, n_jobs=-1)
+    clf = LogisticRegression(max_iter=1000, C=10)
     clf.fit(Xtr_v, ytr)
     pred = clf.predict(Xte_v)
     acc = accuracy_score(yte, pred)
