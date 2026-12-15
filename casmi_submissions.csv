@@ -1,0 +1,51 @@
+ref,fileName,date,description,status,publicScore,privateScore
+59660909,submission.csv,2026-12-10 16:01:06.863000,auto-follow relay,SubmissionStatus.COMPLETE,0.532,0.370
+59574423,submission.csv,2026-12-09 00:48:35.400000,rrf fuse 5 sources,SubmissionStatus.COMPLETE,0.000,0.000
+59539324,submission.csv,2026-12-08 10:00:59.943000,auto-follow relay,SubmissionStatus.COMPLETE,0.531,0.370
+59539322,submission.csv,2026-12-08 10:00:55.227000,auto-follow relay,SubmissionStatus.COMPLETE,0.531,0.364
+59525497,submission.csv,2026-12-08 04:01:11.327000,auto-follow relay,SubmissionStatus.COMPLETE,0.500,0.367
+59525492,submission.csv,2026-12-08 04:01:05.763000,auto-follow relay,SubmissionStatus.COMPLETE,0.531,0.364
+59511627,submission.csv,2026-12-07 22:01:06.207000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.359
+59511620,submission.csv,2026-12-07 22:01:01.140000,auto-follow relay,SubmissionStatus.COMPLETE,0.515,0.358
+59479967,submission.csv,2026-12-07 07:01:01.530000,auto-follow relay,SubmissionStatus.COMPLETE,0.527,0.362
+59479960,submission.csv,2026-12-07 07:00:56.500000,auto-follow relay,SubmissionStatus.COMPLETE,0.527,0.362
+59427672,submission.csv,2026-12-06 07:01:06.140000,auto-follow relay,SubmissionStatus.COMPLETE,0.524,0.364
+59427667,submission.csv,2026-12-06 07:01:01.637000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.360
+59427664,submission.csv,2026-12-06 07:00:57.073000,auto-follow relay,SubmissionStatus.COMPLETE,0.524,0.364
+59421457,submission.csv,2026-12-06 04:01:05.550000,auto-follow relay,SubmissionStatus.COMPLETE,0.524,0.364
+59379252,submission.csv,2026-12-05 07:01:03.877000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.361
+59379250,submission.csv,2026-12-05 07:01:00.097000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.359
+59374319,submission.csv,2026-12-05 04:00:57.153000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.360
+59374318,submission.csv,2026-12-05 04:00:52.930000,auto-follow relay,SubmissionStatus.COMPLETE,0.522,0.360
+59336600,submission.csv,2026-12-04 07:01:02.023000,auto-follow relay,SubmissionStatus.COMPLETE,0.515,0.358
+59336597,submission.csv,2026-12-04 07:00:57.317000,auto-follow relay,SubmissionStatus.COMPLETE,0.521,0.363
+59331333,submission.csv,2026-12-04 04:01:10.163000,auto-follow relay,SubmissionStatus.COMPLETE,0.500,0.367
+59331326,submission.csv,2026-12-04 04:01:02.250000,auto-follow relay,SubmissionStatus.COMPLETE,0.521,0.363
+59290487,submission.csv,2026-12-03 07:01:11.710000,auto-follow relay,SubmissionStatus.COMPLETE,0.519,0.364
+59290485,submission.csv,2026-12-03 07:01:06.753000,auto-follow relay,SubmissionStatus.COMPLETE,0.520,0.363
+59284763,submission.csv,2026-12-03 04:01:01.940000,auto-follow relay,SubmissionStatus.COMPLETE,0.520,0.363
+59284760,submission.csv,2026-12-03 04:00:57.017000,auto-follow relay,SubmissionStatus.COMPLETE,0.520,0.363
+59267538,submission.csv,2026-12-02 19:01:11.487000,auto-follow relay,SubmissionStatus.COMPLETE,0.497,0.362
+59254976,submission.csv,2026-12-02 13:01:04.493000,auto-follow relay,SubmissionStatus.COMPLETE,0.516,0.363
+59241581,submission.csv,2026-12-02 07:00:55.800000,auto-follow relay,SubmissionStatus.COMPLETE,0.497,0.362
+59236050,submission.csv,2026-12-02 04:01:05.497000,auto-follow relay,SubmissionStatus.COMPLETE,0.508,0.354
+59207346,submission.csv,2026-12-01 13:01:11.843000,auto-follow relay,SubmissionStatus.COMPLETE,0.497,0.362
+59207341,submission.csv,2026-12-01 13:01:06.003000,auto-follow relay,SubmissionStatus.COMPLETE,0.514,0.366
+59188385,submission.csv,2026-12-01 04:01:06.460000,auto-follow relay,SubmissionStatus.COMPLETE,0.514,0.365
+59188380,submission.csv,2026-12-01 04:00:58.683000,auto-follow relay,SubmissionStatus.COMPLETE,0.514,0.366
+59171406,submission.csv,2026-11-30 19:01:10.310000,auto-follow relay,SubmissionStatus.COMPLETE,0.500,0.367
+59165527,submission.csv,2026-11-30 16:01:20.530000,auto-follow relay,SubmissionStatus.COMPLETE,0.512,0.358
+59165515,submission.csv,2026-11-30 16:01:05.217000,auto-follow relay,SubmissionStatus.ERROR,,
+59144661,submission.csv,2026-11-30 07:01:03.443000,auto-follow relay,SubmissionStatus.COMPLETE,0.512,0.358
+59097683,submission.csv,2026-11-29 10:15:38.957000,auto-follow relay,SubmissionStatus.COMPLETE,0.511,0.358
+59036941,submission.csv,2026-11-28 05:45:40.677000,auto-follow relay,SubmissionStatus.COMPLETE,0.511,0.362
+59036936,submission.csv,2026-11-28 05:45:36.573000,auto-follow relay,SubmissionStatus.COMPLETE,0.511,0.358
+59033509,submission.csv,2026-11-28 04:00:55.700000,auto-follow relay,SubmissionStatus.COMPLETE,0.511,0.358
+59022822,submission.csv,2026-11-27 23:15:41.607000,auto-follow relay,SubmissionStatus.COMPLETE,0.510,0.362
+59011344,submission.csv,2026-11-27 16:45:44.270000,auto-follow relay,SubmissionStatus.COMPLETE,0.510,0.362
+58871630,submission.csv,2026-11-25 06:21:56.173000,manual CASMI pablo 0509,SubmissionStatus.COMPLETE,0.509,0.358
+58860501,submission.csv,2026-11-25 01:50:52.703000,auto-follow pablodiegoo/enveda-casmi26-starter-notebook,SubmissionStatus.COMPLETE,0.509,0.358
+58753793,submission.csv,2026-11-23 02:23:13.123000,auto-follow flexonafft/casmi26-anchored-spectral-network,SubmissionStatus.COMPLETE,0.501,0.367
+58752616,submission.csv,2026-11-23 01:48:59.497000,auto-follow kozykappa 0.505,SubmissionStatus.COMPLETE,0.505,0.365
+58750589,submission.csv,2026-11-23 00:50:46.200000,auto-follow evgendvorkin 0.500,SubmissionStatus.COMPLETE,0.500,0.367
+58744381,submission.csv,2026-11-22 22:12:38.730000,auto-follow dennis6886 0.500,SubmissionStatus.COMPLETE,0.500,0.367
