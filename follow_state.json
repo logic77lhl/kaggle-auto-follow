@@ -127,12 +127,16 @@
    "manwithacat/the-real-150k-was-the-friends-we-made": 33.63341,
    "avazaku/gauge-prox-sign-copy-qrom": 33.63341,
    "ozertuu/google-quantum-ai-vqcc-33-63509-sota-apex": 33.63508,
-   "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-6351": 33.63508
+   "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-6351": 33.63508,
+   "kozykappa/vqcc-33-63554-lb-8-83-10-triple-rotation-op": 33.63554,
+   "ozertuu/google-quantum-ai-vqcc-33-63565-sota-apex": 33.63554
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-qai-trim-the-loader-tune-the"
+   "vqcc-auto-qai-trim-the-loader-tune-the",
+   "vqcc-auto-vqcc-33-63554-lb-8-83-10-tri",
+   "vqcc-auto-google-quantum-ai-vqcc-33-63"
   ]
  },
  "casmi": {
@@ -277,17 +281,17 @@
    "flexonafft/ntl-when-the-ensemble-disagrees": 0.735,
    "kozykappa/ntl-lb-0-737-atlas-family-weights": 0.737,
    "banany338/name-that-llm-0-737-explained-readers-glm-kimi": 0.737,
-   "areebbb/0-737-every-model-leaves-a-fingerprint": 0.737
+   "areebbb/0-737-every-model-leaves-a-fingerprint": 0.737,
+   "kozykappa/name-that-llm-5-post-processing-experiments": 0.741
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
    "ntl-auto-0-733-glm-ramp-class-tagged",
    "ntl-auto-0-734-glm-ramp-class-tagged",
-   "ntl-auto-name-that-llm-0-737-explaine",
-   "ntl-auto-0-737-every-model-leaves-a-f"
+   "ntl-auto-name-that-llm-0-737-explaine"
   ]
  },
  "_meta": {
-  "last_run": "2026-12-14T22:00:41Z"
+  "last_run": "2026-12-15T01:00:42Z"
  }
 }
