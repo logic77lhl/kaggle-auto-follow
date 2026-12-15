@@ -41,7 +41,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08164": 22.0816402353,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08154": 22.0815385783,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08153": 22.0815329474,
-   "dennis6886/squares-in-squares-verified-packing-lab": 22.0732173552,
+   "dennis6886/squares-in-squares-verified-packing-lab": 22.0726716864,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-08151": 22.0815135104,
    "kmmmvs/squares-public-merge-daily-261207": 22.0815135104,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07870": 22.0787026991,
@@ -134,9 +134,7 @@
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-the-real-150k-was-the-friend",
-   "vqcc-auto-quantum-circuit-compilation"
+   "vqcc-auto-qai-trim-the-loader-tune-the"
   ]
  },
  "casmi": {
@@ -283,7 +281,8 @@
    "banany338/name-that-llm-0-737-explained-readers-glm-kimi": 0.737,
    "areebbb/0-737-every-model-leaves-a-fingerprint": 0.737,
    "kozykappa/name-that-llm-5-post-processing-experiments": 0.741,
-   "kozykappa/ntl-lb-0-741-dual-family-prompt-matching": 0.741
+   "kozykappa/ntl-lb-0-741-dual-family-prompt-matching": 0.741,
+   "banany338/name-that-llm-0-738-small-experiments-explained": 0.74
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
@@ -293,6 +292,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-15T04:00:41Z"
+  "last_run": "2026-12-15T07:00:42Z"
  }
 }
