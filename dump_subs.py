@@ -1,14 +1,16 @@
-"""导出某场比赛的完整提交历史（public/private 分数）到 CSV。
+"""导出比赛的全部提交历史（public/private 分数）到 CSV。
 
-用途：比赛结束后复盘用 —— Kaggle 的"自动选择"按 public 分挑最好的两次提交，
-但 private 分才决定最终名次，所以要把所有提交都拉出来看一遍。
+用途：比赛结束后复盘、以及截止前手动挑选最终提交用 —— Kaggle 的"自动选择"
+按 public 分挑最好的两次提交，但 private 分才决定最终名次。
 
 为什么不用 `kaggle competitions submissions`：
   * 它只打一页（默认 50 条），且 CLI 不输出 next_page_token，没法翻页；
-  * 这里直接调它底层用的同一个接口 competitions.SubmissionService/ListSubmissions，
-    用 nextPageToken 翻到底。
+  * 这里直接调它底层用的同一个接口 competitions.CompetitionApiService/ListSubmissions
+    （https://api.kaggle.com/v1），用 nextPageToken 翻到底。
 
-用法: python dump_subs.py <slug> <out.csv>
+用法:
+  python dump_subs.py <slug> <out.csv>          # 单场
+  python dump_subs.py --all                     # 全部在跟的比赛 -> submissions_<key>.csv
 """
 import csv
 import os
@@ -22,6 +24,14 @@ import kapi  # noqa: E402
 BASE = 'https://api.kaggle.com/v1/'
 ENDPOINT = 'competitions.CompetitionApiService/ListSubmissions'
 FIELDS = ['ref', 'fileName', 'date', 'description', 'status', 'publicScore', 'privateScore']
+
+COMPETITIONS = [
+    ('casmi', 'enveda-CASMI26-molecule-id-mass-spectra'),
+    ('santa', 'santa-2026'),
+    ('sis', 'squares-in-squares'),
+    ('vqcc', 'google-verifiable-quantum-circuit-compilation'),
+    ('ntl', 'name-that-llm'),
+]
 
 
 def _get(d, *names):
@@ -60,7 +70,7 @@ def list_all_api(slug, page_size=200):
         subs = j.get('submissions') or []
         out.extend(subs)
         page_token = j.get('nextPageToken') or ''
-        print('dump_subs: page %d -> %d rows (next=%s)' % (i + 1, len(subs), bool(page_token)))
+        print('dump_subs[%s]: page %d -> %d rows (next=%s)' % (slug, i + 1, len(subs), bool(page_token)))
         if not page_token or not subs:
             break
     return [to_row(s) for s in out]
@@ -77,11 +87,7 @@ def list_all_cli(slug):
     return list(csv.DictReader(lines))
 
 
-def main():
-    if len(sys.argv) < 3:
-        print('usage: dump_subs.py <slug> <out.csv>')
-        return
-    slug, out = sys.argv[1], sys.argv[2]
+def dump_one(slug, out):
     rows = []
     try:
         rows = list_all_api(slug)
@@ -91,8 +97,7 @@ def main():
         rows = list_all_cli(slug)
     if not rows:
         print('dump_subs: empty for', slug)
-        return
-    # 去重（按 ref）
+        return 0
     uniq = {}
     for r in rows:
         uniq[str(r.get('ref'))] = r
@@ -102,6 +107,33 @@ def main():
         for r in uniq.values():
             w.writerow(r)
     print('dump_subs: %s -> %s (%d rows)' % (slug, out, len(uniq)))
+    return len(uniq)
+
+
+def main():
+    if len(sys.argv) < 2:
+        print('usage: dump_subs.py <slug> <out.csv> | --all')
+        return
+    if sys.argv[1] == '--all':
+        for key, slug in COMPETITIONS:
+            out = os.path.join(HERE, 'submissions_%s.csv' % key)
+            try:
+                dump_one(slug, out)
+            except Exception as e:  # noqa: BLE001
+                print('dump_subs: %s failed: %s' % (key, e))
+            if key == 'casmi':
+                # 兼容旧文件名
+                try:
+                    if os.path.exists(out):
+                        import shutil
+                        shutil.copyfile(out, os.path.join(HERE, 'casmi_submissions.csv'))
+                except Exception:  # noqa: BLE001
+                    pass
+        return
+    if len(sys.argv) < 3:
+        print('usage: dump_subs.py <slug> <out.csv> | --all')
+        return
+    dump_one(sys.argv[1], sys.argv[2])
 
 
 if __name__ == '__main__':

@@ -273,19 +273,23 @@ def follow(comp, max_try=3, dry=False):
         print('[%s] 警告：拿不到我方分数，退化为追逐前沿最优' % comp)
         better = [(s, r, nks) for s, r, nks in cands if worth(s, r)]
     else:
+        # 2026-12-15 复盘 casmi：纯 fusion/后处理 kernel（读别人的 submission 再改写）私榜必崩，
+        # 而且公开分提升小于噪声没有意义。这里只接受比我们好 min_gain 以上的候选；
+        # 自包含（nks==0）的候选排在 fusion 之前（见下面的排序）。
+        min_gain = float(cfg.get('min_gain') or 0.0)
         better = [(s, r, nks) for s, r, nks in cands
-                  if (s < ours if lower else s > ours) and worth(s, r)]
-    # 优先自包含
+                  if ((s < ours - min_gain) if lower else (s > ours + min_gain)) and worth(s, r)]
+        if min_gain:
+            print('[%s] min_gain=%.6g（公开分提升小于它不算进步）' % (comp, min_gain))
+    # 自包含优先：nks==0 的排前面（casmi 教训 —— 公开 stack 融合私榜会掉 0.12~0.14）
     ordered = []
     for s, r, nks in better:
         ordered.append((0 if nks == 0 else 1, s, r, nks))
-    # 排序：自包含优先；同优先级下按分数从好到差（方向相关）
-    # 分数优先（用户要"分数最靠前的"），自包含只作同分 tie-break。
-    # 之前按 (pri, score) 排导致 0.509(依赖1) 输给 0.508(自包含)，选错目标。
-    ordered.sort(key=lambda t: ((t[1] if lower else -t[1]), t[0]))
-    print('[%s] 可选候选 %d 个（分数优先，自包含为同分tie-break）' % (comp, len(ordered)))
+    ordered.sort(key=lambda t: (t[0], t[1] if lower else -t[1]))
+    print('[%s] 可选候选 %d 个（自包含优先，其次按分数）' % (comp, len(ordered)))
     for pri, s, r, nks in ordered[:5]:
-        print('    %-14s %-56s kernel_sources=%d' % (round(s, 6), r[:56], nks))
+        print('    %-14s %-56s kernel_sources=%d%s' % (round(s, 6), r[:56], nks,
+                                                      '' if nks == 0 else '  [fusion]'))
 
     if dry:
         return
