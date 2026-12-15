@@ -63,7 +63,8 @@
    "proamari/anatomy-of-the-best-packings-lb-22-07304": 22.0730356245,
    "kalidenaiarys/square-in-squares-22-0726806940": 22.072680694,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07262": 22.0726215382,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07253": 22.0725309529
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07253": 22.0725309529,
+   "samanyu1808/sis-submit-v2-certified-search": 22.0721217521
   },
   "pending_submit": [
    "sis-auto-a-few-hints-from-1000-square"
@@ -294,6 +295,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-15T16:00:43Z"
+  "last_run": "2026-12-15T19:00:46Z"
  }
 }
