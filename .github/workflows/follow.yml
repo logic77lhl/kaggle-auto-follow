@@ -153,3 +153,40 @@ jobs:
           git pull --rebase --autostash || true
           git push || echo "push failed (non-fatal)"
 
+
+  # 比赛结束后把完整提交历史（public/private 分）导出到仓库，供复盘。
+  dump-subs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install --quiet kaggle httpx six python-dateutil setuptools
+
+      - name: Dump casmi submissions
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          PYTHONIOENCODING: utf-8
+          HTTP_PROXY: ""
+          HTTPS_PROXY: ""
+          ALL_PROXY: ""
+          NO_PROXY: "*"
+        run: python -u dump_subs.py enveda-CASMI26-molecule-id-mass-spectra casmi_submissions.csv
+
+      - name: Persist dump
+        if: always()
+        run: |
+          git config user.name "kaggle-auto-follow"
+          git config user.email "actions@users.noreply.github.com"
+          git add casmi_submissions.csv 2>/dev/null || true
+          git commit -m "chore: dump casmi submissions [skip ci]" || echo "no change"
+          git pull --rebase --autostash || true
+          git push || echo "push failed (non-fatal)"
