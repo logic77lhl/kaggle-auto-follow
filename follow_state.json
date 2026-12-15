@@ -118,13 +118,13 @@
    "maoxin123/qcc-33-632-3-220-ccx-chemistry-loader": 33.63185,
    "ozertuu/google-quantum-ai-vqcc-33-63202-sota-apex": 33.63202,
    "areebbb/qai-trim-the-loader-tune-the-circuit-33-63202": 33.63202,
-   "prvsiyan/quantum-circuit-compilation-visual-guide": 33.63202,
+   "prvsiyan/quantum-circuit-compilation-visual-guide": 33.63554,
    "mzishran/google-quantum-ai-public-input-chemistry-refit": 33.63202,
    "lightningv08/33-63237-dqi-early-measurement-qubit-reuse": 33.63237,
    "kalidenaiarys/vqcc-33-63239-lb-apex-dqi-chemistry-refit": 33.63239,
    "ghazarosbarseghyan91/vqcc-28-24398-leaf-port": 33.63239,
    "lightningv08/33-63281-inverse-sqrt-9-masks-phase-reuse": 33.63281,
-   "manwithacat/the-real-150k-was-the-friends-we-made": 33.63341,
+   "manwithacat/the-real-150k-was-the-friends-we-made": 33.63554,
    "avazaku/gauge-prox-sign-copy-qrom": 33.63341,
    "ozertuu/google-quantum-ai-vqcc-33-63509-sota-apex": 33.63508,
    "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-6351": 33.63508,
@@ -135,8 +135,8 @@
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
    "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-vqcc-33-63554-lb-8-83-10-tri",
-   "vqcc-auto-google-quantum-ai-vqcc-33-63"
+   "vqcc-auto-the-real-150k-was-the-friend",
+   "vqcc-auto-quantum-circuit-compilation"
   ]
  },
  "casmi": {
@@ -282,7 +282,8 @@
    "kozykappa/ntl-lb-0-737-atlas-family-weights": 0.737,
    "banany338/name-that-llm-0-737-explained-readers-glm-kimi": 0.737,
    "areebbb/0-737-every-model-leaves-a-fingerprint": 0.737,
-   "kozykappa/name-that-llm-5-post-processing-experiments": 0.741
+   "kozykappa/name-that-llm-5-post-processing-experiments": 0.741,
+   "kozykappa/ntl-lb-0-741-dual-family-prompt-matching": 0.741
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
@@ -292,6 +293,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-15T01:00:42Z"
+  "last_run": "2026-12-15T04:00:41Z"
  }
 }
