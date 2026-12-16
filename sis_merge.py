@@ -160,13 +160,29 @@ def _overlaps(rows):
     return False
 
 
-def metric_of(n, rows):
-    """score(n) = L/sqrt(n) - 1（越低越好）。非法/重叠时返回网格上限。"""
+def metric_of(n, rows, official=None):
+    """score(n) = L/sqrt(n) - 1（越低越好）。
+
+    直接用官方 sis_metric.evaluate_single_puzzle 判定（含 mpmath 区间算术的重叠检测，
+    与评分完全一致），不再自写近似版 —— 自写 SAT 会把合法接触误判为重叠，
+    导致所有 n 回退到网格上限（实测 28.9377 = trivial grid，没有任何增益）。
+    """
     import math
-    L = _mp_side(rows)
-    if L is None or L < math.sqrt(n) - 1e-7 or len(rows) != n or _overlaps(rows):
-        return math.ceil(math.sqrt(n)) / math.sqrt(n) - 1.0, None
-    return max(0.0, L / math.sqrt(n) - 1.0), L
+    if official is None:
+        try:
+            import sis_metric as official
+        except Exception:  # noqa: BLE001
+            return math.ceil(math.sqrt(n)) / math.sqrt(n) - 1.0, None
+    # rows: [(id, square_id, x, y, angle)]
+    dict_rows = [{'square_id': r[1], 'x': r[2], 'y': r[3], 'angle': r[4]} for r in rows]
+    _n, puzzle_score, L_text, _reason = official.evaluate_single_puzzle(n, dict_rows)
+    L = None
+    if L_text is not None:
+        try:
+            L = float(L_text)
+        except Exception:  # noqa: BLE001
+            pass
+    return puzzle_score, L
 
 
 def discover(cfg):

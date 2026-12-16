@@ -160,13 +160,14 @@ jobs:
 
       - name: Persist sis merge decision
         if: always()
+        continue-on-error: true
         run: |
           git config user.name "kaggle-auto-follow"
           git config user.email "actions@users.noreply.github.com"
-          git add sis_merge_result.json submit_decision_sis.json 2>/dev/null || true
+          git add -A 2>/dev/null || true
           git commit -m "chore: sis merge decision [skip ci]" || echo "no change"
           for i in 1 2 3 4 5; do
-            git pull --rebase --autostash || true
+            git pull --rebase --autostash || { git rebase --abort 2>/dev/null || true; git reset --hard HEAD; }
             git push && break
             sleep 3
           done
