@@ -130,6 +130,35 @@ jobs:
         run: |
           git config user.name "kaggle-auto-follow"
           git config user.email "actions@users.noreply.github.com"
+      - name: Pick best santa submission (local scoreboard)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          PYTHONIOENCODING: utf-8
+          HTTP_PROXY: ""
+          HTTPS_PROXY: ""
+          ALL_PROXY: ""
+          NO_PROXY: "*"
+        run: |
+          # 候选：frontier 合并版 + 死代码优化版；用 referee 本地复算后择优
+          CAND=""
+          [ -f submission_santa.csv ] && CAND="$CAND submission_santa.csv"
+          [ -f submission_santa_opt.csv ] && CAND="$CAND submission_santa_opt.csv"
+          if [ -n "$CAND" ]; then
+            python -u pick_submit.py santa $CAND
+          fi
+
+      - name: Persist submit decision
+        if: always()
+        run: |
+          git config user.name "kaggle-auto-follow"
+          git config user.email "actions@users.noreply.github.com"
+          git add submit_decision_*.json 2>/dev/null || true
+          git commit -m "chore: submit decision [skip ci]" || echo "no change"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash || true
+            git push && break
+            sleep 3
+          done
           git add santa_opt_result.json 2>/dev/null || true
           git commit -m "chore: santa opt result [skip ci]" || echo "no change"
           for i in 1 2 3 4 5; do
