@@ -542,9 +542,16 @@ def run_comp(key, cfg, dry=False):
         if n:
             log('    %-60s 改善了 %d 个 puzzle' % (ds, n))
 
+    # 总是先写出候选文件 —— 决策器要用本地记分牌对所有候选复算择优，
+    # 不能因为"公开分没变好"就提前 return 导致没有候选可挑（casmi 教训：公开分不可信）。
+    out = os.path.join(HERE, 'submission_%s.csv' % key)
+    write_submission(best, out)
+    log('[%s] 已写出候选 %s (%d 步, %.2f MB)'
+        % (key, out, total, os.path.getsize(out) / 1024 / 1024))
+
     better = ours is None or (total < ours if lower else total > ours)
     if not better:
-        log('[%s] 合并结果 %d 不比我们的 %s 好，不提交' % (key, total, ours))
+        log('[%s] 合并结果 %d 不比我们的 %s 好，只留候选不提交' % (key, total, ours))
         return
 
     st = load_json(STATE, {})
@@ -558,10 +565,6 @@ def run_comp(key, cfg, dry=False):
             log('[%s] 与 %.1f 小时前提交的结果完全相同（%d 步），先不重复交'
                 % (key, age_h, total))
             return
-
-    out = os.path.join(HERE, 'submission_%s.csv' % key)
-    write_submission(best, out)
-    log('[%s] 已写出 %s (%.2f MB)' % (key, out, os.path.getsize(out) / 1024 / 1024))
 
     if dry:
         log('[%s] --dry：不提交（本应提交 %d 步）' % (key, total))
