@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0725337844,
+   "jazivxt/boxed-in-sub": 22.0698947917,
    "avazaku/squares-in-squares-contact-residual-search": 22.0703237749,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -66,7 +66,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07253": 22.0725309529,
    "samanyu1808/sis-submit-v2-certified-search": 22.0721217521,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07039": 22.0703939583,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07032": 22.0703237362
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07032": 22.0703237362,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-06989": 22.0698941915
   },
   "pending_submit": [
    "sis-auto-a-few-hints-from-1000-square"
@@ -140,9 +141,7 @@
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-quantum-attempt-reset",
-   "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-google-quantum-ai-vqcc-apex"
+   "vqcc-auto-qai-trim-the-loader-tune-the"
   ]
  },
  "casmi": {
@@ -274,7 +273,7 @@
    "flexonafft/ntl-kiro-reproduction-residual-after-glm": 0.73,
    "pablodiegoo/name-that-llm-starter-notebook": 0.73,
    "ozertuu/0-689-dual-svc-residual-refinement-apex": 0.73,
-   "ozertuu/0-730-residual-sibling-gating-pb115-hybrid": 0.73,
+   "ozertuu/0-730-residual-sibling-gating-pb115-hybrid": 0.744,
    "sanpier/0-733-glm-ramp-class-tagged-gpt-sibling-lm": 0.733,
    "areebbb/0-730-the-model-lineup": 0.733,
    "areebbb/0-734-every-model-leaves-a-fingerprint": 0.735,
@@ -301,6 +300,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-16T04:00:44Z"
+  "last_run": "2026-12-16T07:00:44Z"
  }
 }
