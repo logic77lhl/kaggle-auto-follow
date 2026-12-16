@@ -1,0 +1,17 @@
+{
+  "_说明": "sis 按 n 组合并用的公开 packing 数据集。脚本会自动从该场公开 kernel 再发现更多。",
+  "discover": true,
+  "discover_kernels": 20,
+  "datasets": [
+    "avazaku/squares-contact-lp-cusp-bounds-465-998",
+    "prvsiyan/squares-verified-best-of-1105",
+    "seddiktrk/squares-in-squares-best-packings-data",
+    "rosswade/growing-packings-code-and-data",
+    "goodpjw2008/squares-in-squares-union-register-packings",
+    "jazivxt/boxed-in",
+    "alexchilton/squares-in-squares-starter-kit",
+    "samanyu1808/sis-final-packings",
+    "evgendvorkin/squares-in-squares-dataset-v1",
+    "lucifer19/think-select-reclose-snapshots"
+  ]
+}
