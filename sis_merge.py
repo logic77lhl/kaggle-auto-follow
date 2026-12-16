@@ -243,6 +243,10 @@ def main():
     if missing:
         log('sis_merge: 缺 %d 个 n，放弃（%s...）' % (len(missing), missing[:5]))
         return
+    # 诊断：前 10 个 n 的取用分数与来源
+    for n in range(1, 11):
+        sc, rows, ds = by_n[n]
+        print('sis_merge DIAG n=%d score=%.6f rows=%d from=%s' % (n, sc, len(rows), ds))
     merged_score = sum(by_n[n][0] for n in range(1, 1001))
     out = os.path.join(HERE, 'submission_sis_merged.csv')
     with open(out, 'w', encoding='utf-8', newline='') as f:
