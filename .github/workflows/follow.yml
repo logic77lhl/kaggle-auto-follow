@@ -114,6 +114,29 @@ jobs:
           else
             python -u frontier.py
           fi
+
+      - name: Optimize santa (dead-code liveness)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          PYTHONIOENCODING: utf-8
+          HTTP_PROXY: ""
+          HTTPS_PROXY: ""
+          ALL_PROXY: ""
+          NO_PROXY: "*"
+        run: python -u optimize_santa.py submission_santa.csv submission_santa_opt.csv --submit-if-better
+
+      - name: Persist santa opt result
+        if: always()
+        run: |
+          git config user.name "kaggle-auto-follow"
+          git config user.email "actions@users.noreply.github.com"
+          git add santa_opt_result.json 2>/dev/null || true
+          git commit -m "chore: santa opt result [skip ci]" || echo "no change"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash || true
+            git push && break
+            sleep 3
+          done
 
   # CASMI 多内核融合：下载 3 个 0.532 公开 kernel 的产出，RRF 合并后提交。
   # 6 小时内只跑一次；失败不影响其他 job。
