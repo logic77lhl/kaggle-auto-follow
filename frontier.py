@@ -459,13 +459,16 @@ def run_comp(key, cfg, dry=False):
         log('[%s] 没配数据集，跳过' % key)
         return
 
+    # 去重守卫移到下载/写候选之后：即使本轮不提交，也要产出候选供本地记分牌挑选。
+    # 用 blocked 标记，下载照常进行，最后跳过提交即可。
+    blocked = False
     if not dry:
         if used >= cap - 1:
-            log('[%s] 今日已提交 %d/%d，留 1 次余量，跳过' % (key, used, cap))
-            return
-        if gap is not None and gap < DEDUPE_MIN:
-            log('[%s] %.0f 分钟前刚交过（<%d），跳过' % (key, gap, DEDUPE_MIN))
-            return
+            log('[%s] 今日已提交 %d/%d，留 1 次余量，本轮只产候选不提交' % (key, used, cap))
+            blocked = True
+        elif gap is not None and gap < DEDUPE_MIN:
+            log('[%s] %.0f 分钟前刚交过（<%d），本轮只产候选不提交' % (key, gap, DEDUPE_MIN))
+            blocked = True
 
     per_dataset = {}
     with tempfile.TemporaryDirectory(prefix='frontier-') as tmp:
@@ -568,6 +571,10 @@ def run_comp(key, cfg, dry=False):
 
     if dry:
         log('[%s] --dry：不提交（本应提交 %d 步）' % (key, total))
+        return
+
+    if blocked:
+        log('[%s] 本轮受去重守卫约束，候选已写出但不提交' % key)
         return
 
     msg = 'frontier merge %d ds total=%d' % (len(per_dataset), total)
