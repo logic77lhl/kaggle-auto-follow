@@ -1,5 +1,6 @@
 ref,fileName,date,description,status,publicScore,privateScore
-59960142,submission.csv,2026-12-16T09:30:37Z,auto-follow jazivxt/boxed-in-sub,,,
+59960525,submission_sis_merged.csv,2026-12-16T09:42:19.763Z,sis per-n best packing merge (local metric 28.937670),ERROR,,
+59960142,submission.csv,2026-12-16T09:30:37Z,auto-follow jazivxt/boxed-in-sub,COMPLETE,22.1060602588,
 59959907,submission.csv,2026-12-16T09:23:24.953Z,auto-follow jazivxt/boxed-in-sub,COMPLETE,22.1060602588,
 59955311,submission.csv,2026-12-16T07:11:12.597Z,auto-follow jazivxt/boxed-in-sub,COMPLETE,22.1060602588,
 59949221,submission.csv,2026-12-16T04:13:51.380Z,auto-follow avazaku/squares-in-squares-contact-residual-search,COMPLETE,22.0906322388,
