@@ -1,4 +1,5 @@
 ref,fileName,date,description,status,publicScore,privateScore
+59948881,submission.parquet,2026-12-16T04:02:39.127Z,auto-follow evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie,,,
 59942904,submission.parquet,2026-12-16T01:02:23.450Z,auto-follow dennis6886/name-that-llm-glm-review-and-sibling-odds,,,
 59906885,submission.parquet,2026-12-15T07:02:08.797Z,auto-follow banany338/name-that-llm-0-738-small-experiments-explained,COMPLETE,0.738,
 59900883,submission.parquet,2026-12-15T04:01:36.803Z,auto-follow kozykappa/ntl-lb-0-741-dual-family-prompt-matching,COMPLETE,0.738,
