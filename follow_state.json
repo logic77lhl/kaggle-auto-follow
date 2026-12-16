@@ -7,7 +7,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
    "jazivxt/boxed-in-sub": 22.0725337844,
-   "avazaku/squares-in-squares-contact-residual-search": 22.070393942,
+   "avazaku/squares-in-squares-contact-residual-search": 22.0703237749,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
    "evgendvorkin/squares-in-squares-deep-eda-analogies": 22.0748554388,
@@ -65,7 +65,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07262": 22.0726215382,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-07253": 22.0725309529,
    "samanyu1808/sis-submit-v2-certified-search": 22.0721217521,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07039": 22.0703939583
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07039": 22.0703939583,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-07032": 22.0703237362
   },
   "pending_submit": [
    "sis-auto-a-few-hints-from-1000-square"
@@ -116,7 +117,7 @@
    "ozertuu/google-quantum-ai-vqcc-33-62697-sota-apex": 33.62697,
    "ozertuu/google-quantum-ai-vqcc-33-62700-sota-apex": 33.62699,
    "mzishran/google-quantum-ai-verified-loader-refit": 33.62699,
-   "thomasgamet/quantum-attempt-reset": 33.62699,
+   "thomasgamet/quantum-attempt-reset": 33.63898,
    "leoprovorov/the-unbearable-lightness-of-quantum-circuits": 33.63202,
    "ozertuu/google-quantum-ai-vqcc-33-63185-sota-apex": 33.63185,
    "maoxin123/qcc-33-632-3-220-ccx-chemistry-loader": 33.63185,
@@ -134,13 +135,14 @@
    "goodpjw2008/qcc-past-the-one-norm-kink-lb-33-6351": 33.63508,
    "kozykappa/vqcc-33-63554-lb-8-83-10-triple-rotation-op": 33.63554,
    "ozertuu/google-quantum-ai-vqcc-33-63565-sota-apex": 33.63554,
-   "kozykappa/vqcc-33-63898-lb-l1-kink-refinement-6-83e-11": 33.63898
+   "kozykappa/vqcc-33-63898-lb-l1-kink-refinement-6-83e-11": 33.63898,
+   "ozertuu/google-quantum-ai-vqcc-apex-margin-search": 33.63898
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-quantum-attempt-reset",
    "vqcc-auto-qai-trim-the-loader-tune-the",
-   "vqcc-auto-vqcc-33-63898-lb-l1-kink-ref"
+   "vqcc-auto-google-quantum-ai-vqcc-apex"
   ]
  },
  "casmi": {
@@ -258,7 +260,7 @@
    "areebbb/0-719-preserve-glm-to-fable-corrections": null,
    "asteriospanoras/0-715-which-llms-look-alike-error-map-and-ideas": null,
    "dennis6886/glm-user-prefix-guarded-fable-return": null,
-   "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie": 0.737,
+   "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie": 0.744,
    "ranjeet258/name-that-llm-sibling-odds": null,
    "lightningv08/0-724-glm-pb115-sibling-odds-qwen3-8-27b": 0.724,
    "mathleteutd/name-that-llm-pb115-coverage-sibling-odds": 0.725,
@@ -299,6 +301,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-16T01:00:51Z"
+  "last_run": "2026-12-16T04:00:44Z"
  }
 }
