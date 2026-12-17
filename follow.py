@@ -267,20 +267,19 @@ def follow(comp, max_try=3, dry=False):
                                   [(round(s, 6), r.split('/')[-1][:28]) for s, r, _ in cands[:4]]))
 
     # 只考虑没试过的；nks 已从 ListKernels 直接拿到，无需 pull metadata
-    # ours 为 None（云端 leaderboard 偶发拿不到自己分数）时，退化成"追所有候选、
-    # 最优选第一"，绝不能因 float vs None 崩溃让整场失败。
+    # ours 为 None（云端 leaderboard 偶发拿不到自己分数）时：不盲提交。
+    # CASMI 教训：读不到基线就跳过，绝不退化成"追逐前沿最优"。
     if ours is None:
-        print('[%s] 警告：拿不到我方分数，退化为追逐前沿最优' % comp)
-        better = [(s, r, nks) for s, r, nks in cands if worth(s, r)]
-    else:
-        # 2026-12-15 复盘 casmi：纯 fusion/后处理 kernel（读别人的 submission 再改写）私榜必崩，
-        # 而且公开分提升小于噪声没有意义。这里只接受比我们好 min_gain 以上的候选；
-        # 自包含（nks==0）的候选排在 fusion 之前（见下面的排序）。
-        min_gain = float(cfg.get('min_gain') or 0.0)
-        better = [(s, r, nks) for s, r, nks in cands
-                  if ((s < ours - min_gain) if lower else (s > ours + min_gain)) and worth(s, r)]
-        if min_gain:
-            print('[%s] min_gain=%.6g（公开分提升小于它不算进步）' % (comp, min_gain))
+        print('[%s] 读不到我方最佳分，跳过（不盲提交）' % comp)
+        return
+    # 2026-12-15 复盘 casmi：纯 fusion/后处理 kernel（读别人的 submission 再改写）私榜必崩，
+    # 而且公开分提升小于噪声没有意义。这里只接受比我们好 min_gain 以上的候选；
+    # 自包含（nks==0）的候选排在 fusion 之前（见下面的排序）。
+    min_gain = float(cfg.get('min_gain') or 0.0)
+    better = [(s, r, nks) for s, r, nks in cands
+              if ((s < ours - min_gain) if lower else (s > ours + min_gain)) and worth(s, r)]
+    if min_gain:
+        print('[%s] min_gain=%.6g（公开分提升小于它不算进步）' % (comp, min_gain))
     # 自包含优先：nks==0 的排前面（casmi 教训 —— 公开 stack 融合私榜会掉 0.12~0.14）
     ordered = []
     for s, r, nks in better:
@@ -448,6 +447,7 @@ def follow(comp, max_try=3, dry=False):
             print('    跳过产出预检，直接 kernel-ref 提交')
         q = None
         submitted = False
+        forbidden = False
         # 云端实测：单次 submit 可能长时间无响应（300s×5 曾把整个 job 拖死）。
         # 改为 2 次 × 90s，失败就记入 pending_submit 交给下一轮接力。
         for attempt in range(2):
@@ -457,12 +457,18 @@ def follow(comp, max_try=3, dry=False):
             if 'Submission ref' in out:
                 submitted = True
                 break
+            if '403' in out or 'Forbidden' in out:
+                forbidden = True
+                print('    403 Forbidden：停止重试（额度/权限），不记入待提交')
+                break
             # 400 竞态（版本刚 push 还没在提交服务注册）通常几秒内就好，短退避
             print('    第 %d 次提交未成功: %s' % (
                 attempt + 1, out.strip().splitlines()[-1][:80] if out.strip() else '超时/无输出'))
             time.sleep(5 * (attempt + 1))
         out = ((q.stdout or '') + (q.stderr or '')) if q else ''
         print('    ', out.strip().splitlines()[-1][:120] if out.strip() else '无输出')
+        if forbidden:
+            break
         if submitted:
             tried[r] = s
             st.setdefault(comp, {})['tried'] = tried

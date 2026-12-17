@@ -16,7 +16,7 @@
       "file": "submission.csv",
       "prefix": "casmi",
       "check_output": false,
-      "enabled": true,
+      "enabled": false,
       "deadline": "2026-12-14",
       "max_per_day": 4
     },
@@ -40,7 +40,7 @@
       "enabled": true,
       "deadline": "2027-01-14",
       "max_per_day": 2,
-      "min_gain": 0.002
+      "min_gain": 0.018
     },
     {
       "key": "sis",
@@ -62,7 +62,7 @@
       "check_output": false,
       "enabled": true,
       "deadline": "2027-01-20",
-      "min_gain": 0.0005
+      "min_gain": 0.075
     },
     {
       "key": "santa",
@@ -72,7 +72,8 @@
       "prefix": "santa",
       "check_output": true,
       "enabled": true,
-      "deadline": "2027-01-28"
+      "deadline": "2027-01-28",
+      "min_gain": 0.0001
     }
   ]
 }

@@ -20,6 +20,7 @@ import math
 import os
 import sys
 import tempfile
+import time
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -171,8 +172,9 @@ def metric_of(n, rows, official=None):
     if official is None:
         try:
             import sis_metric as official
-        except Exception:  # noqa: BLE001
-            return math.ceil(math.sqrt(n)) / math.sqrt(n) - 1.0, None
+        except Exception as e:  # noqa: BLE001
+            # 不能静默回退到网格分：否则所有 n 都是 28.937670，还会把一个列错位的文件提交上去
+            raise RuntimeError('sis_metric import failed: %r' % (e,))
     # rows: [(id, square_id, x, y, angle)]
     dict_rows = [{'square_id': r[1], 'x': r[2], 'y': r[3], 'angle': r[4]} for r in rows]
     _n, puzzle_score, L_text, _reason = official.evaluate_single_puzzle(n, dict_rows)
@@ -183,6 +185,24 @@ def metric_of(n, rows, official=None):
         except Exception:  # noqa: BLE001
             pass
     return puzzle_score, L
+
+
+def fast_metric_of(n, rows):
+    """快速用 double 精度算 L/sqrt(n)-1（与官方公式同形；不做 mpmath 区间验证）。
+
+    官方 evaluate_single_puzzle 对 1000 题逐题跑 mpmath 要 ~13 分钟/份，
+    这里每轮要比较 10-30 份公开 packing，不能每题都跑官方验证：
+    先用快速公式选每 n 最优，最终由 Kaggle 官方 metric 复核。
+    """
+    xs = []
+    ys = []
+    for r in rows:
+        cx, cy, a = float(r[2]), float(r[3]), float(r[4])
+        c, s = math.cos(a) * 0.5, math.sin(a) * 0.5
+        xs.extend((cx + c - s, cx - c - s, cx + c + s, cx - c + s))
+        ys.extend((cy + s + c, cy - s + c, cy + s - c, cy - s - c))
+    L = max(max(xs) - min(xs), max(ys) - min(ys))
+    return max(0.0, L / math.sqrt(n) - 1.0)
 
 
 def discover(cfg):
@@ -233,7 +253,9 @@ def main():
                 continue
             data = load_n(p)
             for n, rows in data.items():
-                sc, _L = metric_of(n, rows)
+                if len(rows) != n or len({str(r[1]) for r in rows}) != n:
+                    continue
+                sc = fast_metric_of(n, rows)
                 cur = by_n.get(n)
                 if cur is None or sc < cur[0]:
                     by_n[n] = (sc, rows, ds)
@@ -248,6 +270,7 @@ def main():
         sc, rows, ds = by_n[n]
         print('sis_merge DIAG n=%d score=%.6f rows=%d from=%s' % (n, sc, len(rows), ds))
     merged_score = sum(by_n[n][0] for n in range(1, 1001))
+    grid_total = sum(math.ceil(math.sqrt(n)) / math.sqrt(n) - 1.0 for n in range(1, 1001))
     out = os.path.join(HERE, 'submission_sis_merged.csv')
     with open(out, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
@@ -255,14 +278,28 @@ def main():
         idx = 0
         for n in range(1, 1001):
             for row in by_n[n][1]:
-                w.writerow([idx] + list(row))
+                # row = (old_id, square_id, x, y, angle)；列必须是 id,n,square_id,x,y,angle
+                w.writerow([idx, n] + list(row[1:]))
                 idx += 1
+
+    # 写回后自检：列数 + 每个 n 的行数 == n
+    with open(out, encoding='utf-8', newline='') as f:
+        rd = csv.reader(f)
+        hdr = next(rd)
+        counts = defaultdict(int)
+        for row in rd:
+            if len(row) != len(FIELDS):
+                raise RuntimeError('merged submission column mismatch: %d' % len(row))
+            counts[int(row[1])] += 1
+    if hdr != FIELDS or any(counts.get(n) != n for n in range(1, 1001)):
+        raise RuntimeError('merged submission self-check failed')
 
     decision = {
         'competition': 'sis',
         'decided_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'rule': 'local_exact_metric (per-n min over public packings)',
+        'rule': 'fast float bbox per-n min over public packings (official metric checked by Kaggle)',
         'merged_score': merged_score,
+        'grid_total': grid_total,
         'datasets_used': len(datasets),
         'file': out,
     }
@@ -272,6 +309,39 @@ def main():
 
     if a.dry:
         log('sis_merge: --dry 不提交')
+        return
+    if not (merged_score < grid_total - 1e-9):
+        log('sis_merge: merged_score %.6f 等于网格上限 %.6f（本地判定全部无效），放弃提交'
+            % (merged_score, grid_total))
+        return
+    best = None
+    for _ in range(3):
+        lb = kapi.leaderboard(SLUG) or []
+        me = next((x for x in lb if (x.get('TeamName') or '').strip().lower() == 'dan mx'), None)
+        if me:
+            try:
+                best = float(me.get('Score'))
+                break
+            except Exception:  # noqa: BLE001
+                pass
+        time.sleep(2)
+    if best is None:
+        log('sis_merge: 读不到我方最佳分，跳过提交（不盲提交）')
+        return
+    if not (merged_score < best - 1e-6):
+        log('sis_merge: merged %.10f 不优于我方最佳 %.10f，跳过提交' % (merged_score, best))
+        return
+    used = 0
+    today = datetime.date.today()
+    for x in (kapi.submissions(SLUG) or []):
+        d = x.get('date') or ''
+        try:
+            if datetime.datetime.strptime(d[:10], '%Y-%m-%d').date() == today:
+                used += 1
+        except Exception:  # noqa: BLE001
+            pass
+    if used >= 8:
+        log('sis_merge: 今日已提交 %d/10，留余量，跳过提交' % used)
         return
     r = kcli(['competitions', 'submit', '-c', SLUG, '-f', out,
               '-m', 'sis per-n best packing merge (local metric %.6f)' % merged_score], timeout=600)
