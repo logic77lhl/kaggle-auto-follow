@@ -3542,3 +3542,16 @@ If this is a competition, you may need to accept its rules first at
 [2026-12-17 01:03:24] sis_merge: busyaprime/squares-in-squares-fq-quenched-packings       groups=26
 [2026-12-17 01:03:25] sis_merge: 合并完成 local_score=28.9376699166  file=/home/runner/work/kaggle-auto-follow/kaggle-auto-follow/submission_sis_merged.csv
 [2026-12-17 01:03:28] sis_merge: 提交成功: 100%|██████████| 30.7M/30.7M [00:00<00:00, 45.0MB/s]
+[2026-12-17 04:01:01] ======================================================================
+[2026-12-17 04:01:01] follow_all 开始
+[2026-12-17 04:01:01] --- ntl --- (deadline 2027-01-14)
+[2026-12-17 04:01:20] --- sis --- (deadline 2027-07-18)
+[2026-12-17 04:01:32] --- vqcc --- (deadline 2027-01-20)
+[2026-12-17 04:01:42] --- santa --- (deadline 2027-01-28)
+[2026-12-17 04:02:41] --- 汇总 ---
+[2026-12-17 04:02:45] comp    ours            rank   teams  pct      tier
+[2026-12-17 04:02:45] ntl     0.744           413    9990   4.13    % 铜
+[2026-12-17 04:02:45] sis     22.0721217521   397    3229   12.29   % -
+[2026-12-17 04:02:45] vqcc    33.63898        614    5029   12.21   % -
+[2026-12-17 04:02:45] santa   124430          802    6292   12.75   % -
+[2026-12-17 04:02:45] follow_all 结束
