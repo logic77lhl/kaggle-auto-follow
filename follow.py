@@ -404,6 +404,25 @@ def follow(comp, max_try=3, dry=False):
                 if cs is not None and not ((cs < ours - min_gain) if lower else (cs > ours + min_gain)):
                     print('    待提交 %s 标称 %.6g 已不优于我方 %s + min_gain，丢弃' % (kslug, cs, ours))
                     continue
+            if comp in ('santa', 'sis'):
+                rdir = tempfile.mkdtemp(prefix='relay-score-')
+                try:
+                    krun(['kernels', 'output', '%s/%s' % (USER, kslug), '-p', rdir], timeout=600)
+                except Exception as e:  # noqa: BLE001
+                    print('    接力产出下载失败(%s)' % type(e).__name__)
+                rf = os.path.join(rdir, fname)
+                if not os.path.exists(rf):
+                    print('    接力输出缺失，跳过')
+                    continue
+                res = _score_local_output(comp, rf)
+                if res is None or (res[1] and res[1] > 0):
+                    print('    接力本地复算失败/非法，跳过')
+                    continue
+                actual = res[0]
+                if not ((actual < ours - min_gain) if lower else (actual > ours + min_gain)):
+                    print('    接力真实分 %.6f 不优于 %.6f，跳过' % (actual, ours))
+                    continue
+                print('    接力真实分 %.6f 优于 %.6f' % (actual, ours))
             used = today_sub_count(slug)
             cap = daily_cap(slug)
             if used >= cap - 1:
