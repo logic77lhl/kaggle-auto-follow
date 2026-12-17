@@ -1,10 +1,10 @@
 # FINAL SELECTION — 截止倒计时与候选池
 
-> 自动生成：2026-12-17 04:01 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
+> 自动生成：2026-12-17 07:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
 
 | 比赛 | 截止(UTC) | 剩余 | 状态 | 冻结窗口 | 当前最好(public) | 今日提交 | 手动选席 |
 |---|---|---:|---|---|---|---:|---|
-| **ntl** | 2027-01-14 | 28.8 天 | open | 48h | 0.744 | 0 | 2 席 |
+| **ntl** | 2027-01-14 | 28.7 天 | open | 48h | 0.744 | 0 | 2 席 |
 
 ### ntl — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -21,24 +21,24 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **sis** | 2027-07-18 | 213.8 天 | open | 48h | 22.0721 | 2 | 1 席 |
+| **sis** | 2027-07-18 | 213.7 天 | open | 48h | 22.0682 | 3 | 1 席 |
 
 ### sis — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 59932678 | 2026-12-15T19:01 | 22.0721 | auto-follow samanyu1808/sis-submit-v2-certified-search |
-| 2 | 59860503 | 2026-12-14T10:06 | 22.0727 | auto-follow kalidenaiarys/square-in-squares-22-0726806940 |
-| 3 | 59769040 | 2026-12-12T19:02 | 22.0748 | auto-follow kalidenaiarys/square-in-squares-22-0748188489 |
-| 4 | 59754571 | 2026-12-12T13:03 | 22.0748 | auto-follow kalidenaiarys/square-in-squares-22-0748188489 |
-| 5 | 59817563 | 2026-12-13T16:03 | 22.0748 | auto-follow proamari/anatomy-of-the-best-packings-lb-22-07304 |
-| 6 | 59738470 | 2026-12-12T07:11 | 22.0748 | auto-follow proamari/anatomy-of-the-best-packings-lb-22-07482 |
-| 7 | 59715151 | 2026-12-11T19:04 | 22.0749 | auto-follow kalidenaiarys/square-in-squares-22-0748553556 |
-| 8 | 59762572 | 2026-12-12T16:04 | 22.075 | auto-follow qiuqiuh/squares-in-squares-contact-audit-joint-slp |
+| 1 | 59992550 | 2026-12-17T04:08 | 22.0682 | sis per-n best packing merge (local metric 22.068188) |
+| 2 | 59932678 | 2026-12-15T19:01 | 22.0721 | auto-follow samanyu1808/sis-submit-v2-certified-search |
+| 3 | 59860503 | 2026-12-14T10:06 | 22.0727 | auto-follow kalidenaiarys/square-in-squares-22-0726806940 |
+| 4 | 59769040 | 2026-12-12T19:02 | 22.0748 | auto-follow kalidenaiarys/square-in-squares-22-0748188489 |
+| 5 | 59754571 | 2026-12-12T13:03 | 22.0748 | auto-follow kalidenaiarys/square-in-squares-22-0748188489 |
+| 6 | 59817563 | 2026-12-13T16:03 | 22.0748 | auto-follow proamari/anatomy-of-the-best-packings-lb-22-07304 |
+| 7 | 59738470 | 2026-12-12T07:11 | 22.0748 | auto-follow proamari/anatomy-of-the-best-packings-lb-22-07482 |
+| 8 | 59715151 | 2026-12-11T19:04 | 22.0749 | auto-follow kalidenaiarys/square-in-squares-22-0748553556 |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **vqcc** | 2027-01-20 | 34.8 天 | open | 48h | 33.639 | 1 | 2 席 |
+| **vqcc** | 2027-01-20 | 34.7 天 | open | 48h | 33.639 | 1 | 2 席 |
 
 ### vqcc — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -55,20 +55,20 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **santa** | 2027-01-28 | 42.8 天 | open | 48h | 124431 | 0 | 2 席 |
+| **santa** | 2027-01-28 | 42.7 天 | open | 48h | 124430 | 2 | 2 席 |
 
 ### santa — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 59979185 | 2026-12-16T19:01 | 124431 | frontier merge 35 ds total=124431 |
-| 2 | 59973523 | 2026-12-16T16:01 | 124434 | frontier merge 36 ds total=124434 |
-| 3 | 59959651 | 2026-12-16T09:14 | 124437 | frontier merge 35 ds total=124437 |
-| 4 | 59954943 | 2026-12-16T07:01 | 124444 | frontier merge 35 ds total=124444 |
-| 5 | 59948849 | 2026-12-16T04:01 | 124446 | frontier merge 35 ds total=124446 |
-| 6 | 59942875 | 2026-12-16T01:01 | 124448 | frontier merge 35 ds total=124448 |
-| 7 | 59937831 | 2026-12-15T22:02 | 124450 | frontier merge 35 ds total=124450 |
-| 8 | 59932672 | 2026-12-15T19:01 | 124456 | frontier merge 35 ds total=124456 |
+| 1 | 59992391 | 2026-12-17T04:02 | 124430 | frontier merge 37 ds total=124430 |
+| 2 | 59979185 | 2026-12-16T19:01 | 124431 | frontier merge 35 ds total=124431 |
+| 3 | 59973523 | 2026-12-16T16:01 | 124434 | frontier merge 36 ds total=124434 |
+| 4 | 59959651 | 2026-12-16T09:14 | 124437 | frontier merge 35 ds total=124437 |
+| 5 | 59954943 | 2026-12-16T07:01 | 124444 | frontier merge 35 ds total=124444 |
+| 6 | 59948849 | 2026-12-16T04:01 | 124446 | frontier merge 35 ds total=124446 |
+| 7 | 59942875 | 2026-12-16T01:01 | 124448 | frontier merge 35 ds total=124448 |
+| 8 | 59937831 | 2026-12-15T22:02 | 124450 | frontier merge 35 ds total=124450 |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
