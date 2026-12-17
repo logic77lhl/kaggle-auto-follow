@@ -1,4 +1,6 @@
 ref,fileName,date,description,status,publicScore,privateScore
+59987465,submission.csv,2026-12-17T01:03:28.200Z,auto-follow avazaku/squares-in-squares-contact-residual-search,COMPLETE,22.0906322388,
+59987464,submission_sis_merged.csv,2026-12-17T01:03:26.810Z,sis per-n best packing merge (local metric 28.937670),ERROR,,
 59983149,submission_sis_merged.csv,2026-12-16T22:02:57.880Z,sis per-n best packing merge (local metric 28.937670),ERROR,,
 59979233,submission_sis_merged.csv,2026-12-16T19:03:03.297Z,sis per-n best packing merge (local metric 28.937670),ERROR,,
 59973572,submission_sis_merged.csv,2026-12-16T16:03:18.650Z,sis per-n best packing merge (local metric 28.937670),ERROR,,
