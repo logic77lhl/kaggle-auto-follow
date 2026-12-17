@@ -1,0 +1,8 @@
+{
+  "competition": "sis",
+  "decided_at": "2026-12-17T01:03:25Z",
+  "rule": "local_exact_metric (per-n min over public packings)",
+  "merged_score": 28.937669916550586,
+  "datasets_used": 33,
+  "file": "/home/runner/work/kaggle-auto-follow/kaggle-auto-follow/submission_sis_merged.csv"
+}

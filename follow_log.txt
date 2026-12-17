@@ -3444,3 +3444,101 @@ subprocess.TimeoutExpired: Command '['kaggle', 'kernels', 'status', 'hailonglv/s
 [2026-12-16 22:01:28] vqcc    33.63898        558    5015   11.13   % -
 [2026-12-16 22:01:28] santa   124431          713    6261   11.39   % -
 [2026-12-16 22:01:28] follow_all 结束
+[2026-12-17 01:00:44] [santa] 我们 124431.0 rank 730/6270 额度 0/100 上次提交 359 分钟前
+[2026-12-17 01:00:49] [santa] 搜索 "santa 2026" 命中 19 个可用数据集
+[2026-12-17 01:00:49] [santa] 搜索 "elf calculator programs" 命中 20 个可用数据集
+[2026-12-17 01:00:49] [santa] 自动发现 24 个未登记的数据集（已并入本轮）: ozertuu/santa-2026-sota-portfolio-programs, viktorbarbarich/santa-2026-best-programs-explained, ghazarosbarseghyan91/santa-2026-kg-state, raunakdey07/santa-2026-solver, boruikang/santa-2026-leaderboard-and-baseline-intel, ghazarosbarseghyan91/santa-2026-program-pool ...
+[2026-12-17 01:00:51] [santa] aadigupta7686/santa-2026-verified-programs-127360: 1000 条，合计 127357 步
+[2026-12-17 01:00:52] [santa] hillsidecollective/hillside-santa-2026-frontier: 1000 条，合计 124492 步
+[2026-12-17 01:00:53] [santa] jeminm/santa-2026-elf-calculator-13-shorter-programs: 13 条，合计 1285 步
+[2026-12-17 01:00:54] [santa] ozertuu/santa-2026-verified-programs: 1000 条，合计 124809 步
+[2026-12-17 01:00:55] [santa] goodpjw2008/santa-2026-dag-lns-programs: 1000 条，合计 124431 步
+[2026-12-17 01:00:56] [santa] alexchilton/santa-2026-rudolph-programs: 1000 条，合计 124431 步
+[2026-12-17 01:00:57] [santa] asteriospanoras/santa-2026-elf-programs-and-experiments 里没有 id,program 形态的 csv，跳过；发现: ["retention_summary.csv['metric', 'value']", "frontier_events.csv['utc', 'id', 'old_len', 'new_len', 'author', 'notebook', 'size']", "headroom_independent_build.csv['id', 'public_cost_per_remaining_target', 'target_bits', 'independent_cost']", "experiments.csv['id', 'date_utc', 'idea', 'how', 'puzzles', 'result', 'verdict', 'why']"]
+[2026-12-17 01:00:58] [santa] ishankarnick/santa-2026-frontier-programs: 1000 条，合计 124431 步
+[2026-12-17 01:01:00] [santa] farshidamira/opprime-dataset: 1000 条，合计 127200 步
+[2026-12-17 01:01:01] [santa] konbu17/santa-2026-elf-calculator-programs: 1000 条，合计 142940 步
+[2026-12-17 01:01:02] [santa] hanifnoerrofiq/santa-2026-elf-calculator-peephole-programs: 1000 条，合计 124460 步
+[2026-12-17 01:01:03] [santa] b05204047elias/elf-calculator-verified-best-programs: 997 条，合计 126143 步
+[2026-12-17 01:01:04] [santa] kmmmvs/santa-2026-improver-programs: 1000 条，合计 134465 步
+[2026-12-17 01:01:05] [santa] prvsiyan/santa-is-not-happy-programs: 1000 条，合计 124460 步
+[2026-12-17 01:01:07] [santa] viktorbarbarich/santa-2026-value-graph-lns-programs: 1000 条，合计 124431 步
+[2026-12-17 01:01:08] [santa] b05204047elias/santa-2026-bounds-triage-programs: 997 条，合计 126143 步
+[2026-12-17 01:01:09] [santa] 下载失败 rishabhbafnaiiitd/santa-2026-optimal-programs: on't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+[2026-12-17 01:01:10] [santa] coltondowning/santa-2026-public-frontier-bank: 1000 条，合计 124434 步
+[2026-12-17 01:01:12] [santa] lucifer19/elf-calculator-x-ray-programs: 1 条，合计 106 步
+[2026-12-17 01:01:13] [santa] hillsidecollective/santa-2026-elf-r27-frontier: 1000 条，合计 127176 步
+[2026-12-17 01:01:14] [santa] evgendvorkin/santa-2026-arithmetic-program-atlas: 1000 条，合计 124435 步
+[2026-12-17 01:01:15] [santa] mufasasimon/santa-2026-annealed-programs: 3 条，合计 322 步
+[2026-12-17 01:01:16] [santa] yamakawanin/santa-2026-verified-submission-programs: 1000 条，合计 126710 步
+[2026-12-17 01:01:17] [santa] ozertuu/santa-2026-sota-portfolio-programs: 1000 条，合计 124431 步
+[2026-12-17 01:01:18] [santa] viktorbarbarich/santa-2026-best-programs-explained: 1000 条，合计 124431 步
+[2026-12-17 01:01:20] [santa] ghazarosbarseghyan91/santa-2026-kg-state: 1000 条，合计 124431 步
+[2026-12-17 01:01:21] [santa] raunakdey07/santa-2026-solver: 1000 条，合计 124431 步
+[2026-12-17 01:01:22] [santa] boruikang/santa-2026-leaderboard-and-baseline-intel 里没有 id,program 形态的 csv，跳过；发现: ['frontier_analysis_snapshot.json', "public_algorithms_benchmark.csv['algorithm_name', 'algorithm_category', 'puzzle_family', 'scale_bucket', 'puzzles_evaluated', 'feasibility_rate_pct', 'mean_instructions', 'median_instructions', 'p90_instructions', 'projected_1000_puzzle_score', 'mean_ops_per_target', 'overhead_over_lower_bound_ratio', 'mean_peak_registers_used', 'mean_runtime_ms', 'convergence_speed_ops_saved_per_sec', 'theoretical_bottleneck', 'hardware_profile', 'measured_utc']"]
+[2026-12-17 01:01:23] [santa] ghazarosbarseghyan91/santa-2026-program-pool: 1000 条，合计 124431 步
+[2026-12-17 01:01:24] [santa] sefacicek46/santa-2026-hyperwalk-programs-127988: 1000 条，合计 124431 步
+[2026-12-17 01:01:26] [santa] leoprovorov/santa-2026-ice-and-fire-programs: 1000 条，合计 124431 步
+[2026-12-17 01:01:27] [santa] coltondowning/the-elf-calculator-atlas: 1000 条，合计 133935 步
+[2026-12-17 01:01:29] [santa] santiagomota/kaggle-santa-2026-data: 1000 条，合计 124517 步
+[2026-12-17 01:01:30] [santa] georgymamarin/santa-2026-two-program-lineages: 1000 条，合计 124431 步
+[2026-12-17 01:01:31] [santa] yashashmathur01/santa-2026-lengths-124k 里没有 id,program 形态的 csv，跳过；发现: ["lengths.csv['id', 'length']"]
+[2026-12-17 01:01:32] [santa] cosmorin/santa-2026-replay-tests-tiny-optima 里没有 id,program 形态的 csv，跳过；发现: ["replay_cases.csv['case_id', 'family', 'puzzle_id', 'note', 'starting_values', 'targets', 'value_limit', 'registers', 'program', 'pad_spaces', 'cell_bytes', 'verdict', 'fail_step', 'cost']", "tiny_optima.csv['puzzle_id', 'starting_values', 'targets', 'value_limit', 'registers', 'target_bound', 'min_steps', 'witness']", "public_context.csv['version', 'script_version_id', 'puzzles_checked', 'replay_steps', 'longest_program', 'max_cell_bytes', 'official_steps', 'provenance', 'note']"]
+[2026-12-17 01:01:33] [santa] zhurunda/santa-2026-verified-frontier-programs: 1000 条，合计 124436 步
+[2026-12-17 01:01:34] [santa] zhurunda/santa-2026-register-wall-audit: 1000 条，合计 124436 步
+[2026-12-17 01:01:35] [santa] pablodiegoo/santa-2026-puzzle-structure-atlas 里没有 id,program 形态的 csv，跳过；发现: ["verified_programs_seed.csv['id', 'program_length', 'op_count_add', 'op_count_sub', 'op_count_mul', 'op_count_div', 'max_register_used', 'program']", "solver_frontier_benchmarks.csv['puzzle_id', 'predicted_family', 'new_targets', 'analytical_lower_bound', 'verified_steps', 'steps_above_lb', 'steps_per_target', 'overhead_ratio', 'difficulty_decile']", "bootstrap_constants.csv['puzzle_id', 'split', 'starting_values', 'value_limit', 'cost_1', 'cost_2', 'cost_3', 'cost_4', 'cost_5', 'cost_6', 'cost_7', 'cost_8', 'cost_10', 'cost_12', 'cost_16', 'cost_24', 'cost_32', 'cost_64', 'cost_100', 'recipes_json']", "puzzle_structural_atlas.csv['puzzle_id', 'split', 'true_family', 'design_tier', 'n_start', 'n_targets', 'new_targets', 'min_start', 'max_start', 'value_limit', 'min_target', 'max_target', 'headroom_ratio', 'log10_min_target', 'log10_q25_target', 'log10_median_target', 'log10_max_target', 'target_span_log10', 'min_rel_diff', 'q25_rel_diff', 'median_rel_diff', 'min_log_gap', 'q25_log_gap', 'close_pair_count_1e3', 'close_pair_count_1e2', 'small_diff_count_2k', 'mult_pair_count', 'exact_div_pair_count', 'large_gcd_pair_count', 'max_target_gcd', 'mean_trailing_zeros', 'smooth_31_share_mean', 'bootstrap_one_cost', 'doubling_lower_bound', 'analytical_lower_bound', 'n_clusters', 'n_anchored_targets', 'predicted_family', 'prob_independent', 'prob_mixed', 'prob_multiplicative', 'prob_shared', 'prob_tiny']"]
+[2026-12-17 01:01:36] [santa] muhammadahmeddata/santa-2026-step-savings-and-waste-forensics 里没有 id,program 形态的 csv，跳过；发现: ["practice_structural_reference.csv['id', 'family', 'design_tier', 'lower_bound', 'num_starts', 'num_targets', 'value_limit', 'max_target', 'headroom_ratio']", "scored_step_savings_forensics.csv['id', 'is_valid', 'error', 'num_starts', 'num_targets', 'strict_lower_bound', 'value_limit', 'max_target', 'headroom_ratio', 'peak_val_reached', 'max_active_regs', 'baseline_steps', 'steps_above_lb', 'overhead_ratio', 'first_all_targets_step', 'trailing_steps', 'dead_output_steps', 'clobber_unread_steps', 'duplicate_value_steps', 'op_add', 'op_sub', 'op_mul', 'op_div', 'optimization_priority_score']"]
+[2026-12-17 01:01:38] [santa] liuyfu/santa-2026-124547-verified-programs: 1000 条，合计 124547 步
+[2026-12-17 01:01:38] [santa] omralinovtllama/santa-2026-frontier-lineage-log 里没有 id,program 形态的 csv，跳过；发现: ["log_end_lengths.csv['id', 'instructions']", "frontier_totals.csv['utc', 'total_instructions']", "lineage_changes.csv['utc', 'id', 'old_len', 'new_len', 'value_overlap', 'new_values', 'old_values']"]
+[2026-12-17 01:01:40] [santa] deepios/santa-2026-verified-frontier-124849: 1000 条，合计 124849 步
+[2026-12-17 01:01:42] [santa] zijiexiong03/santa-2026-verified-baseline-programs: 835 条，合计 984194 步
+[2026-12-17 01:01:43] [santa] santiagozazo/santa-2026-exact-ssa-dag-peephole-compactor-output: 1000 条，合计 125151 步
+[2026-12-17 01:01:44] [santa] nevska/santa-2026-explorer-files 里没有 id,program 形态的 csv，跳过；发现: ['facts.json', 'nevska_programs.json']
+[2026-12-17 01:01:45] [santa] sefacicek46/santa-2026-forensic-xray-1000-puzzles 里没有 id,program 形态的 csv，跳过；发现: ["forensic_1000_puzzles.csv['id', 'family', 'n_seeds', 'max_sbit', 'n_targets', 'min_tbit', 'med_tbit', 'max_tbit', 'lim_bit', 'entropy_bits', 'floor48', 'gap48', 'bits_per_op', 'ops_per_t', 'raw_bits', 'mst_bits', 'mst_save_bits', 'mst_diff_edges', 'tgcd_b', 'dgcd_b', 'gcd_pair_frac', 'n_init', 'n_old', 'n_prev', 'n_cur', 'drop_total', 'drop_recent', 'drop_mid', 'n', 'recompute', 'dead', 'peak_live', 'pct_ge46', 'steps_eq48', 'add', 'sub', 'mul', 'div', 'nontriv_div', 'overshoot', 'nt_vals', 'fan1', 'fan2', 'fan3p', 'priv_non_t', 'shared2', 'shared3p', 'priv_mean', 'priv_max', 'z_low', 'z_half', 'z_dead', 'z_high', 'dead_ratio', 'half_ratio', 'close_bilin', 'close_mul', 'close_tdiff', 'close_div', 'shared_final_ops', 'archetype']", "targets_26898_shapley_xray.csv['puzzle_id', 'family', 'archetype', 'target_rank', 'target_value', 'target_bits', 'puzzle_max_bits', 'closing_step', 'closing_op', 'cone_size', 'private_helper_ops', 'private_deadzone_ops', 'private_halfwidth_ops', 'shapley_amortized_ops', 'puzzle_total_ops', 'puzzle_peak_live']", "ablation_benchmarks.csv['method', 'scope_puzzles', 'scope_targets', 'candidates_checked', 'runtime_sec', 'strict_wins', 'instructions_saved', 'conclusion']", "frontier_cascades_125283_to_125260.csv['puzzle_id', 'family', 'archetype', 'len_125283', 'len_125260', 'delta', 'nodes_removed', 'nodes_added', 'value_jaccard', 'peak_125283', 'peak_125260', 'bits_per_op_125260']"]
+[2026-12-17 01:01:46] [santa] referee 规则已载入：1000 道题
+[2026-12-17 01:01:46] [santa] 规则重放：校验 1000 次，剔除非法程序 0 条
+[2026-12-17 01:01:46] [santa] 合并完成：37 个数据集，1000 条记录，总计 124431 步
+[2026-12-17 01:01:46]     hillsidecollective/hillside-santa-2026-frontier              改善了 515 个 puzzle
+[2026-12-17 01:01:46]     aadigupta7686/santa-2026-verified-programs-127360            改善了 185 个 puzzle
+[2026-12-17 01:01:46]     goodpjw2008/santa-2026-dag-lns-programs                      改善了 83 个 puzzle
+[2026-12-17 01:01:46]     liuyfu/santa-2026-124547-verified-programs                   改善了 74 个 puzzle
+[2026-12-17 01:01:46]     ozertuu/santa-2026-verified-programs                         改善了 71 个 puzzle
+[2026-12-17 01:01:46]     alexchilton/santa-2026-rudolph-programs                      改善了 18 个 puzzle
+[2026-12-17 01:01:46] [santa] 已写出候选 /home/runner/work/kaggle-auto-follow/kaggle-auto-follow/submission_santa.csv (124431 步, 1.89 MB)
+[2026-12-17 01:01:46] [santa] 合并结果 124431 不比我们的 124431.0 好，只留候选不提交
+[2026-12-17 01:01:59] sis_merge: avazaku/squares-contact-lp-cusp-bounds-465-998           groups=1
+[2026-12-17 01:02:10] sis_merge: prvsiyan/squares-verified-best-of-1105                   groups=1000
+[2026-12-17 01:02:11] sis_merge: seddiktrk/squares-in-squares-best-packings-data          groups=8
+[2026-12-17 01:02:12] sis_merge: rosswade/growing-packings-code-and-data                  groups=2
+[2026-12-17 01:02:15] sis_merge: goodpjw2008/squares-in-squares-union-register-packings   groups=1000
+[2026-12-17 01:02:19] sis_merge: jazivxt/boxed-in                                         groups=1000
+[2026-12-17 01:02:21] sis_merge: alexchilton/squares-in-squares-starter-kit               groups=45
+[2026-12-17 01:02:24] sis_merge: samanyu1808/sis-final-packings                           groups=1000
+[2026-12-17 01:02:26] sis_merge: evgendvorkin/squares-in-squares-dataset-v1               groups=1000
+[2026-12-17 01:02:29] sis_merge: lucifer19/think-select-reclose-snapshots                 groups=1000
+[2026-12-17 01:02:32] sis_merge: dakshbhalala/sis-packings-22-083716                      groups=1000
+[2026-12-17 01:02:35] sis_merge: jonathan1506/joegun-squares-packings                     groups=1000
+[2026-12-17 01:02:37] sis_merge: asteriospanoras/squares-in-squares-best                  groups=1000
+[2026-12-17 01:02:40] sis_merge: qiuqiuh/squares-in-squares-certified-contact-atlas       groups=1000
+[2026-12-17 01:02:44] sis_merge: nevska/squares-in-squares-explorer-files                 groups=1000
+[2026-12-17 01:02:46] sis_merge: irisyuan0103/squares-in-squares-best-public-bank-22-0787 groups=1000
+[2026-12-17 01:02:49] sis_merge: duyttdstudio/squares-in-squares-verified-packings        groups=1000
+[2026-12-17 01:02:50] sis_merge: venkateshwarjambula/squares-in-squares-298-shorter-layouts groups=298
+[2026-12-17 01:02:53] sis_merge: qiuqiuh/squares-in-squares-v8-666ad7f0                   groups=1000
+[2026-12-17 01:02:55] sis_merge: windnict/squares-data                                    groups=1000
+[2026-12-17 01:02:58] sis_merge: jinusun/squares-in-squares-bank-merge-hopper             groups=1000
+[2026-12-17 01:02:59] sis_merge: skarin/squares-in-squares-research-patches               groups=1
+[2026-12-17 01:03:02] sis_merge: pablodiegoo/unit-square-packing-certified-bounds         groups=1000
+[2026-12-17 01:03:04] sis_merge: elouardighioualid/squares-titan-solution                 groups=1000
+[2026-12-17 01:03:07] sis_merge: cosmorin/squares-in-squares-database                     groups=1000
+[2026-12-17 01:03:09] sis_merge: leoprovorov/squares-in-squares-room-for-one-more         groups=1000
+[2026-12-17 01:03:12] sis_merge: prvsiyan/a-square-deal-frozen-public-inputs              groups=462
+[2026-12-17 01:03:15] sis_merge: arvindnandigam/22-2997105459-squares-in-squares          groups=1000
+[2026-12-17 01:03:17] sis_merge: alimaadl3lim3d/squares-in-squares-kaggle-safe-blend      groups=1000
+[2026-12-17 01:03:20] sis_merge: prvsiyan/squares-night2-exact-blend-20261101             groups=1000
+[2026-12-17 01:03:23] sis_merge: prvsiyan/squares-auto-updater-live                       groups=1000
+[2026-12-17 01:03:24] sis_merge: busyaprime/squares-in-squares-fq-quenched-packings       groups=26
+[2026-12-17 01:03:25] sis_merge: 合并完成 local_score=28.9376699166  file=/home/runner/work/kaggle-auto-follow/kaggle-auto-follow/submission_sis_merged.csv
+[2026-12-17 01:03:28] sis_merge: 提交成功: 100%|██████████| 30.7M/30.7M [00:00<00:00, 45.0MB/s]
