@@ -14,9 +14,11 @@ push -> 等完成 -> 检查产出文件 -> 提交 -> 记录结果。
     comp ∈ casmi | s6e11 | ntl | sis | vqcc | santa
 """
 import argparse
+import csv
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -49,6 +51,7 @@ else:
     sys.path.insert(0, os.path.join(os.path.expanduser('~'), '.config', 'opencode',
                                     'skills', 'kaggle', 'scripts', 'live'))
 import kapi  # noqa: E402
+import freeze  # noqa: E402
 
 def _load_comps():
     """从 competitions.json 加载比赛清单（配置驱动：加赛/退赛只改 JSON，不改代码）。"""
@@ -59,8 +62,16 @@ def _load_comps():
     for c in data.get('competitions', []):
         if not c.get('enabled', True):
             continue
-        out[c['key']] = dict(slug=c['slug'], lower=c['lower'], file=c['file'],
-                             prefix=c['prefix'], check_output=c.get('check_output', True))
+        out[c['key']] = dict(
+            slug=c['slug'], lower=c['lower'], file=c['file'],
+            prefix=c['prefix'], check_output=c.get('check_output', True),
+            min_gain=float(c.get('min_gain') or 0.0),
+            max_per_day=c.get('max_per_day'),
+            freeze_hours=float(c.get('freeze_hours', 48)),
+            block_fusion=bool(c.get('block_fusion', False)),
+            block_keywords=list(c.get('block_keywords') or []),
+            follow_enabled=c.get('follow_enabled', True),
+        )
     return out
 
 
@@ -236,9 +247,72 @@ def kernel_meta(ref):
         return len(m.get('kernel_sources') or [])
 
 
+def _score_local_output(comp, path):
+    """SIS / Santa：用本地记分牌复算候选输出文件的真实分数。返回 (score, invalid) 或 None。"""
+    try:
+        if comp == 'santa':
+            from frontier import load_puzzles, replay_program
+            work = tempfile.mkdtemp(prefix='santa-follow-')
+            puzzles = load_puzzles('santa-2026', work)
+            if not puzzles:
+                return None
+            total = bad = 0
+            with open(path, encoding='utf-8-sig', newline='') as f:
+                r = csv.reader(f)
+                if next(r, None) != ['id', 'program']:
+                    return None
+                for row in r:
+                    if len(row) < 2:
+                        continue
+                    prog = json.loads(row[1])
+                    total += len(prog)
+                    pz = puzzles.get(row[0])
+                    if pz is None or replay_program(pz, prog) is not None:
+                        bad += 1
+            return total, bad
+        if comp == 'sis':
+            import math
+            from collections import defaultdict
+            groups = defaultdict(list)
+            with open(path, encoding='utf-8-sig', newline='') as f:
+                r = csv.DictReader(f)
+                if not r.fieldnames or 'n' not in r.fieldnames:
+                    return None
+                for row in r:
+                    try:
+                        n = int(row['n'])
+                        groups[n].append((row.get('id', ''), row['square_id'], row['x'], row['y'], row['angle']))
+                    except Exception:  # noqa: BLE001
+                        continue
+            if len(groups) != 1000:
+                return None
+            total = 0.0
+            for n in range(1, 1001):
+                rows = groups.get(n, [])
+                if len(rows) != n:
+                    return None
+                xs = []
+                ys = []
+                for rr in rows:
+                    cx, cy, a = float(rr[2]), float(rr[3]), float(rr[4])
+                    c, s = math.cos(a) * 0.5, math.sin(a) * 0.5
+                    xs.extend((cx + c - s, cx - c - s, cx + c + s, cx - c + s))
+                    ys.extend((cy + s + c, cy - s + c, cy + s - c, cy - s - c))
+                L = max(max(xs) - min(xs), max(ys) - min(ys))
+                total += max(0.0, L / math.sqrt(n) - 1.0)
+            return total, 0
+    except Exception as e:  # noqa: BLE001
+        print('    本地复算失败(%s): %s' % (comp, e))
+    return None
+
+
 def follow(comp, max_try=3, dry=False):
     cfg = COMPS[comp]
     slug, lower, fname = cfg['slug'], cfg['lower'], cfg['file']
+    ok_freeze, why_freeze = freeze.can_submit_slug(slug)
+    if not ok_freeze and not dry:
+        print('[%s] %s，跳过提交（最终冻结窗口）' % (comp, why_freeze))
+        return
     st = load_state()
     # tried: slug -> 试过的最好分数。兼容旧格式（list of slug，分数未知= None）。
     _raw = st.get(comp, {}).get('tried', [])
@@ -276,10 +350,25 @@ def follow(comp, max_try=3, dry=False):
     # 而且公开分提升小于噪声没有意义。这里只接受比我们好 min_gain 以上的候选；
     # 自包含（nks==0）的候选排在 fusion 之前（见下面的排序）。
     min_gain = float(cfg.get('min_gain') or 0.0)
+    if not cfg.get('follow_enabled', True) and not dry:
+        print('[%s] follow_enabled=false，跳过（由专用脚本管理本场）' % comp)
+        return
+    block_fusion = bool(cfg.get('block_fusion'))
+    block_kw = [k.lower() for k in (cfg.get('block_keywords') or [])]
+
+    def _blocked(ref, nks):
+        if block_fusion and nks > 0:
+            return True
+        rl = ref.lower()
+        return any(k in rl for k in block_kw)
+
     better = [(s, r, nks) for s, r, nks in cands
-              if ((s < ours - min_gain) if lower else (s > ours + min_gain)) and worth(s, r)]
+              if ((s < ours - min_gain) if lower else (s > ours + min_gain))
+              and worth(s, r) and not _blocked(r, nks)]
     if min_gain:
         print('[%s] min_gain=%.6g（公开分提升小于它不算进步）' % (comp, min_gain))
+    if block_fusion or block_kw:
+        print('[%s] block_fusion=%s block_keywords=%s' % (comp, block_fusion, block_kw))
     # 自包含优先：nks==0 的排前面（casmi 教训 —— 公开 stack 融合私榜会掉 0.12~0.14）
     ordered = []
     for s, r, nks in better:
@@ -297,16 +386,28 @@ def follow(comp, max_try=3, dry=False):
     pend = st.get(comp, {}).get('pending_submit', [])
     if pend:
         still = []
-        for kslug in list(pend):
+        for item in list(pend):
+            if isinstance(item, (list, tuple)) and len(item) >= 2:
+                kslug, cs = item[0], item[1]
+            else:
+                kslug, cs = item, None
             q = krun(['kernels', 'status', '%s/%s' % (USER, kslug)], timeout=60)
             txt = (q.stdout or '') + (q.stderr or '')
             if 'COMPLETE' not in txt:
-                still.append(kslug)
+                still.append(item)
                 continue
+            if cs is not None and ours is not None:
+                try:
+                    cs = float(cs)
+                except Exception:  # noqa: BLE001
+                    cs = None
+                if cs is not None and not ((cs < ours - min_gain) if lower else (cs > ours + min_gain)):
+                    print('    待提交 %s 标称 %.6g 已不优于我方 %s + min_gain，丢弃' % (kslug, cs, ours))
+                    continue
             used = today_sub_count(slug)
             cap = daily_cap(slug)
             if used >= cap - 1:
-                still.append(kslug)
+                still.append(item)
                 print('    [%s] 待提交 %s 达额度上限，留待下次' % (comp, kslug))
                 continue
             print('    接力提交 %s' % kslug)
@@ -315,8 +416,12 @@ def follow(comp, max_try=3, dry=False):
             out2 = (q2.stdout or '') + (q2.stderr or '')
             if 'Submission ref' in out2:
                 print('    接力提交成功')
+            elif '403' in out2 or 'Forbidden' in out2:
+                print('    接力 403，停止处理本场待提交')
+                still.extend([x for x in list(pend) if x is not item])
+                break
             else:
-                still.append(kslug)
+                still.append(item)
                 print('    接力提交失败:', out2.strip()[:100])
         st.setdefault(comp, {})['pending_submit'] = still
         save_state(st)
@@ -401,8 +506,8 @@ def follow(comp, max_try=3, dry=False):
             if not submit_ok:
                 # 记入待提交队列，下次运行优先检查
                 pend = st.setdefault(comp, {}).setdefault('pending_submit', [])
-                if new_slug not in pend:
-                    pend.append(new_slug)
+                if not any((x[0] if isinstance(x, (list, tuple)) else x) == new_slug for x in pend):
+                    pend.append([new_slug, s])
                 st.setdefault(comp, {})['pending_submit'] = pend
                 # 注意：tried 必须在 save_state 之前写，否则下一轮会重复 fork 同一个源
                 tried[r] = s
@@ -434,15 +539,51 @@ def follow(comp, max_try=3, dry=False):
         # 这正是云端 job 超时的元凶之一。默认跳过，需要时用 FOLLOW_CHECK_OUTPUT=1 打开。
         out = os.path.join(kdir, '_out')
         fpath = os.path.join(out, fname)
-        if cfg.get('check_output', True) and os.environ.get('FOLLOW_CHECK_OUTPUT') == '1':
+        need_local = comp in ('santa', 'sis')
+        if need_local or (cfg.get('check_output', True) and os.environ.get('FOLLOW_CHECK_OUTPUT') == '1'):
+            try:
+                if os.path.isdir(out):
+                    shutil.rmtree(out)
+            except Exception:  # noqa: BLE001
+                pass
             try:
                 krun(['kernels', 'output', '%s/%s' % (USER, new_slug), '-p', out], timeout=600)
             except Exception as e:  # noqa: BLE001
-                print('    产出下载超时/失败（%s），仍按 kernel-ref 提交' % type(e).__name__)
-            if os.path.exists(fpath):
-                print('    产出 %s %.1f MB' % (fname, os.path.getsize(fpath) / 1024 / 1024))
-            else:
+                print('    产出下载失败(%s)' % type(e).__name__)
+            if not os.path.exists(fpath):
+                if need_local:
+                    print('    未取到产出文件，SIS/Santa 不盲提交，跳过')
+                    tried[r] = s
+                    st.setdefault(comp, {})['tried'] = tried
+                    save_state(st)
+                    continue
                 print('    未取到产出文件，仍按 kernel-ref 提交')
+            else:
+                print('    产出 %s %.1f MB' % (fname, os.path.getsize(fpath) / 1024 / 1024))
+                if need_local:
+                    res = _score_local_output(comp, fpath)
+                    if res is None:
+                        print('    本地复算失败，跳过提交')
+                        tried[r] = s
+                        st.setdefault(comp, {})['tried'] = tried
+                        save_state(st)
+                        continue
+                    actual, bad = res
+                    print('    本地复算真实分 %.6f (invalid=%d)，榜单最佳 %s' % (actual, bad, ours))
+                    if bad and bad > 0:
+                        print('    候选输出有非法项，跳过提交')
+                        tried[r] = s
+                        st.setdefault(comp, {})['tried'] = tried
+                        save_state(st)
+                        continue
+                    improved = (actual < ours - min_gain) if lower else (actual > ours + min_gain)
+                    if not improved:
+                        print('    真实分未超过我方最佳 + min_gain，跳过提交')
+                        tried[r] = s
+                        st.setdefault(comp, {})['tried'] = tried
+                        save_state(st)
+                        continue
+                    print('    ✅ 本地复算确认改善：%s -> %.6f' % (ours, actual))
         else:
             print('    跳过产出预检，直接 kernel-ref 提交')
         q = None
@@ -475,8 +616,8 @@ def follow(comp, max_try=3, dry=False):
         else:
             # 提交失败不要记为"已试"，否则这个候选永远丢失
             pend = st.setdefault(comp, {}).setdefault('pending_submit', [])
-            if new_slug not in pend:
-                pend.append(new_slug)
+            if not any((x[0] if isinstance(x, (list, tuple)) else x) == new_slug for x in pend):
+                pend.append([new_slug, s])
             print('    提交失败，记入待提交队列（下轮接力）')
         save_state(st)
         break

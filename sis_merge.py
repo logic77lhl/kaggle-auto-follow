@@ -17,6 +17,7 @@ import datetime
 import io
 import json
 import math
+import multiprocessing
 import os
 import sys
 import tempfile
@@ -28,6 +29,7 @@ sys.path.insert(0, HERE)
 
 import kapi  # noqa: E402
 from kapi import cli as kcli  # noqa: E402
+import freeze  # noqa: E402
 
 SLUG = 'squares-in-squares'
 CFG = os.path.join(HERE, 'frontiers_sis.json')
@@ -205,6 +207,55 @@ def fast_metric_of(n, rows):
     return max(0.0, L / math.sqrt(n) - 1.0)
 
 
+def _verify_worker(args):
+    n, rows = args
+    try:
+        import sis_metric
+        dict_rows = [{'square_id': r[1], 'x': r[2], 'y': r[3], 'angle': r[4]} for r in rows]
+        _n, sc, _L, reason = sis_metric.evaluate_single_puzzle(n, dict_rows)
+        return n, sc, reason
+    except Exception as e:  # noqa: BLE001
+        return n, None, repr(e)
+
+
+def _official_verify_all(by_n):
+    """对选中的 1000 个 packing 跑官方 mpmath metric（多进程）。"""
+    items = [(n, by_n[n][1]) for n in range(1, 1001)]
+    cores = min(4, os.cpu_count() or 2)
+    try:
+        ctx = multiprocessing.get_context('fork')
+        with ctx.Pool(processes=cores) as pool:
+            res = pool.map(_verify_worker, items, chunksize=8)
+    except Exception:  # noqa: BLE001
+        res = [_verify_worker(x) for x in items]
+    scores = {}
+    bad = []
+    for n, sc, reason in res:
+        if sc is None or reason != 'ok':
+            bad.append((n, reason))
+            scores[n] = None
+        else:
+            scores[n] = float(sc)
+    return scores, bad
+
+
+def _grid_rows(n):
+    k = math.ceil(math.sqrt(n))
+    rows = []
+    idx = 0
+    for r in range(k):
+        for c in range(k):
+            if idx >= n:
+                break
+            rows.append((str(idx), str(idx), str(c + 0.5), str(r + 0.5), '0'))
+            idx += 1
+    return rows
+
+
+def _grid_score(n):
+    return math.ceil(math.sqrt(n)) / math.sqrt(n) - 1.0
+
+
 def discover(cfg):
     """自动从该场公开 kernel 挂的数据集里补充。"""
     out = []
@@ -232,6 +283,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry', action='store_true')
     a = ap.parse_args()
+    ok_freeze, why_freeze = freeze.can_submit_slug(SLUG)
+    if not ok_freeze and not a.dry:
+        log('sis_merge: %s，跳过（最终冻结窗口）' % why_freeze)
+        return
     try:
         cfg = json.load(open(CFG, encoding='utf-8'))
     except Exception:  # noqa: BLE001
@@ -269,8 +324,21 @@ def main():
     for n in range(1, 11):
         sc, rows, ds = by_n[n]
         print('sis_merge DIAG n=%d score=%.6f rows=%d from=%s' % (n, sc, len(rows), ds))
+    # 对选中的 1000 个 packing 跑官方 mpmath 验证（多进程，CPU 2-4 核约 6-10 分钟）
+    t0 = time.time()
+    official_scores, bad = _official_verify_all(by_n)
+    n_fallback = 0
+    for n in range(1, 1001):
+        if official_scores.get(n) is None:
+            by_n[n] = (_grid_score(n), _grid_rows(n), 'fallback-grid')
+            n_fallback += 1
+        else:
+            _sc, rows, ds = by_n[n]
+            by_n[n] = (official_scores[n], rows, ds)
     merged_score = sum(by_n[n][0] for n in range(1, 1001))
-    grid_total = sum(math.ceil(math.sqrt(n)) / math.sqrt(n) - 1.0 for n in range(1, 1001))
+    grid_total = sum(_grid_score(n) for n in range(1, 1001))
+    log('sis_merge: official verify %.1fs  fallback_grid=%d  bad=%d'
+        % (time.time() - t0, n_fallback, len(bad)))
     out = os.path.join(HERE, 'submission_sis_merged.csv')
     with open(out, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
@@ -297,9 +365,10 @@ def main():
     decision = {
         'competition': 'sis',
         'decided_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'rule': 'fast float bbox per-n min over public packings (official metric checked by Kaggle)',
+        'rule': 'per-n best fast-bbox selection, then official mpmath metric verification',
         'merged_score': merged_score,
         'grid_total': grid_total,
+        'fallback_grid_puzzles': n_fallback,
         'datasets_used': len(datasets),
         'file': out,
     }
@@ -331,17 +400,25 @@ def main():
     if not (merged_score < best - 1e-6):
         log('sis_merge: merged %.10f 不优于我方最佳 %.10f，跳过提交' % (merged_score, best))
         return
+    now = datetime.datetime.utcnow()
     used = 0
-    today = datetime.date.today()
+    last_dt = None
     for x in (kapi.submissions(SLUG) or []):
         d = x.get('date') or ''
         try:
-            if datetime.datetime.strptime(d[:10], '%Y-%m-%d').date() == today:
-                used += 1
+            dt = datetime.datetime.strptime(d[:19], '%Y-%m-%d %H:%M:%S')
         except Exception:  # noqa: BLE001
-            pass
-    if used >= 8:
-        log('sis_merge: 今日已提交 %d/10，留余量，跳过提交' % used)
+            continue
+        if dt.date() == now.date():
+            used += 1
+        if last_dt is None or dt > last_dt:
+            last_dt = dt
+    if last_dt is not None and (now - last_dt).total_seconds() < 45 * 60:
+        log('sis_merge: 最近一次提交在 %.0f 分钟前（<45），本轮跳过提交'
+            % ((now - last_dt).total_seconds() / 60.0))
+        return
+    if used >= 4:
+        log('sis_merge: 今日已提交 %d/10（UTC），达到 SIS 软上限 4，跳过提交' % used)
         return
     r = kcli(['competitions', 'submit', '-c', SLUG, '-f', out,
               '-m', 'sis per-n best packing merge (local metric %.6f)' % merged_score], timeout=600)

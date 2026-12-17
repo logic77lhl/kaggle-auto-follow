@@ -42,6 +42,7 @@ if os.path.isdir(_local):
     sys.path.insert(0, _local)
 
 import kapi  # noqa: E402
+import freeze  # noqa: E402
 
 CFG = os.path.join(HERE, 'frontiers.json')
 STATE = os.path.join(HERE, 'frontier_state.json')
@@ -575,6 +576,11 @@ def run_comp(key, cfg, dry=False):
 
     if blocked:
         log('[%s] 本轮受去重守卫约束，候选已写出但不提交' % key)
+        return
+
+    ok_freeze, why_freeze = freeze.can_submit_key(key)
+    if not ok_freeze:
+        log('[%s] %s，跳过提交（最终冻结窗口）' % (key, why_freeze))
         return
 
     msg = 'frontier merge %d ds total=%d' % (len(per_dataset), total)

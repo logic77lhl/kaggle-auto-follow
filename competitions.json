@@ -40,7 +40,10 @@
       "enabled": true,
       "deadline": "2027-01-14",
       "max_per_day": 2,
-      "min_gain": 0.018
+      "min_gain": 0.018,
+      "freeze_hours": 48,
+      "block_fusion": true,
+      "block_keywords": ["prompt-match", "prompt match", "exact-prompt", "exact prompt", "popularity"]
     },
     {
       "key": "sis",
@@ -51,7 +54,9 @@
       "check_output": true,
       "enabled": true,
       "deadline": "2027-07-18",
-      "min_gain": 0.0001
+      "max_per_day": 2,
+      "min_gain": 0.0001,
+      "freeze_hours": 48
     },
     {
       "key": "vqcc",
@@ -62,7 +67,9 @@
       "check_output": false,
       "enabled": true,
       "deadline": "2027-01-20",
-      "min_gain": 0.075
+      "min_gain": 0.075,
+      "freeze_hours": 48,
+      "block_fusion": true
     },
     {
       "key": "santa",
@@ -73,7 +80,9 @@
       "check_output": true,
       "enabled": true,
       "deadline": "2027-01-28",
-      "min_gain": 0.0001
+      "max_per_day": 4,
+      "min_gain": 0.0001,
+      "freeze_hours": 48
     }
   ]
 }

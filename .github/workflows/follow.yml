@@ -1,5 +1,10 @@
 name: Kaggle Auto-Follow
 
+# 防止上一轮还没结束下一轮又启动（两个 run 同时 git push / 同时提交）
+concurrency:
+  group: kaggle-auto-follow
+  cancel-in-progress: false
+
 # 最小权限：读代码 + 回写跟随状态（否则云端每轮都会重复提交同一个 kernel）
 permissions:
   contents: write
@@ -69,8 +74,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add follow_state.json follow_log.txt 2>/dev/null || true
           git commit -m "chore: auto follow state [skip ci]" || echo "no state change"
-          git pull --rebase --autostash || true
-          git push || echo "push failed (non-fatal)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash || { git rebase --abort 2>/dev/null || true; git reset --hard HEAD; }
+            git push && break
+            sleep 3
+          done
 
       - name: Upload log
         if: always()
@@ -86,7 +94,7 @@ jobs:
   # 与 follow 并行，互不影响；输出只在日志里，不回写仓库。
   frontier:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     if: ${{ github.event.inputs.mode != 'skip' }}
     steps:
       - name: Checkout
@@ -258,12 +266,15 @@ jobs:
           NO_PROXY: "*"
         run: python -u dump_subs.py --all
 
+      - name: Final selection report
+        run: python -u final_selection.py
+
       - name: Persist dump
         if: always()
         run: |
           git config user.name "kaggle-auto-follow"
           git config user.email "actions@users.noreply.github.com"
-          git add submissions_*.csv casmi_submissions.csv 2>/dev/null || true
+          git add submissions_*.csv casmi_submissions.csv FINAL_SELECTION.md 2>/dev/null || true
           git commit -m "chore: dump casmi submissions [skip ci]" || echo "no change"
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash || true

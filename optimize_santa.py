@@ -17,12 +17,14 @@ import json
 import os
 import sys
 import tempfile
+import time
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from frontier import load_puzzles, replay_program, log  # noqa: E402
+import kapi  # noqa: E402
 
 SLUG = 'santa-2026'
 
@@ -157,11 +159,31 @@ def main():
         pass
 
     if submit and after < before:
-        r = kapi.cli(['competitions', 'submit', '-c', SLUG, '-f', out,
-                      '-m', 'santa liveness opt: %d -> %d steps' % (before, after)], timeout=600)
-        blob = ((getattr(r, 'stdout', '') or '') + (getattr(r, 'stderr', '') or '')).strip()
-        ok = hasattr(r, 'stdout') and ('Submission ref' in blob or 'successfully' in blob.lower())
-        print('optimize_santa: submit', 'OK' if ok else 'FAILED', blob.splitlines()[-1][:160] if blob else '')
+        import freeze
+        ok_freeze, why_freeze = freeze.can_submit_slug(SLUG)
+        best = None
+        try:
+            for _ in range(3):
+                lb = kapi.leaderboard(SLUG) or []
+                me = next((x for x in lb if (x.get('TeamName') or '').strip().lower() == 'dan mx'), None)
+                if me:
+                    best = float(me.get('Score'))
+                    break
+                time.sleep(2)
+        except Exception:  # noqa: BLE001
+            best = None
+        if not ok_freeze:
+            print('optimize_santa: %s，跳过提交' % why_freeze)
+        elif best is None:
+            print('optimize_santa: 读不到我方最佳分，跳过提交（不盲提交）')
+        elif not (after < best - 1e-9):
+            print('optimize_santa: 优化结果 %d 不优于我方最佳 %s，跳过提交' % (after, best))
+        else:
+            r = kapi.cli(['competitions', 'submit', '-c', SLUG, '-f', out,
+                          '-m', 'santa liveness opt: %d -> %d steps' % (before, after)], timeout=600)
+            blob = ((getattr(r, 'stdout', '') or '') + (getattr(r, 'stderr', '') or '')).strip()
+            ok = hasattr(r, 'stdout') and ('Submission ref' in blob or 'successfully' in blob.lower())
+            print('optimize_santa: submit', 'OK' if ok else 'FAILED', blob.splitlines()[-1][:160] if blob else '')
     else:
         print('optimize_santa: not submitting (submit=%s, after<before=%s)' % (submit, after < before))
 
