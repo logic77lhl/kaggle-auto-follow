@@ -70,9 +70,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-06989": 22.0698941915,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-06984": 22.0698411135
   },
-  "pending_submit": [
-   "sis-auto-a-few-hints-from-1000-square"
-  ]
+  "pending_submit": []
  },
  "vqcc": {
   "tried": {
@@ -255,7 +253,8 @@
    "minoriendou/santa-2026-124-500-by-rebuilding-four-targets": 124501.0,
    "ozertuu/santa-2026-open-frontier-lb-124-434": 124434.0,
    "ozertuu/santa-2026-open-frontier-lb-124-431": 124431.0,
-   "ozertuu/santa-2026-open-frontier-lb-124-430": 124430.0
+   "ozertuu/santa-2026-open-frontier-lb-124-430": 124430.0,
+   "ozertuu/santa-2026-open-frontier-lb-124-428": 124428.0
   }
  },
  "ntl": {
@@ -304,6 +303,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-17T04:01:01Z"
+  "last_run": "2026-12-17T07:00:45Z"
  }
 }
