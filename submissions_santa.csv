@@ -1,4 +1,5 @@
 ref,fileName,date,description,status,publicScore,privateScore
+60069761,submission_santa.csv,2026-12-18T16:02:14.960Z,frontier merge 36 ds total=124315,COMPLETE,124315,
 60062724,submission_santa.csv,2026-12-18T13:02:07.900Z,frontier merge 36 ds total=124316,COMPLETE,124316,
 60056082,submission_santa.csv,2026-12-18T10:01:39.803Z,frontier merge 36 ds total=124317,COMPLETE,124317,
 60048518,submission.csv,2026-12-18T07:03:10.840Z,auto-follow jinusun/santa-2026-lb-124-321-register-wall-atlas,COMPLETE,124320,
