@@ -1,10 +1,10 @@
 # FINAL SELECTION — 截止倒计时与候选池
 
-> 自动生成：2026-12-19 04:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
+> 自动生成：2026-12-19 07:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
 
 | 比赛 | 截止(UTC) | 剩余 | 状态 | 冻结窗口 | 当前最好(public) | 今日提交 | 手动选席 |
 |---|---|---:|---|---|---|---:|---|
-| **ntl** | 2027-01-14 | 26.8 天 | open | 48h | 0.744 | 0 | 2 席 |
+| **ntl** | 2027-01-14 | 26.7 天 | open | 48h | 0.744 | 0 | 2 席 |
 
 ### ntl — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -21,24 +21,24 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **sis** | 2027-07-18 | 211.8 天 | open | 48h | 22.0654 | 1 | 1 席 |
+| **sis** | 2027-07-18 | 211.7 天 | open | 48h | 22.0653 | 2 | 1 席 |
 
 ### sis — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60086638 | 2026-12-19T01:08 | 22.0654 | sis per-n best packing merge (local metric 22.065433) |
-| 2 | 60056286 | 2026-12-18T10:07 | 22.0672 | sis per-n best packing merge (local metric 22.067208) |
-| 3 | 60048742 | 2026-12-18T07:08 | 22.0677 | sis per-n best packing merge (local metric 22.067670) |
-| 4 | 59998662 | 2026-12-17T07:07 | 22.068 | sis per-n best packing merge (local metric 22.067997) |
-| 5 | 59992550 | 2026-12-17T04:08 | 22.0682 | sis per-n best packing merge (local metric 22.068188) |
-| 6 | 59932678 | 2026-12-15T19:01 | 22.0721 | auto-follow samanyu1808/sis-submit-v2-certified-search |
-| 7 | 59860503 | 2026-12-14T10:06 | 22.0727 | auto-follow kalidenaiarys/square-in-squares-22-0726806940 |
-| 8 | 59769040 | 2026-12-12T19:02 | 22.0748 | auto-follow kalidenaiarys/square-in-squares-22-0748188489 |
+| 1 | 60092440 | 2026-12-19T04:02 | 22.0653 | auto-follow jonathan1506/114-top-3-4-22-06528-fault-dp-fq-stretch |
+| 2 | 60086638 | 2026-12-19T01:08 | 22.0654 | sis per-n best packing merge (local metric 22.065433) |
+| 3 | 60056286 | 2026-12-18T10:07 | 22.0672 | sis per-n best packing merge (local metric 22.067208) |
+| 4 | 60048742 | 2026-12-18T07:08 | 22.0677 | sis per-n best packing merge (local metric 22.067670) |
+| 5 | 59998662 | 2026-12-17T07:07 | 22.068 | sis per-n best packing merge (local metric 22.067997) |
+| 6 | 59992550 | 2026-12-17T04:08 | 22.0682 | sis per-n best packing merge (local metric 22.068188) |
+| 7 | 59932678 | 2026-12-15T19:01 | 22.0721 | auto-follow samanyu1808/sis-submit-v2-certified-search |
+| 8 | 59860503 | 2026-12-14T10:06 | 22.0727 | auto-follow kalidenaiarys/square-in-squares-22-0726806940 |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **vqcc** | 2027-01-20 | 32.8 天 | open | 48h | 33.639 | 0 | 2 席 |
+| **vqcc** | 2027-01-20 | 32.7 天 | open | 48h | 33.639 | 0 | 2 席 |
 
 ### vqcc — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -55,20 +55,20 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **santa** | 2027-01-28 | 40.8 天 | open | 48h | 124308 | 1 | 2 席 |
+| **santa** | 2027-01-28 | 40.7 天 | open | 48h | 124221 | 2 | 2 席 |
 
 ### santa — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60086465 | 2026-12-19T01:01 | 124308 | frontier merge 36 ds total=124308 |
-| 2 | 60080402 | 2026-12-18T22:02 | 124309 | frontier merge 37 ds total=124309 |
-| 3 | 60075534 | 2026-12-18T19:02 | 124312 | frontier merge 36 ds total=124312 |
-| 4 | 60069761 | 2026-12-18T16:02 | 124315 | frontier merge 36 ds total=124315 |
-| 5 | 60062724 | 2026-12-18T13:02 | 124316 | frontier merge 36 ds total=124316 |
-| 6 | 60056082 | 2026-12-18T10:01 | 124317 | frontier merge 36 ds total=124317 |
-| 7 | 60048518 | 2026-12-18T07:03 | 124320 | auto-follow jinusun/santa-2026-lb-124-321-register-wall-atlas |
-| 8 | 60048445 | 2026-12-18T07:01 | 124320 | frontier merge 35 ds total=124320 |
+| 1 | 60092410 | 2026-12-19T04:02 | 124221 | frontier merge 37 ds total=124221 |
+| 2 | 60086465 | 2026-12-19T01:01 | 124308 | frontier merge 36 ds total=124308 |
+| 3 | 60080402 | 2026-12-18T22:02 | 124309 | frontier merge 37 ds total=124309 |
+| 4 | 60075534 | 2026-12-18T19:02 | 124312 | frontier merge 36 ds total=124312 |
+| 5 | 60069761 | 2026-12-18T16:02 | 124315 | frontier merge 36 ds total=124315 |
+| 6 | 60062724 | 2026-12-18T13:02 | 124316 | frontier merge 36 ds total=124316 |
+| 7 | 60056082 | 2026-12-18T10:01 | 124317 | frontier merge 36 ds total=124317 |
+| 8 | 60048518 | 2026-12-18T07:03 | 124320 | auto-follow jinusun/santa-2026-lb-124-321-register-wall-atlas |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
