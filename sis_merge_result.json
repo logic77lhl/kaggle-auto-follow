@@ -1,10 +1,10 @@
 {
   "competition": "sis",
-  "decided_at": "2026-12-19T10:08:27Z",
+  "decided_at": "2026-12-19T13:10:50Z",
   "rule": "per-n best fast-bbox selection, then official mpmath metric verification",
-  "merged_score": 22.065212510162585,
+  "merged_score": 22.065211831001058,
   "grid_total": 28.937669916550586,
   "fallback_grid_puzzles": 0,
-  "datasets_used": 34,
+  "datasets_used": 35,
   "file": "/home/runner/work/kaggle-auto-follow/kaggle-auto-follow/submission_sis_merged.csv"
 }
