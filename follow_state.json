@@ -257,7 +257,8 @@
    "ozertuu/santa-2026-open-frontier-lb-124-431": 124431.0,
    "ozertuu/santa-2026-open-frontier-lb-124-430": 124430.0,
    "ozertuu/santa-2026-open-frontier-lb-124-428": 124428.0,
-   "jinusun/santa-2026-lb-124-321-register-wall-atlas": 124321.0
+   "jinusun/santa-2026-lb-124-321-register-wall-atlas": 124321.0,
+   "ozertuu/santa-2026-open-frontier-lb-124-216": 124216.0
   }
  },
  "ntl": {
@@ -306,6 +307,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-19T04:01:08Z"
+  "last_run": "2026-12-19T07:01:03Z"
  }
 }
