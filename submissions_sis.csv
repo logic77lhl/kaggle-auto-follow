@@ -1,4 +1,5 @@
 ref,fileName,date,description,status,publicScore,privateScore
+60140044,submission_sis_merged.csv,2026-12-20T01:10:51.040Z,sis per-n best packing merge (local metric 22.065208),COMPLETE,22.0652081878,
 60099307,submission_sis_merged.csv,2026-12-19T07:08:40.423Z,sis per-n best packing merge (local metric 22.065213),COMPLETE,22.0652125182,
 60092440,submission.csv,2026-12-19T04:02:56.643Z,auto-follow jonathan1506/114-top-3-4-22-06528-fault-dp-fq-stretch,COMPLETE,22.0652763404,
 60086638,submission_sis_merged.csv,2026-12-19T01:08:01.097Z,sis per-n best packing merge (local metric 22.065433),COMPLETE,22.0654333657,
