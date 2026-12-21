@@ -262,7 +262,9 @@
    "jinusun/santa-2026-lb-124-321-register-wall-atlas": 124321.0,
    "ozertuu/santa-2026-open-frontier-lb-124-216": 124216.0,
    "ozertuu/santa-2026-open-frontier-lb-124-193": 124193.0,
-   "cosmorin/how-to-hit-124-185-public-exact-lab-x-fable": 0.524
+   "cosmorin/how-to-hit-124-185-public-exact-lab-x-fable": 0.524,
+   "cosmorin/how-to-hit-124-167-prime-public-exact-lab-x-fable": 0.04287,
+   "cosmorin/how-to-hit-124-167-public-exact-lab-x-neon": 0.06299
   }
  },
  "ntl": {
@@ -311,6 +313,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-21T04:00:45Z"
+  "last_run": "2026-12-21T07:00:47Z"
  }
 }
