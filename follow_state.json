@@ -70,7 +70,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-06989": 22.0698941915,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-06984": 22.0698411135,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-06774": 22.0677411551,
-   "jonathan1506/114-top-3-4-22-06528-fault-dp-fq-stretch": 22.0652763404
+   "jonathan1506/114-top-3-4-22-06528-fault-dp-fq-stretch": 22.0652763404,
+   "jonathan1506/117-top-3-4-22-06170-fault-dp-fq-stretch": 22.0617037696
   },
   "pending_submit": []
  },
@@ -309,6 +310,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-20T22:00:46Z"
+  "last_run": "2026-12-21T01:00:46Z"
  }
 }
