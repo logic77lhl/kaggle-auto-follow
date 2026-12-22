@@ -1,4 +1,5 @@
 ref,fileName,date,description,status,publicScore,privateScore
+60246207,submission_sis_merged.csv,2026-12-22T01:07:28.450Z,sis per-n best packing merge (local metric 22.060511),COMPLETE,22.0605110170,
 60213683,submission_sis_merged.csv,2026-12-21T10:08:44.980Z,sis per-n best packing merge (local metric 22.060515),COMPLETE,22.0605145705,
 60205743,submission_sis_merged.csv,2026-12-21T07:08:20.667Z,sis per-n best packing merge (local metric 22.060732),COMPLETE,22.0607315779,
 60198806,submission.csv,2026-12-21T04:02:10.793Z,auto-follow cosmorin/hit-22-0610-public-verified-lab-x-fable,COMPLETE,22.0610298766,
