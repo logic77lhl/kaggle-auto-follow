@@ -141,14 +141,15 @@
    "ozertuu/google-quantum-ai-vqcc-33-63565-sota-apex": 33.63554,
    "kozykappa/vqcc-33-63898-lb-l1-kink-refinement-6-83e-11": 33.63898,
    "ozertuu/google-quantum-ai-vqcc-apex-margin-search": 33.63898,
-   "maoxin123/qcc-33-795-open-challenge-falsification-ledger": 33.7915
+   "maoxin123/qcc-33-795-open-challenge-falsification-ledger": 33.7915,
+   "kozykappa/vqcc-33-79160-open-challenge-refit": 33.7916
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
    "vqcc-auto-qai-trim-the-loader-tune-the",
    [
-    "vqcc-auto-qcc-33-795-open-challenge-fa",
-    33.7915
+    "vqcc-auto-vqcc-33-79160-open-challenge",
+    33.7916
    ]
   ]
  },
@@ -321,6 +322,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-22T07:00:47Z"
+  "last_run": "2026-12-22T10:00:50Z"
  }
 }
