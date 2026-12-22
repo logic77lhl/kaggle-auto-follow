@@ -1,6 +1,6 @@
 {
   "competition": "sis",
-  "decided_at": "2026-12-22T19:08:04Z",
+  "decided_at": "2026-12-22T22:06:57Z",
   "rule": "per-n best fast-bbox selection, then official mpmath metric verification",
   "merged_score": 22.05529106655367,
   "grid_total": 28.937669916550586,
