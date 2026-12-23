@@ -1,10 +1,10 @@
 # FINAL SELECTION — 截止倒计时与候选池
 
-> 自动生成：2026-12-23 10:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
+> 自动生成：2026-12-23 13:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
 
 | 比赛 | 截止(UTC) | 剩余 | 状态 | 冻结窗口 | 当前最好(public) | 今日提交 | 手动选席 |
 |---|---|---:|---|---|---|---:|---|
-| **ntl** | 2027-01-14 | 22.6 天 | open | 48h | 0.744 | 0 | 2 席 |
+| **ntl** | 2027-01-14 | 22.5 天 | open | 48h | 0.744 | 0 | 2 席 |
 
 ### ntl — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -21,54 +21,54 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **sis** | 2027-07-18 | 207.6 天 | open | 48h | 22.0551 | 3 | 1 席 |
+| **sis** | 2027-07-18 | 207.5 天 | open | 48h | 22.055 | 4 | 1 席 |
 
 ### sis — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60320359 | 2026-12-23T07:11 | 22.0551 | sis per-n best packing merge (local metric 22.055097) |
-| 2 | 60311681 | 2026-12-23T04:07 | 22.0551 | sis per-n best packing merge (local metric 22.055145) |
-| 3 | 60304750 | 2026-12-23T01:08 | 22.0552 | sis per-n best packing merge (local metric 22.055162) |
-| 4 | 60270341 | 2026-12-22T10:06 | 22.0553 | sis per-n best packing merge (local metric 22.055296) |
-| 5 | 60262254 | 2026-12-22T07:09 | 22.0605 | sis per-n best packing merge (local metric 22.060478) |
-| 6 | 60254766 | 2026-12-22T04:07 | 22.0605 | sis per-n best packing merge (local metric 22.060495) |
-| 7 | 60246207 | 2026-12-22T01:07 | 22.0605 | sis per-n best packing merge (local metric 22.060511) |
-| 8 | 60213683 | 2026-12-21T10:08 | 22.0605 | sis per-n best packing merge (local metric 22.060515) |
+| 1 | 60328555 | 2026-12-23T10:07 | 22.055 | sis per-n best packing merge (local metric 22.055023) |
+| 2 | 60320359 | 2026-12-23T07:11 | 22.0551 | sis per-n best packing merge (local metric 22.055097) |
+| 3 | 60311681 | 2026-12-23T04:07 | 22.0551 | sis per-n best packing merge (local metric 22.055145) |
+| 4 | 60304750 | 2026-12-23T01:08 | 22.0552 | sis per-n best packing merge (local metric 22.055162) |
+| 5 | 60270341 | 2026-12-22T10:06 | 22.0553 | sis per-n best packing merge (local metric 22.055296) |
+| 6 | 60262254 | 2026-12-22T07:09 | 22.0605 | sis per-n best packing merge (local metric 22.060478) |
+| 7 | 60254766 | 2026-12-22T04:07 | 22.0605 | sis per-n best packing merge (local metric 22.060495) |
+| 8 | 60246207 | 2026-12-22T01:07 | 22.0605 | sis per-n best packing merge (local metric 22.060511) |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **vqcc** | 2027-01-20 | 28.6 天 | open | 48h | 33.7915 | 0 | 2 席 |
+| **vqcc** | 2027-01-20 | 28.5 天 | open | 48h | 33.8781 | 1 | 2 席 |
 
 ### vqcc — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60270140 | 2026-12-22T10:01 | 33.7915 | auto-follow relay |
-| 2 | 59955323 | 2026-12-16T07:11 | 33.639 | auto-follow relay |
-| 3 | 59949228 | 2026-12-16T04:14 | 33.639 | auto-follow relay |
-| 4 | 59901356 | 2026-12-15T04:18 | 33.6355 | auto-follow relay |
-| 5 | 59845209 | 2026-12-14T04:22 | 33.6334 | auto-follow relay |
-| 6 | 59907155 | 2026-12-15T07:08 | 33.6329 | auto-follow relay |
-| 7 | 59845208 | 2026-12-14T04:22 | 33.6329 | auto-follow relay |
-| 8 | 59810119 | 2026-12-13T13:10 | 33.6329 | auto-follow relay |
+| 1 | 60328323 | 2026-12-23T10:01 | 33.8781 | auto-follow relay |
+| 2 | 60270140 | 2026-12-22T10:01 | 33.7915 | auto-follow relay |
+| 3 | 59955323 | 2026-12-16T07:11 | 33.639 | auto-follow relay |
+| 4 | 59949228 | 2026-12-16T04:14 | 33.639 | auto-follow relay |
+| 5 | 59901356 | 2026-12-15T04:18 | 33.6355 | auto-follow relay |
+| 6 | 59845209 | 2026-12-14T04:22 | 33.6334 | auto-follow relay |
+| 7 | 59907155 | 2026-12-15T07:08 | 33.6329 | auto-follow relay |
+| 8 | 59845208 | 2026-12-14T04:22 | 33.6329 | auto-follow relay |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **santa** | 2027-01-28 | 36.6 天 | open | 48h | 123886 | 3 | 2 席 |
+| **santa** | 2027-01-28 | 36.5 天 | open | 48h | 123877 | 5 | 2 席 |
 
 ### santa — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60319859 | 2026-12-23T07:02 | 123886 | frontier merge 38 ds total=123886 |
-| 2 | 60311422 | 2026-12-23T04:01 | 123897 | frontier merge 38 ds total=123897 |
-| 3 | 60304489 | 2026-12-23T01:01 | 123898 | frontier merge 38 ds total=123898 |
-| 4 | 60296258 | 2026-12-22T22:01 | 123905 | frontier merge 36 ds total=123905 |
-| 5 | 60291174 | 2026-12-22T19:01 | 123910 | frontier merge 36 ds total=123910 |
-| 6 | 60284450 | 2026-12-22T16:01 | 124125 | frontier merge 36 ds total=124125 |
-| 7 | 60277551 | 2026-12-22T13:01 | 124126 | frontier merge 35 ds total=124126 |
-| 8 | 60270145 | 2026-12-22T10:01 | 124130 | frontier merge 36 ds total=124130 |
+| 1 | 60328384 | 2026-12-23T10:03 | 123877 | auto-follow jinusun/santa-2026-lb-123-877-register-wall-atlas |
+| 2 | 60328340 | 2026-12-23T10:01 | 123877 | frontier merge 39 ds total=123877 |
+| 3 | 60319859 | 2026-12-23T07:02 | 123886 | frontier merge 38 ds total=123886 |
+| 4 | 60311422 | 2026-12-23T04:01 | 123897 | frontier merge 38 ds total=123897 |
+| 5 | 60304489 | 2026-12-23T01:01 | 123898 | frontier merge 38 ds total=123898 |
+| 6 | 60296258 | 2026-12-22T22:01 | 123905 | frontier merge 36 ds total=123905 |
+| 7 | 60291174 | 2026-12-22T19:01 | 123910 | frontier merge 36 ds total=123910 |
+| 8 | 60284450 | 2026-12-22T16:01 | 124125 | frontier merge 36 ds total=124125 |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
