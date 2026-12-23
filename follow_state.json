@@ -142,11 +142,16 @@
    "kozykappa/vqcc-33-63898-lb-l1-kink-refinement-6-83e-11": 33.63898,
    "ozertuu/google-quantum-ai-vqcc-apex-margin-search": 33.63898,
    "maoxin123/qcc-33-795-open-challenge-falsification-ledger": 33.7915,
-   "kozykappa/vqcc-33-79160-open-challenge-refit": 33.7916
+   "kozykappa/vqcc-33-79160-open-challenge-refit": 33.7916,
+   "kozykappa/vqcc-33-87811-lb-adaptive-phase-refinement": 33.87811
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-qai-trim-the-loader-tune-the"
+   "vqcc-auto-qai-trim-the-loader-tune-the",
+   [
+    "vqcc-auto-vqcc-33-87811-lb-adaptive-ph",
+    33.87811
+   ]
   ]
  },
  "casmi": {
@@ -318,6 +323,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-23T04:00:43Z"
+  "last_run": "2026-12-23T07:01:02Z"
  }
 }
