@@ -147,11 +147,7 @@
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-qai-trim-the-loader-tune-the",
-   [
-    "vqcc-auto-vqcc-33-87811-lb-adaptive-ph",
-    33.87811
-   ]
+   "vqcc-auto-qai-trim-the-loader-tune-the"
   ]
  },
  "casmi": {
@@ -274,7 +270,8 @@
    "cosmorin/how-to-hit-124-167-public-exact-lab-x-neon": 0.06299,
    "cosmorin/how-to-hit-124-167-public-verified-lab-x-carbon": 0.18,
    "ozertuu/santa-2026-open-frontier-lb-124-147": 124147.0,
-   "gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-137": 124137.0
+   "gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-137": 124137.0,
+   "jinusun/santa-2026-lb-123-877-register-wall-atlas": 123877.0
   }
  },
  "ntl": {
@@ -323,6 +320,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-23T07:01:02Z"
+  "last_run": "2026-12-23T10:00:58Z"
  }
 }
