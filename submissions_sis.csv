@@ -1,4 +1,5 @@
 ref,fileName,date,description,status,publicScore,privateScore
+60395480,submission_sis_merged.csv,2026-12-24T13:07:25.373Z,sis per-n best packing merge (local metric 22.050792),COMPLETE,22.0507923330,
 60389114,submission_sis_merged.csv,2026-12-24T10:08:16.680Z,sis per-n best packing merge (local metric 22.050825),COMPLETE,22.0508246900,
 60372716,submission_sis_merged.csv,2026-12-24T04:07:28.497Z,sis per-n best packing merge (local metric 22.054461),COMPLETE,22.0544605891,
 60364124,submission.csv,2026-12-24T01:03:00.907Z,auto-follow avazaku/square-packing-two-wide-steps-or-eighteen,COMPLETE,22.0544656241,
