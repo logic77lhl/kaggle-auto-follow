@@ -72,7 +72,8 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-06774": 22.0677411551,
    "jonathan1506/114-top-3-4-22-06528-fault-dp-fq-stretch": 22.0652763404,
    "jonathan1506/117-top-3-4-22-06170-fault-dp-fq-stretch": 22.0617037696,
-   "cosmorin/hit-22-0610-public-verified-lab-x-fable": 0.524
+   "cosmorin/hit-22-0610-public-verified-lab-x-fable": 0.524,
+   "avazaku/square-packing-two-wide-steps-or-eighteen": 22.0544656241
   },
   "pending_submit": []
  },
@@ -320,6 +321,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-23T22:00:47Z"
+  "last_run": "2026-12-24T01:00:56Z"
  }
 }
