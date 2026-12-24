@@ -1,4 +1,5 @@
 ref,fileName,date,description,status,publicScore,privateScore
+60401699,submission_santa.csv,2026-12-24T16:02:09.180Z,frontier merge 38 ds total=123806,COMPLETE,123806,
 60395275,submission_santa.csv,2026-12-24T13:01:57.267Z,frontier merge 38 ds total=123810,COMPLETE,123810,
 60388858,submission_santa.csv,2026-12-24T10:02:08.940Z,frontier merge 35 ds total=123811,COMPLETE,123811,
 60380180,submission.csv,2026-12-24T07:02:25.137Z,auto-follow ozertuu/santa-2026-public-frontier-lb-123-823,COMPLETE,123825,
