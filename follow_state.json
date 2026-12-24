@@ -273,7 +273,8 @@
    "ozertuu/santa-2026-open-frontier-lb-124-147": 124147.0,
    "gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-137": 124137.0,
    "jinusun/santa-2026-lb-123-877-register-wall-atlas": 123877.0,
-   "ozertuu/santa-2026-public-frontier-lb-123-825": 123825.0
+   "ozertuu/santa-2026-public-frontier-lb-123-825": 123825.0,
+   "ozertuu/santa-2026-public-frontier-lb-123-823": 123823.0
   }
  },
  "ntl": {
@@ -322,6 +323,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-24T04:01:01Z"
+  "last_run": "2026-12-24T07:01:12Z"
  }
 }
