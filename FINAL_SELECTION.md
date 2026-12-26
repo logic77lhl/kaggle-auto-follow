@@ -1,10 +1,10 @@
 # FINAL SELECTION — 截止倒计时与候选池
 
-> 自动生成：2026-12-26 04:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
+> 自动生成：2026-12-26 07:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
 
 | 比赛 | 截止(UTC) | 剩余 | 状态 | 冻结窗口 | 当前最好(public) | 今日提交 | 手动选席 |
 |---|---|---:|---|---|---|---:|---|
-| **ntl** | 2027-01-14 | 19.8 天 | open | 48h | 0.744 | 0 | 2 席 |
+| **ntl** | 2027-01-14 | 19.7 天 | open | 48h | 0.744 | 0 | 2 席 |
 
 ### ntl — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -21,24 +21,24 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **sis** | 2027-07-18 | 204.8 天 | open | 48h | 22.0479 | 2 | 1 席 |
+| **sis** | 2027-07-18 | 204.7 天 | open | 48h | 22.0479 | 3 | 1 席 |
 
 ### sis — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60471524 | 2026-12-26T01:10 | 22.0479 | sis per-n best packing merge (local metric 22.047867) |
-| 2 | 60471570 | 2026-12-26T01:11 | 22.0479 | auto-follow avazaku/977-squares-the-cost-of-fixing-overlaps |
-| 3 | 60440395 | 2026-12-25T10:08 | 22.0502 | sis per-n best packing merge (local metric 22.050231) |
-| 4 | 60433017 | 2026-12-25T07:07 | 22.0502 | sis per-n best packing merge (local metric 22.050232) |
-| 5 | 60425974 | 2026-12-25T04:11 | 22.0502 | sis per-n best packing merge (local metric 22.050239) |
-| 6 | 60418542 | 2026-12-25T01:07 | 22.0505 | sis per-n best packing merge (local metric 22.050504) |
-| 7 | 60395480 | 2026-12-24T13:07 | 22.0508 | sis per-n best packing merge (local metric 22.050792) |
-| 8 | 60389114 | 2026-12-24T10:08 | 22.0508 | sis per-n best packing merge (local metric 22.050825) |
+| 1 | 60478266 | 2026-12-26T04:07 | 22.0479 | sis per-n best packing merge (local metric 22.047862) |
+| 2 | 60471524 | 2026-12-26T01:10 | 22.0479 | sis per-n best packing merge (local metric 22.047867) |
+| 3 | 60471570 | 2026-12-26T01:11 | 22.0479 | auto-follow avazaku/977-squares-the-cost-of-fixing-overlaps |
+| 4 | 60440395 | 2026-12-25T10:08 | 22.0502 | sis per-n best packing merge (local metric 22.050231) |
+| 5 | 60433017 | 2026-12-25T07:07 | 22.0502 | sis per-n best packing merge (local metric 22.050232) |
+| 6 | 60425974 | 2026-12-25T04:11 | 22.0502 | sis per-n best packing merge (local metric 22.050239) |
+| 7 | 60418542 | 2026-12-25T01:07 | 22.0505 | sis per-n best packing merge (local metric 22.050504) |
+| 8 | 60395480 | 2026-12-24T13:07 | 22.0508 | sis per-n best packing merge (local metric 22.050792) |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **vqcc** | 2027-01-20 | 25.8 天 | open | 48h | 33.9532 | 1 | 2 席 |
+| **vqcc** | 2027-01-20 | 25.7 天 | open | 48h | 33.9532 | 1 | 2 席 |
 
 ### vqcc — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -55,20 +55,20 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **santa** | 2027-01-28 | 33.8 天 | open | 48h | 123765 | 1 | 2 席 |
+| **santa** | 2027-01-28 | 33.7 天 | open | 48h | 123758 | 2 | 2 席 |
 
 ### santa — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60471042 | 2026-12-26T01:01 | 123765 | frontier merge 39 ds total=123765 |
-| 2 | 60462968 | 2026-12-25T22:02 | 123780 | frontier merge 37 ds total=123780 |
-| 3 | 60458526 | 2026-12-25T19:01 | 123786 | frontier merge 38 ds total=123786 |
-| 4 | 60452833 | 2026-12-25T16:02 | 123788 | frontier merge 38 ds total=123788 |
-| 5 | 60446666 | 2026-12-25T13:02 | 123790 | frontier merge 38 ds total=123790 |
-| 6 | 60440207 | 2026-12-25T10:02 | 123792 | frontier merge 38 ds total=123792 |
-| 7 | 60432774 | 2026-12-25T07:01 | 123793 | frontier merge 38 ds total=123793 |
-| 8 | 60425618 | 2026-12-25T04:02 | 123796 | frontier merge 38 ds total=123796 |
+| 1 | 60478022 | 2026-12-26T04:01 | 123758 | frontier merge 38 ds total=123758 |
+| 2 | 60471042 | 2026-12-26T01:01 | 123765 | frontier merge 39 ds total=123765 |
+| 3 | 60462968 | 2026-12-25T22:02 | 123780 | frontier merge 37 ds total=123780 |
+| 4 | 60458526 | 2026-12-25T19:01 | 123786 | frontier merge 38 ds total=123786 |
+| 5 | 60452833 | 2026-12-25T16:02 | 123788 | frontier merge 38 ds total=123788 |
+| 6 | 60446666 | 2026-12-25T13:02 | 123790 | frontier merge 38 ds total=123790 |
+| 7 | 60440207 | 2026-12-25T10:02 | 123792 | frontier merge 38 ds total=123792 |
+| 8 | 60432774 | 2026-12-25T07:01 | 123793 | frontier merge 38 ds total=123793 |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
