@@ -1,4 +1,6 @@
 ref,fileName,date,description,status,publicScore,privateScore
+60471570,submission.csv,2026-12-26T01:11:43.770Z,auto-follow avazaku/977-squares-the-cost-of-fixing-overlaps,COMPLETE,22.0479128557,
+60471524,submission_sis_merged.csv,2026-12-26T01:10:55.130Z,sis per-n best packing merge (local metric 22.047867),COMPLETE,22.0478672353,
 60440395,submission_sis_merged.csv,2026-12-25T10:08:28.403Z,sis per-n best packing merge (local metric 22.050231),COMPLETE,22.0502306477,
 60433017,submission_sis_merged.csv,2026-12-25T07:07:14.177Z,sis per-n best packing merge (local metric 22.050232),COMPLETE,22.0502323954,
 60425974,submission_sis_merged.csv,2026-12-25T04:11:33.500Z,sis per-n best packing merge (local metric 22.050239),COMPLETE,22.0502386033,
