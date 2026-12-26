@@ -73,7 +73,9 @@
    "jonathan1506/114-top-3-4-22-06528-fault-dp-fq-stretch": 22.0652763404,
    "jonathan1506/117-top-3-4-22-06170-fault-dp-fq-stretch": 22.0617037696,
    "cosmorin/hit-22-0610-public-verified-lab-x-fable": 0.524,
-   "avazaku/square-packing-two-wide-steps-or-eighteen": 22.0544656241
+   "avazaku/square-packing-two-wide-steps-or-eighteen": 22.0544656241,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-04791": 22.047912723,
+   "avazaku/977-squares-the-cost-of-fixing-overlaps": 22.0479128557
   },
   "pending_submit": []
  },
@@ -149,11 +151,7 @@
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-qai-trim-the-loader-tune-the",
-   [
-    "vqcc-auto-femoco-seven-weights-two-dec",
-    33.95316
-   ]
+   "vqcc-auto-qai-trim-the-loader-tune-the"
   ]
  },
  "casmi": {
@@ -330,6 +328,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-25T22:00:48Z"
+  "last_run": "2026-12-26T01:00:48Z"
  }
 }
