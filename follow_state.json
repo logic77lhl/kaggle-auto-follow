@@ -324,7 +324,7 @@
    "kozykappa/ntl-lb-0-741-dual-family-prompt-matching": 0.741,
    "banany338/name-that-llm-0-738-small-experiments-explained": 0.74,
    "dennis6886/name-that-llm-glm-review-and-sibling-odds": 0.744,
-   "evgendvorkin/name-that-llm-one-prompt-18-worlds": 0.776
+   "evgendvorkin/name-that-llm-one-prompt-18-worlds": 0.78
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
@@ -338,6 +338,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-27T13:00:46Z"
+  "last_run": "2026-12-27T16:00:48Z"
  }
 }
