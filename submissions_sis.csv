@@ -1,4 +1,5 @@
 ref,fileName,date,description,status,publicScore,privateScore
+60543338,submission_sis_merged.csv,2026-12-27T07:08:22.507Z,sis per-n best packing merge (local metric 22.046337),COMPLETE,22.0463369436,
 60528268,submission.csv,2026-12-27T01:10:20.970Z,auto-follow leoprovorov/room-for-one-more-lb-22-04648,COMPLETE,22.0464780022,
 60528093,submission_sis_merged.csv,2026-12-27T01:07:19.553Z,sis per-n best packing merge (local metric 22.046462),COMPLETE,22.0464623763,
 60485964,submission_sis_merged.csv,2026-12-26T07:07:46.007Z,sis per-n best packing merge (local metric 22.047288),COMPLETE,22.0472882579,
