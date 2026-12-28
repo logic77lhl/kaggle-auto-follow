@@ -285,7 +285,8 @@
    "ozertuu/santa-2026-public-frontier-lb-123-792": 123792.0,
    "ozertuu/santa-2026-public-frontier-lb-123-748": 123748.0,
    "ozertuu/santa-2026-public-frontier-lb-123-687": 123687.0,
-   "ozertuu/santa-2026-public-frontier-lb-123-666": 123666.0
+   "ozertuu/santa-2026-public-frontier-lb-123-666": 123666.0,
+   "ozertuu/santa-2026-public-frontier-lb-123-603": 123603.0
   }
  },
  "ntl": {
@@ -339,6 +340,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-28T01:00:49Z"
+  "last_run": "2026-12-28T04:01:05Z"
  }
 }
