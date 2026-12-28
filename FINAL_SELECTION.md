@@ -1,10 +1,10 @@
 # FINAL SELECTION — 截止倒计时与候选池
 
-> 自动生成：2026-12-28 13:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
+> 自动生成：2026-12-28 16:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
 
 | 比赛 | 截止(UTC) | 剩余 | 状态 | 冻结窗口 | 当前最好(public) | 今日提交 | 手动选席 |
 |---|---|---:|---|---|---|---:|---|
-| **ntl** | 2027-01-14 | 17.5 天 | open | 48h | 0.744 | 0 | 2 席 |
+| **ntl** | 2027-01-14 | 17.3 天 | open | 48h | 0.744 | 0 | 2 席 |
 
 ### ntl — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -21,24 +21,24 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **sis** | 2027-07-18 | 202.5 天 | open | 48h | 22.046 | 2 | 1 席 |
+| **sis** | 2027-07-18 | 202.3 天 | open | 48h | 22.0454 | 3 | 1 席 |
 
 ### sis — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60601231 | 2026-12-28T07:07 | 22.046 | sis per-n best packing merge (local metric 22.045956) |
-| 2 | 60587023 | 2026-12-28T01:01 | 22.046 | auto-follow leoprovorov/room-for-one-more-lb-22-04597 |
-| 3 | 60551488 | 2026-12-27T10:09 | 22.0463 | sis per-n best packing merge (local metric 22.046332) |
-| 4 | 60543338 | 2026-12-27T07:08 | 22.0463 | sis per-n best packing merge (local metric 22.046337) |
-| 5 | 60528093 | 2026-12-27T01:07 | 22.0465 | sis per-n best packing merge (local metric 22.046462) |
-| 6 | 60528268 | 2026-12-27T01:10 | 22.0465 | auto-follow leoprovorov/room-for-one-more-lb-22-04648 |
-| 7 | 60485964 | 2026-12-26T07:07 | 22.0473 | sis per-n best packing merge (local metric 22.047288) |
-| 8 | 60478266 | 2026-12-26T04:07 | 22.0479 | sis per-n best packing merge (local metric 22.047862) |
+| 1 | 60615076 | 2026-12-28T13:07 | 22.0454 | sis per-n best packing merge (local metric 22.045444) |
+| 2 | 60601231 | 2026-12-28T07:07 | 22.046 | sis per-n best packing merge (local metric 22.045956) |
+| 3 | 60587023 | 2026-12-28T01:01 | 22.046 | auto-follow leoprovorov/room-for-one-more-lb-22-04597 |
+| 4 | 60551488 | 2026-12-27T10:09 | 22.0463 | sis per-n best packing merge (local metric 22.046332) |
+| 5 | 60543338 | 2026-12-27T07:08 | 22.0463 | sis per-n best packing merge (local metric 22.046337) |
+| 6 | 60528093 | 2026-12-27T01:07 | 22.0465 | sis per-n best packing merge (local metric 22.046462) |
+| 7 | 60528268 | 2026-12-27T01:10 | 22.0465 | auto-follow leoprovorov/room-for-one-more-lb-22-04648 |
+| 8 | 60485964 | 2026-12-26T07:07 | 22.0473 | sis per-n best packing merge (local metric 22.047288) |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **vqcc** | 2027-01-20 | 23.5 天 | open | 48h | 33.9532 | 0 | 2 席 |
+| **vqcc** | 2027-01-20 | 23.3 天 | open | 48h | 33.9532 | 0 | 2 席 |
 
 ### vqcc — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -55,20 +55,20 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **santa** | 2027-01-28 | 31.5 天 | open | 48h | 123597 | 5 | 2 席 |
+| **santa** | 2027-01-28 | 31.3 天 | open | 48h | 123596 | 6 | 2 席 |
 
 ### santa — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60608340 | 2026-12-28T10:02 | 123597 | frontier merge 38 ds total=123597 |
-| 2 | 60601005 | 2026-12-28T07:01 | 123600 | frontier merge 36 ds total=123600 |
-| 3 | 60593870 | 2026-12-28T04:01 | 123603 | frontier merge 37 ds total=123603 |
-| 4 | 60579352 | 2026-12-27T22:01 | 123605 | frontier merge 36 ds total=123605 |
-| 5 | 60574173 | 2026-12-27T19:01 | 123606 | frontier merge 36 ds total=123606 |
-| 6 | 60567085 | 2026-12-27T16:01 | 123651 | frontier merge 36 ds total=123651 |
-| 7 | 60559458 | 2026-12-27T13:01 | 123654 | frontier merge 36 ds total=123654 |
-| 8 | 60551159 | 2026-12-27T10:01 | 123662 | frontier merge 36 ds total=123662 |
+| 1 | 60614859 | 2026-12-28T13:01 | 123596 | frontier merge 37 ds total=123596 |
+| 2 | 60608340 | 2026-12-28T10:02 | 123597 | frontier merge 38 ds total=123597 |
+| 3 | 60601005 | 2026-12-28T07:01 | 123600 | frontier merge 36 ds total=123600 |
+| 4 | 60593870 | 2026-12-28T04:01 | 123603 | frontier merge 37 ds total=123603 |
+| 5 | 60579352 | 2026-12-27T22:01 | 123605 | frontier merge 36 ds total=123605 |
+| 6 | 60574173 | 2026-12-27T19:01 | 123606 | frontier merge 36 ds total=123606 |
+| 7 | 60567085 | 2026-12-27T16:01 | 123651 | frontier merge 36 ds total=123651 |
+| 8 | 60559458 | 2026-12-27T13:01 | 123654 | frontier merge 36 ds total=123654 |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
