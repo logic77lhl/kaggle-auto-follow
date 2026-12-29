@@ -1,10 +1,10 @@
 # FINAL SELECTION — 截止倒计时与候选池
 
-> 自动生成：2026-12-29 04:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
+> 自动生成：2026-12-29 07:00 UTC。**最终两席必须由人在 Kaggle 页面手动选中**；平台 auto-select 按 public 选，CASMI 就是这样丢银牌的。
 
 | 比赛 | 截止(UTC) | 剩余 | 状态 | 冻结窗口 | 当前最好(public) | 今日提交 | 手动选席 |
 |---|---|---:|---|---|---|---:|---|
-| **ntl** | 2027-01-14 | 16.8 天 | open | 48h | 0.744 | 0 | 2 席 |
+| **ntl** | 2027-01-14 | 16.7 天 | open | 48h | 0.744 | 0 | 2 席 |
 
 ### ntl — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -21,24 +21,24 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **sis** | 2027-07-18 | 201.8 天 | open | 48h | 22.0442 | 1 | 1 席 |
+| **sis** | 2027-07-18 | 201.7 天 | open | 48h | 22.0441 | 2 | 1 席 |
 
 ### sis — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
 | # | ref | 日期(UTC) | public | 描述 |
 |---|---|---|---:|---|
-| 1 | 60639039 | 2026-12-29T01:07 | 22.0442 | sis per-n best packing merge (local metric 22.044200) |
-| 2 | 60621428 | 2026-12-28T16:07 | 22.0453 | sis per-n best packing merge (local metric 22.045345) |
-| 3 | 60615076 | 2026-12-28T13:07 | 22.0454 | sis per-n best packing merge (local metric 22.045444) |
-| 4 | 60601231 | 2026-12-28T07:07 | 22.046 | sis per-n best packing merge (local metric 22.045956) |
-| 5 | 60587023 | 2026-12-28T01:01 | 22.046 | auto-follow leoprovorov/room-for-one-more-lb-22-04597 |
-| 6 | 60551488 | 2026-12-27T10:09 | 22.0463 | sis per-n best packing merge (local metric 22.046332) |
-| 7 | 60543338 | 2026-12-27T07:08 | 22.0463 | sis per-n best packing merge (local metric 22.046337) |
-| 8 | 60528093 | 2026-12-27T01:07 | 22.0465 | sis per-n best packing merge (local metric 22.046462) |
+| 1 | 60645952 | 2026-12-29T04:07 | 22.0441 | sis per-n best packing merge (local metric 22.044119) |
+| 2 | 60639039 | 2026-12-29T01:07 | 22.0442 | sis per-n best packing merge (local metric 22.044200) |
+| 3 | 60621428 | 2026-12-28T16:07 | 22.0453 | sis per-n best packing merge (local metric 22.045345) |
+| 4 | 60615076 | 2026-12-28T13:07 | 22.0454 | sis per-n best packing merge (local metric 22.045444) |
+| 5 | 60601231 | 2026-12-28T07:07 | 22.046 | sis per-n best packing merge (local metric 22.045956) |
+| 6 | 60587023 | 2026-12-28T01:01 | 22.046 | auto-follow leoprovorov/room-for-one-more-lb-22-04597 |
+| 7 | 60551488 | 2026-12-27T10:09 | 22.0463 | sis per-n best packing merge (local metric 22.046332) |
+| 8 | 60543338 | 2026-12-27T07:08 | 22.0463 | sis per-n best packing merge (local metric 22.046337) |
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **vqcc** | 2027-01-20 | 22.8 天 | open | 48h | 33.9532 | 0 | 2 席 |
+| **vqcc** | 2027-01-20 | 22.7 天 | open | 48h | 33.9532 | 0 | 2 席 |
 
 ### vqcc — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
@@ -55,7 +55,7 @@
 
 选择检查：`[ ] 手动选 2 席  [ ] 不同方法族  [ ] 可复现/合规审计  [ ] 确认 COMPLETE 且已出分  [ ] 记录 ref`
 
-| **santa** | 2027-01-28 | 30.8 天 | open | 48h | 123592 | 0 | 2 席 |
+| **santa** | 2027-01-28 | 30.7 天 | open | 48h | 123592 | 0 | 2 席 |
 
 ### santa — 候选池（按 public 分排序，前 8；仅作参考，不代表 private 强弱）
 
