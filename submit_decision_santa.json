@@ -1,22 +1,22 @@
 {
   "competition": "santa",
-  "decided_at": "2026-12-29T01:02:06Z",
+  "decided_at": "2026-12-29T10:02:11Z",
   "rule": "local_exact_score (never trust public LB)",
   "candidates": [
     {
       "file": "submission_santa.csv",
-      "score": 123592,
+      "score": 123591,
       "invalid": 0,
       "lower_is_better": true
     },
     {
       "file": "submission_santa_opt.csv",
-      "score": 123592,
+      "score": 123591,
       "invalid": 0,
       "lower_is_better": true
     }
   ],
   "selected": "submission_santa.csv",
-  "selected_score": 123592,
+  "selected_score": 123591,
   "reason": "lowest locally-recomputed score among valid candidates"
 }
