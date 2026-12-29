@@ -1,4 +1,5 @@
 ref,fileName,date,description,status,publicScore,privateScore
+60666493,submission_sis_merged.csv,2026-12-29T13:07:29.033Z,sis per-n best packing merge (local metric 22.043889),COMPLETE,22.0438885355,
 60660042,submission_sis_merged.csv,2026-12-29T10:07:42.030Z,sis per-n best packing merge (local metric 22.044025),COMPLETE,22.0440247399,
 60645952,submission_sis_merged.csv,2026-12-29T04:07:28.260Z,sis per-n best packing merge (local metric 22.044119),COMPLETE,22.0441185089,
 60639039,submission_sis_merged.csv,2026-12-29T01:07:23.417Z,sis per-n best packing merge (local metric 22.044200),COMPLETE,22.0441999763,
