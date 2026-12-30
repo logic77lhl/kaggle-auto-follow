@@ -150,11 +150,21 @@
    "maoxin123/qcc-33-795-open-challenge-falsification-ledger": 33.7915,
    "kozykappa/vqcc-33-79160-open-challenge-refit": 33.7916,
    "kozykappa/vqcc-33-87811-lb-adaptive-phase-refinement": 33.87811,
-   "avazaku/femoco-seven-weights-two-decoders": 33.95316
+   "avazaku/femoco-seven-weights-two-decoders": 33.95316,
+   "proamari/qcc-field-guide-inside-the-15-angle-loaders": 34.03312,
+   "avazaku/three-czs-beat-ten-gates": 34.03312
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-qai-trim-the-loader-tune-the"
+   "vqcc-auto-qai-trim-the-loader-tune-the",
+   [
+    "vqcc-auto-qcc-field-guide-inside-the-1",
+    34.03312
+   ],
+   [
+    "vqcc-auto-three-czs-beat-ten-gates",
+    34.03312
+   ]
   ]
  },
  "casmi": {
@@ -346,6 +356,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-30T16:01:01Z"
+  "last_run": "2026-12-30T19:00:51Z"
  }
 }
