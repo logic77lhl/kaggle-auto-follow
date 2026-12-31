@@ -6,7 +6,7 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-105832": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106169": null,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-106225": null,
-   "jazivxt/boxed-in-sub": 22.0676713005,
+   "jazivxt/boxed-in-sub": 22.0429009132,
    "avazaku/squares-in-squares-contact-residual-search": 22.0678628747,
    "mizeroluckygall/squares-in-squares-best-packing-per-n-lb-22-09": 22.0904423283,
    "jonathan1506/152-top-6-1-22-09044-fault-dp-fq-stretch": 22.090442331,
@@ -78,7 +78,8 @@
    "avazaku/977-squares-the-cost-of-fixing-overlaps": 22.0479128557,
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-04646": 22.0464623764,
    "leoprovorov/room-for-one-more-lb-22-04648": 22.0464780022,
-   "leoprovorov/room-for-one-more-lb-22-04597": 22.0459738948
+   "leoprovorov/room-for-one-more-lb-22-04597": 22.0459738948,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-04290": 22.0429008989
   },
   "pending_submit": []
  },
@@ -157,11 +158,7 @@
   },
   "pending_submit": [
    "vqcc-auto-vqcc-verified-circuit-refine",
-   "vqcc-auto-qai-trim-the-loader-tune-the",
-   [
-    "vqcc-auto-black-cat-quantum-heist-thre",
-    34.03312
-   ]
+   "vqcc-auto-qai-trim-the-loader-tune-the"
   ]
  },
  "casmi": {
@@ -353,6 +350,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2026-12-30T22:00:48Z"
+  "last_run": "2026-12-31T01:00:52Z"
  }
 }
