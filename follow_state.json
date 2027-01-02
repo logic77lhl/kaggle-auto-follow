@@ -79,7 +79,9 @@
    "goodpjw2008/squares-in-squares-hopper-records-lb-22-04646": 22.0464623764,
    "leoprovorov/room-for-one-more-lb-22-04648": 22.0464780022,
    "leoprovorov/room-for-one-more-lb-22-04597": 22.0459738948,
-   "goodpjw2008/squares-in-squares-hopper-records-lb-22-04290": 22.0429008989
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-04290": 22.0429008989,
+   "goodpjw2008/squares-in-squares-hopper-records-lb-22-04036": 22.0403598009,
+   "jonathan1506/171-top-4-4-22-04036-fault-dp-fq-stretch": 22.0403598015
   },
   "pending_submit": []
  },
@@ -339,7 +341,7 @@
    "kozykappa/ntl-lb-0-741-dual-family-prompt-matching": 0.741,
    "banany338/name-that-llm-0-738-small-experiments-explained": 0.74,
    "dennis6886/name-that-llm-glm-review-and-sibling-odds": 0.744,
-   "evgendvorkin/name-that-llm-one-prompt-18-worlds": 0.796
+   "evgendvorkin/name-that-llm-one-prompt-18-worlds": 0.797
   },
   "pending_submit": [
    "ntl-auto-ntl-v90-locked-v1-warm-soup",
@@ -353,6 +355,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2027-01-01T22:00:41Z"
+  "last_run": "2027-01-02T01:00:42Z"
  }
 }
