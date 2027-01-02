@@ -301,7 +301,8 @@
    "atakanaldemir/santa-2026-joint-recipes-for-large-puzzles": 123566.0,
    "ozertuu/santa-2026-sota-frontier-lb-123-519": 0.95081,
    "ozertuu/santa-2026-public-frontier-lb-123-518": 123518.0,
-   "hamatz/santa-2026-public-frontier-lb-123-562": 123515.0
+   "hamatz/santa-2026-public-frontier-lb-123-562": 123515.0,
+   "ozertuu/santa-2026-public-frontier-lb-123-235": 123235.0
   }
  },
  "ntl": {
@@ -355,6 +356,6 @@
   ]
  },
  "_meta": {
-  "last_run": "2027-01-02T01:00:42Z"
+  "last_run": "2027-01-02T04:00:44Z"
  }
 }
